@@ -1,0 +1,86 @@
+[
+  {
+    "id": "DS-01",
+    "en": "Foundations",
+    "vi": "Nền tảng",
+    "goal": "Xác lập nhận diện và kiểm thử token trong Lab.",
+    "summary": "Validate identity and tokens in the Lab."
+  },
+  {
+    "id": "DS-02",
+    "en": "Theme and layout",
+    "vi": "Giao diện và bố cục",
+    "goal": "Cô lập chủ đề theo vùng hiển thị.",
+    "summary": "Scope themes and layout to each workspace."
+  },
+  {
+    "id": "DS-03",
+    "en": "Core UI",
+    "vi": "Thành phần cơ bản",
+    "goal": "Đóng gói thành phần dùng chung đầu tiên.",
+    "summary": "Ship shared controls and feedback."
+  },
+  {
+    "id": "DS-04",
+    "en": "Forms",
+    "vi": "Biểu mẫu",
+    "goal": "Hoàn tất luồng nhập liệu và sửa lỗi.",
+    "summary": "Build accessible data entry and validation."
+  },
+  {
+    "id": "DS-05",
+    "en": "Data grid",
+    "vi": "Bảng dữ liệu",
+    "goal": "Thao tác trên danh sách lớn.",
+    "summary": "Navigate large business datasets."
+  },
+  {
+    "id": "DS-06",
+    "en": "App shell",
+    "vi": "Khung ứng dụng",
+    "goal": "Chuẩn hóa điều hướng nhiều ứng dụng.",
+    "summary": "Unify navigation across apps."
+  },
+  {
+    "id": "DS-07",
+    "en": "Business patterns",
+    "vi": "Mẫu nghiệp vụ",
+    "goal": "Ghép các luồng ERP trên dữ liệu giả.",
+    "summary": "Compose realistic ERP workflows."
+  },
+  {
+    "id": "DS-08",
+    "en": "Analytics",
+    "vi": "Phân tích",
+    "goal": "Đọc báo cáo và truy ngược số liệu.",
+    "summary": "Explain metrics and drill into reports."
+  },
+  {
+    "id": "DS-09",
+    "en": "Inclusive UX",
+    "vi": "Tiếp cận và bản địa hóa",
+    "goal": "Đánh giá WCAG 2.2 AA và đa ngôn ngữ.",
+    "summary": "Audit accessibility and localization."
+  },
+  {
+    "id": "DS-10",
+    "en": "MFE adapters",
+    "vi": "Tích hợp MFE",
+    "goal": "Dùng chung token qua ranh giới ứng dụng.",
+    "summary": "Share tokens across framework boundaries."
+  },
+  {
+    "id": "DS-11",
+    "en": "Developer tools",
+    "vi": "Công cụ phát triển",
+    "goal": "Giảm thời gian tích hợp và tra cứu API.",
+    "summary": "Make adoption and API lookup repeatable."
+  },
+  {
+    "id": "DS-12",
+    "en": "Stable release",
+    "vi": "Phát hành ổn định",
+    "goal": "Thẩm định v1.0 và phạm vi mở mã nguồn.",
+    "summary": "Review v1.0 and open source readiness."
+  }
+]

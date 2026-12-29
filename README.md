@@ -1,0 +1,40 @@
+# TubaTek Design System
+
+Bản nội bộ 0.1.0 · DS-01 · Private · UNLICENSED
+
+[Blueprint](docs/blueprint.md) · [Roadmap 12 tháng](docs/roadmap.md) · [Backlog 72 mục](docs/backlog.csv) · [Nghiệm thu DS-01](docs/ds-01.md) · [Giao diện mobile](docs/mobile.png)
+
+![TubaTek Design Lab](docs/lab.png)
+
+## Chạy Lab
+
+Dùng Node 22.12+ hoặc Node 24 và npm. Từ thư mục repo chạy
+
+```sh
+npm ci
+npm run dev
+```
+
+Mở [Design Lab](http://127.0.0.1:4186/). Chọn VI để chuyển sang tiếng Việt. Dùng Ctrl K hoặc Cmd K tìm indigo-600 và Enter để mở kết quả. Nhấn vào token để sao chép biến. Xem Playground để thử hóa đơn.
+
+## Dùng token trong app
+
+Chạy `npm run tokens` rồi sao chép dist/tokens/tokens.css vào thư mục phục vụ trang HTML. JSON đi kèm giữ cấu trúc nguồn để dùng với tooling. App tự cung cấp font Inter hoặc dùng fallback.
+
+```html
+<link rel="stylesheet" href="./tokens.css">
+<section data-tt-theme="dark" style="background:var(--tt-surface);color:var(--tt-ink);padding:var(--tt-space-4);font:var(--tt-type-body)">
+  Hóa đơn đang chờ thu
+</section>
+```
+
+Sau khi sửa foundations.json hãy chạy lại lệnh sinh token và tải lại Lab. Không commit file sinh tự động.
+
+## Kiểm thử
+
+```sh
+npx playwright install chromium firefox webkit
+npm run verify
+```
+
+Lệnh verify build ứng dụng tĩnh vào dist/lab, chạy test trên cổng 4187 và audit dependency. Để xem bản build riêng dùng npm run preview khi test đã dừng. Chưa có bước publish. Gói bên thứ ba giữ giấy phép riêng, gồm Inter, Lucide và Vue. Rà soát và đóng gói thông báo bản quyền trước khi phân phối.

@@ -1,0 +1,182 @@
+<script setup lang="ts">
+import {computed,ref,watch,watchEffect,onMounted,onUnmounted,nextTick} from 'vue'
+import {PanelLeft,Search,Sun,Moon,ArrowRight,ArrowUpRight,ChevronRight,Menu,X,Copy,Download,Check,BookOpen,Languages,Box,Layers,Braces,ExternalLink} from '@lucide/vue'
+import {lang as l,vi,pages,label,tokens,foundations,type Page} from './data'
+import Playground from './Playground.vue'
+import roadmap from '../../docs/roadmap.json'
+const theme=ref<'dark'|'light'>(localStorage.getItem('tt-mode')==='dark'?'dark':'light')
+const page=ref<Page>('overview')
+const collapsed=ref(false),mobile=ref(false)
+const query=ref(''),search=ref(''),group=ref('all'),toast=ref(''),failed=ref('')
+const modal=ref<HTMLDialogElement>(),drawer=ref<HTMLDialogElement>(),input=ref<HTMLInputElement>(),main=ref<HTMLElement>()
+const all=computed(()=>tokens(theme.value))
+const groups=['all','color','semantic','type','font','space','radius']
+const gname=(g:string)=>g==='all'?l('All','Tất cả'):g==='semantic'?l('Semantic','Ngữ nghĩa'):g==='font'?l('Fonts','Phông chữ'):label(g)
+const visible=computed(()=>all.value.filter(x=>(group.value==='all'||x.group===group.value)&&('--tt-'+x.name+' '+x.value+' '+(x.ref||'')).toLowerCase().includes(query.value.trim().toLowerCase())))
+const related=computed(()=>pages.filter(p=>[p[0],p[1],p[2]].join(' ').toLowerCase().includes(search.value.trim().toLowerCase())))
+const results=computed(()=>all.value.filter(x=>('--tt-'+x.name+' '+x.value).includes(search.value.trim().toLowerCase())).slice(0,8))
+const over=computed(()=>page.value==='overview')
+const sections=computed(()=>[
+ {title:l('Workspace','Không gian'),items:pages.slice(0,3)},
+ {title:l('Foundations','Nền tảng'),items:foundations},
+ {title:l('Tools','Công cụ'),items:pages.slice(7)}
+])
+let timer=0
+function notify(message:string){toast.value=message;clearTimeout(timer);timer=window.setTimeout(()=>toast.value='',2200)}
+async function copy(text:string){
+ try{await navigator.clipboard.writeText(text);notify(l('Copied to clipboard','Đã sao chép'))}
+ catch{failed.value=text;await nextTick();document.querySelector<HTMLTextAreaElement>('#manual')?.select()}
+}
+function hash(){
+ const [route,params]=location.hash.slice(1).split('?')
+ page.value=pages.find(p=>p[0]===route)?.[0]||'overview'
+ query.value=new URLSearchParams(params).get('q')||''
+ group.value=page.value==='tokens'?'all':page.value
+ mobile.value=false;modal.value?.close();drawer.value?.close()
+ window.scrollTo(0,0)
+ nextTick(()=>main.value?.focus({preventScroll:true}))
+}
+function go(id:string,term=''){
+ const target='#'+id+(term?'?q='+encodeURIComponent(term):'')
+ if(location.hash===target)hash()
+ else location.hash=target
+}
+function openSearch(){
+ search.value='';drawer.value?.close();modal.value?.showModal();nextTick(()=>input.value?.focus())
+}
+function key(e:KeyboardEvent){
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}
+}
+function toggleLang(){vi.value=!vi.value}
+watchEffect(()=>{
+ document.documentElement.lang=vi.value?'vi':'en'
+ document.documentElement.dataset.ttTheme=theme.value
+ document.title=label(page.value)+' · TubaTek Design Lab'
+ localStorage.setItem('tt-mode',theme.value);localStorage.setItem('tt-lang',vi.value?'vi':'en')
+})
+onMounted(()=>{hash();window.addEventListener('hashchange',hash);window.addEventListener('keydown',key)})
+onUnmounted(()=>{window.removeEventListener('hashchange',hash);window.removeEventListener('keydown',key);clearTimeout(timer)})
+watch(mobile,open=>{if(open)drawer.value?.showModal()})
+const menuTitle=computed(()=>l('Toggle navigation','Bật tắt menu'))
+const details=computed(()=>[
+ l('Palettes and roles','Bảng màu và vai trò'),l('Type scale and weights','Cỡ và độ đậm chữ'),l('4px spacing scale','Theo đơn vị 4px'),l('Corner rounding','Độ cong góc')
+])
+const tokenCount=(id:string)=>all.value.filter(r=>r.group===id).length
+const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duyệt'))
+</script>
+
+<template>
+<div class="shell" :class="{collapsed}">
+ <a class="skip" href="#main" @click.prevent="main?.focus()">{{l('Skip to content','Đến nội dung')}}</a>
+ <aside class="rail"><div class="wordmark"><img :src="'./mark.svg'" alt="">TubaTek</div><div id="navtarget"></div></aside>
+ <dialog class="drawer" ref="drawer" :aria-label="menuTitle" @close="mobile=false" @click.self="drawer?.close()">
+   <div class="wordmark"><img :src="'./mark.svg'" alt="">TubaTek<button class="icon" :aria-label="l('Close','Đóng')" @click="drawer?.close()"><X/></button></div>
+   <div id="mobiletarget"></div>
+ </dialog>
+ <Teleport defer :to="mobile?'#mobiletarget':'#navtarget'">
+   <nav :aria-label="l('Design Lab navigation','Điều hướng')">
+   <section v-for="section in sections" :key="section.title">
+    <h2>{{section.title}}</h2>
+    <a v-for="item in section.items" :key="item[0]" :href="'#'+item[0]" :aria-current="page===item[0]?'page':undefined" @click.prevent="go(item[0])">
+     <component :is="item[3]"/>{{label(item[0])}}
+    </a>
+   </section>
+   </nav>
+   <div class="railfoot"><a href="https://github.com/tubatek/design-system" target="_blank" rel="noopener"><Box/>GitHub<ArrowUpRight/></a>
+   <div class="version"><span class="dot"></span>v0.1.0 <span>DS-01</span></div></div>
+ </Teleport>
+ <div class="body">
+ <header class="bar">
+  <button class="icon desktop" :aria-label="menuTitle" @click="collapsed=!collapsed"><PanelLeft/></button>
+  <button class="icon mobile" :aria-label="menuTitle" @click="mobile=true"><Menu/></button>
+  <span class="vline"></span><a href="#overview">Design Lab</a><ChevronRight class="crumb"/><strong class="trail">{{label(page)}}</strong>
+  <div class="actions">
+   <button class="search" aria-keyshortcuts="Control+k Meta+k" :aria-label="l('Search the lab… Ctrl K','Tìm trong Lab… Ctrl K')" @click="openSearch"><Search/><span>{{l('Search the lab…','Tìm trong Lab…')}}</span><kbd>Ctrl K</kbd></button>
+   <button class="icon" :aria-label="l('Switch theme','Đổi giao diện')" @click="theme=theme==='dark'?'light':'dark'"><component :is="theme==='light'?Moon:Sun"/></button>
+   <span class="vline"></span>
+   <button class="language" :aria-label="l('VI · Tiếng Việt','EN · English')" @click="toggleLang"><Languages/>{{vi?'EN':'VI'}}</button>
+  </div>
+ </header>
+ <main id="main" tabindex="-1" ref="main">
+ <template v-if="over">
+   <section class="hero">
+    <img class="art" :src="'./layers.svg'" alt="">
+    <div class="herotext"><div class="eyebrow"><Layers/>{{l('Design system','Hệ thống thiết kế')}}</div>
+    <h1>TubaTek Design Lab</h1>
+    <p>{{l('Explore the visual foundations and design tokens that shape TubaTek applications.','Khám phá nền tảng thị giác và các token thiết kế của hệ sinh thái ứng dụng TubaTek.')}}</p>
+    <div class="row"><a class="btn primary" href="#tokens">{{l('Explore tokens','Khám phá token')}}<ArrowRight/></a><a class="btn outline" href="#start"><BookOpen/>{{label('start')}}</a></div></div>
+   </section>
+   <section class="section"><div class="heading"><h2>{{l('Foundations','Nền tảng')}}</h2><a href="#tokens">{{l('View all tokens','Xem mọi token')}}<ArrowRight/></a></div>
+    <div class="cards"><a class="card panel" v-for="(item,i) in foundations" :key="item[0]" :href="'#'+item[0]">
+      <div aria-hidden="true" class="specimen" :class="item[0]">
+       <template v-if="i===0"><i v-for="n in 5" :key="n" :style="{background:'var(--tt-color-indigo-'+[200,400,500,600,800][n-1]+')'}"></i></template>
+       <template v-if="i===1"><b>Aa</b><em>Aa</em></template>
+       <template v-if="i===2"><i v-for="n in 5" :key="n" :style="{height:(9+n*8)+'px'}"></i></template>
+       <template v-if="i===3"><i v-for="n in [2,9,18]" :key="n" :style="{borderTopLeftRadius:n+'px'}"></i></template>
+      </div>
+      <div class="cardlabel"><strong>{{label(item[0])}}</strong><ArrowUpRight/></div><p>{{details[i]}}</p>
+    </a></div>
+   </section>
+ </template>
+ <div v-else class="pagehead"><div class="eyebrow">TubaTek · DS-01</div><h1>{{label(page)}}</h1></div>
+ <section v-if="over||page==='play'" :class="{section:over}">
+   <div class="heading"><h2 v-if="over">{{l('Live playground','Thử nghiệm trực tiếp')}}</h2><span v-else>{{l('Preview samples using the current theme.','Mẫu thử dùng giao diện đang chọn.')}}</span>
+   <a v-if="over" href="#play">{{l('Open playground','Mở khu thử nghiệm')}}<ArrowUpRight/></a></div>
+   <Playground @copy="copy" @notify="notify"/>
+ </section>
+ <section v-else-if="page==='tokens'||foundations.some(f=>f[0]===page)">
+  <div class="toolbar">
+   <label class="filter"><Search/><input :aria-label="l('Filter tokens','Lọc token')" :placeholder="l('Filter by name or value','Lọc tên hoặc giá trị')" v-model="query"></label>
+   <select v-if="page==='tokens'" v-model="group" :aria-label="l('Collection','Bộ token')"><option v-for="g in groups" :key="g" :value="g">{{gname(g)}} {{g==='all'?all.length:tokenCount(g)}}</option></select>
+   <a v-for="ext in ['CSS','JSON']" :key="ext" class="btn outline" :href="'./tokens/tokens.'+ext.toLowerCase()" download><Download/>{{ext}}</a>
+  </div>
+  <p class="hint">{{visible.length}} {{l('tokens · Select a token to copy its CSS variable. Downloads include all collections.','token · Chọn để sao chép biến CSS. Tệp tải về chứa mọi bộ token.')}}</p>
+  <div class="tokenlist" :class="{tiles:page==='color'}">
+   <button v-for="t in visible" :key="t.name" class="token panel" @click="copy('var(--tt-'+t.name+')')">
+    <span v-if="t.group==='color'||t.group==='semantic'" class="chip" :style="{background:t.value}"></span>
+    <span v-else-if="t.group==='space'" class="measure"><i :style="{width:t.value}"></i></span>
+    <span v-else-if="t.group==='radius'" class="round" :style="{borderRadius:t.value}"></span>
+    <code>--tt-{{t.name}}</code><span v-if="t.group==='type'" :style="{font:'var(--tt-'+t.name+')'}" class="phrase">{{currentExample}}</span>
+    <small>{{t.value}}</small><Copy/>
+   </button>
+  </div>
+  <button class="btn outline" v-if="!visible.length" @click="query='';group=page==='tokens'?'all':page">{{l('No results · Reset filter','Không tìm thấy · Đặt lại')}}</button>
+ </section>
+ <section class="guide" v-else-if="page==='start'">
+  <h2>{{l('Use the foundations','Sử dụng nền tảng')}}</h2>
+  <p>{{l('Download tokens.css, load it once in the host and share the variables with each app. Inter is optional.','Tải tokens.css, nạp một lần ở host rồi dùng biến CSS trong từng ứng dụng. Phông Inter là tùy chọn.')}}</p>
+  <a class="btn primary" href="./tokens/tokens.css" download><Download/>tokens.css</a>
+  <pre>&lt;link rel="stylesheet" href="./tokens.css"&gt;
+
+.card {
+  color: var(--tt-ink);
+  background: var(--tt-surface);
+  padding: var(--tt-space-4);
+  font: var(--tt-type-body);
+  border-radius: var(--tt-radius-lg);
+}</pre>
+  <h2>{{l('Scope a theme','Giới hạn giao diện')}}</h2>
+  <p>{{l('Set data-tt-theme="dark" on a container. Nested apps inherit the roles, including across Shadow DOM. Choose light to reset a subtree.','Đặt data-tt-theme="dark" trên phần tử cha. Các app con kế thừa biến kể cả qua Shadow DOM. Đặt light để đổi lại cho một vùng.')}}</p>
+  <a class="btn outline" href="#tokens"><Braces/>{{label('tokens')}}</a>
+ </section>
+ <section v-else-if="page==='brand'" class="guide">
+  <div class="panel wordmark specimenLogo"><img :src="'./mark.svg'" alt="">TubaTek</div>
+  <h2>{{l('A shared visual language','Ngôn ngữ thị giác chung')}}</h2>
+  <p>{{l('Three geometric pieces form a T. Keep the mark upright, at least 24px wide, with a clear margin equal to one quarter of its width.','Ba hình ghép thành chữ T. Giữ biểu tượng thẳng, rộng tối thiểu 24px và chừa khoảng trống bằng một phần tư chiều rộng.')}}</p>
+  <a href="./mark.svg" download class="btn outline"><Download/>SVG</a>
+  <p>{{l('Use indigo for the primary action, slate for structure and text, and labeled status colors for outcomes. Use sentence case and tabular numbers in business tables.','Dùng tím chàm cho hành động chính, xám xanh cho cấu trúc và chữ. Luôn ghi nhãn trạng thái bên cạnh màu. Căn số dạng bảng cho dữ liệu nghiệp vụ.')}}</p>
+ </section>
+ <section v-else class="plan"><a v-for="s in roadmap" :key="s.id" class="panel milestone" :href="'https://github.com/tubatek/design-system/blob/main/docs/roadmap.md#'+s.id.toLowerCase()" target="_blank" rel="noopener">
+ <b>{{s.id}}</b><div><strong>{{vi?s.vi:s.en}}</strong><p>{{vi?s.goal:s.summary}}</p></div><ExternalLink/></a></section>
+ </main>
+ </div>
+ <dialog ref="modal" class="finder" :aria-label="l('Search','Tìm kiếm')" @click.self="modal?.close()">
+  <div><label class="filter"><Search/><input ref="input" v-model="search" :placeholder="l('Search pages and tokens','Tìm trang và token')" :aria-label="l('Search pages and tokens','Tìm trang và token')" @keydown.enter.prevent="related.length?go(related[0][0]):results.length&&go('tokens',results[0].name)"><button class="icon" :aria-label="l('Close','Đóng')" @click="modal?.close()"><X/></button></label>
+  <div class="matches"><button v-for="row in related" :key="row[0]" @click="go(row[0])"><component :is="row[3]"/>{{label(row[0])}}</button>
+  <button v-for="t in results" :key="t.name" @click="go('tokens',t.name)"><Braces/>--tt-{{t.name}}</button>
+  <p v-if="!results.length&&!related.length">{{l('No results','Không tìm thấy')}}</p></div></div>
+ </dialog>
+ <div role="status" class="toast" v-if="toast"><Check/>{{toast}}</div>
+ <div v-if="failed" class="manual panel"><textarea id="manual" readonly :value="failed" aria-label="Copy"></textarea><button class="icon" aria-label="OK" @click="failed=''"><X/></button></div>
+</div>
+</template>
