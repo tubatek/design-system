@@ -1,8 +1,10 @@
 # TubaTek Design System
 
-Bản nội bộ 0.7.0 · DS-07 · Private · UNLICENSED
+Bản nội bộ 0.8.0 · DS-08 · Private · UNLICENSED
 
 [Blueprint](docs/blueprint.md) · [Roadmap 12 tháng](docs/roadmap.md) · [Backlog 72 mục](docs/backlog.csv) · [Nghiệm thu DS-01](docs/ds-01.md) · [Giao diện mobile](docs/mobile.png)
+
+[DS-08 và API biểu đồ](docs/ds-08.md) · [Dashboard](http://127.0.0.1:4186/#analytics)
 
 [DS-07 và API mẫu nghiệp vụ](docs/ds-07.md) · [Hóa đơn bán hàng](http://127.0.0.1:4186/#business)
 

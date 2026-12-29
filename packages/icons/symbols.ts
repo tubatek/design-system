@@ -50,3 +50,4 @@ export const Layers=symbol('M3 7 12 3 21 7 12 11ZM3 12 12 16 21 12M3 17 12 21 21
 export const ExternalLink=symbol('M10 4H4V20H20V14M12 12 21 3M14 3H21V10')
 export const CodeXml=symbol('M7 7 2 12 7 17M17 7 22 12 17 17M14 3 10 21')
 export const RotateCcw=symbol('M4 4V10H10M4 10C6 0 21 3 20 13S6 23 4 16')
+export const AnalyticsIcon=symbol('M3 3V21H21M7 16V11M12 16V6M17 16V9')

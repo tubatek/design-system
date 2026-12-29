@@ -41,12 +41,12 @@ DS-07C,DS-07,Chứng từ,P0,DS-06,Engineering,Implemented,Tổng dòng khớp t
 DS-07D,DS-07,Phê duyệt,P0,DS-06,Engineering,Implemented,Hủy xác nhận không làm đổi trạng thái
 DS-07E,DS-07,Wizard,P0,DS-06,Engineering,Implemented,Quay lại bước trước giữ nháp trong phiên
 DS-07F,DS-07,Ứng dụng mẫu,P0,DS-06,Engineering,Implemented,Demo khách hàng đến hóa đơn chạy offline sau khi tải
-DS-08A,DS-08,KPI,P0,DS-07,Engineering,Planned,Phân biệt số không thiếu dữ liệu và kỳ so sánh
-DS-08B,DS-08,Đồ thị,P0,DS-07,Engineering,Planned,Cột và đường có bảng tương đương
-DS-08C,DS-08,Bộ lọc kỳ,P0,DS-07,Engineering,Planned,Đổi kỳ cập nhật đồng bộ thẻ và bảng
-DS-08D,DS-08,Drill down,P0,DS-07,Engineering,Planned,Tổng chi tiết bằng KPI được chọn
-DS-08E,DS-08,Export,P0,DS-07,Engineering,Planned,CSV vô hiệu hóa công thức trong dữ liệu nhập
-DS-08F,DS-08,In,P1,DS-07,Engineering,Planned,PDF qua trình duyệt giữ tiêu đề và đơn vị trên A4
+DS-08A,DS-08,KPI,P0,DS-07,Engineering,Implemented,Phân biệt số không thiếu dữ liệu và kỳ so sánh
+DS-08B,DS-08,Đồ thị,P0,DS-07,Engineering,Implemented,Cột và đường có bảng tương đương
+DS-08C,DS-08,Bộ lọc kỳ,P0,DS-07,Engineering,Implemented,Đổi kỳ cập nhật đồng bộ thẻ và bảng
+DS-08D,DS-08,Drill down,P0,DS-07,Engineering,Implemented,Tổng chi tiết bằng KPI được chọn
+DS-08E,DS-08,Export,P0,DS-07,Engineering,Implemented,CSV vô hiệu hóa công thức trong dữ liệu nhập
+DS-08F,DS-08,In,P1,DS-07,Engineering,Implemented,PDF qua trình duyệt giữ tiêu đề và đơn vị trên A4
 DS-09A,DS-09,Ma trận AA,P0,DS-08,Engineering,Planned,Mỗi mục áp dụng có bằng chứng hoặc lỗi được ghi
 DS-09B,DS-09,Đọc màn hình,P0,DS-08,Engineering,Planned,Hoàn tất biểu mẫu và bảng với NVDA và VoiceOver
 DS-09C,DS-09,Reflow,P0,DS-08,Engineering,Planned,320px và zoom 400% chỉ bảng cuộn ngang nội bộ
