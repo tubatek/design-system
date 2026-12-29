@@ -1,8 +1,10 @@
 # TubaTek Design System
 
-Bản nội bộ 0.2.0 · DS-02 · Private · UNLICENSED
+Bản nội bộ 0.3.0 · DS-03 · Private · UNLICENSED
 
 [Blueprint](docs/blueprint.md) · [Roadmap 12 tháng](docs/roadmap.md) · [Backlog 72 mục](docs/backlog.csv) · [Nghiệm thu DS-01](docs/ds-01.md) · [Giao diện mobile](docs/mobile.png)
+
+[Core UI và hướng dẫn cài đặt](docs/ds-03.md) · [Core components](http://127.0.0.1:4186/#core)
 
 [DS-02 và API](docs/ds-02.md) · [Theme Studio](http://127.0.0.1:4186/#theme) · [Icons](http://127.0.0.1:4186/#icons) · [Layout](http://127.0.0.1:4186/#layout)
 

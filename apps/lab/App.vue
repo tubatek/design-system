@@ -2,6 +2,7 @@
 import {computed,ref,watch,watchEffect,onMounted,onUnmounted,nextTick} from 'vue'
 import {PanelLeft,Search,Sun,Moon,ArrowRight,ArrowUpRight,ChevronRight,Menu,X,Copy,Download,Check,BookOpen,Languages,Box,Layers,Braces,ExternalLink} from '@lucide/vue'
 import {lang as l,vi,pages,label,tokens,foundations,type Page} from './data'
+import Core from './Core.vue'
 import Studio from './Studio.vue'
 import Playground from './Playground.vue'
 import roadmap from '../../docs/roadmap.json'
@@ -46,6 +47,7 @@ function openSearch(){
  search.value='';drawer.value?.close();modal.value?.showModal();nextTick(()=>input.value?.focus())
 }
 function key(e:KeyboardEvent){
+ if(document.querySelector('.tt-dialog[open]'))return
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}
 }
 function toggleLang(){vi.value=!vi.value}
@@ -84,7 +86,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
    </section>
    </nav>
    <div class="railfoot"><a href="https://github.com/tubatek/design-system" target="_blank" rel="noopener"><Box/>GitHub<ArrowUpRight/></a>
-   <div class="version"><span class="dot"></span>v0.2.0 <span>DS-02</span></div></div>
+   <div class="version"><span class="dot"></span>v0.3.0 <span>DS-03</span></div></div>
  </Teleport>
  <div class="body">
  <header class="bar">
@@ -119,7 +121,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
     </a></div>
    </section>
  </template>
- <div v-else class="pagehead"><div class="eyebrow">TubaTek · DS-02</div><h1>{{label(page)}}</h1></div>
+ <div v-else class="pagehead"><div class="eyebrow">TubaTek · DS-03</div><h1>{{label(page)}}</h1></div>
  <section v-if="over||page==='play'" :class="{section:over}">
    <div class="heading"><h2 v-if="over">{{l('Live playground','Thử nghiệm trực tiếp')}}</h2><span v-else>{{l('Preview samples using the current theme.','Mẫu thử dùng giao diện đang chọn.')}}</span>
    <a v-if="over" href="#play">{{l('Open playground','Mở khu thử nghiệm')}}<ArrowUpRight/></a></div>
@@ -167,6 +169,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
   <a href="./mark.svg" download class="btn outline"><Download/>SVG</a>
   <p>{{l('Use indigo for the primary action, slate for structure and text, and labeled status colors for outcomes. Use sentence case and tabular numbers in business tables.','Dùng tím chàm cho hành động chính, xám xanh cho cấu trúc và chữ. Luôn ghi nhãn trạng thái bên cạnh màu. Căn số dạng bảng cho dữ liệu nghiệp vụ.')}}</p>
  </section>
+ <Core v-else-if="page==='core'"/>
  <Studio v-else-if="['theme','layout','icons'].includes(page)" :key="page" :page="page"/>
  <section v-else class="plan"><a v-for="s in roadmap" :key="s.id" class="panel milestone" :href="'https://github.com/tubatek/design-system/blob/main/docs/roadmap.md#'+s.id.toLowerCase()" target="_blank" rel="noopener">
  <b>{{s.id}}</b><div><strong>{{vi?s.vi:s.en}}</strong><p>{{vi?s.goal:s.summary}}</p></div><ExternalLink/></a></section>

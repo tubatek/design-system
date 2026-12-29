@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 test.setTimeout(120000)
-const routes=['overview','start','brand','color','type','space','radius','tokens','play','theme','icons','layout','roadmap']
+const routes=['overview','start','brand','color','type','space','radius','tokens','play','core','theme','icons','layout','roadmap']
 test('navigation and preferences',async({page:p})=>{
  await p.goto('/')
  await p.getByText('Explore tokens').click()

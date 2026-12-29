@@ -1,0 +1,65 @@
+import {test,expect} from '@playwright/test'
+test.beforeEach(async({page})=>{
+ await page.goto('/#core')
+ await expect(page.locator('.kit')).toBeVisible()
+})
+test('native activation, disabled and busy guards',async({page:p})=>{
+ const save=p.locator('.kit .tt-button').first()
+ await expect(p.getByRole('button',{name:'Submit'})).toBeDisabled()
+ let n=0
+ for(const key of ['Enter','Space']){
+  await save.focus()
+  await p.keyboard.press(key)
+  await expect(save).toBeDisabled()
+  await save.evaluate(b=>b.click())
+  await expect(p.locator('.tt-toast [role=status]')).toHaveText('Draft saved · '+(++n))
+  await expect(save).toBeEnabled()
+ }
+})
+test('modal tab cycle, escape, confirmation and focus return',async({page:p})=>{
+ const opener=p.getByRole('button',{name:'Open dialog'})
+ const dialog=p.getByRole('dialog',{name:'Discard draft?'})
+ await opener.focus()
+ await p.keyboard.press('Enter')
+ await expect(dialog).toBeVisible()
+ const close=dialog.getByRole('button',{name:'Close'})
+ await expect(close).toBeFocused()
+ await p.keyboard.press('Shift+Tab')
+ await expect(dialog.getByText('Confirm')).toBeFocused()
+ await p.keyboard.press('Tab')
+ await expect(close).toBeFocused()
+ await p.keyboard.press('Escape')
+ await expect(opener).toBeFocused()
+ await p.keyboard.press('Space')
+ await dialog.getByText('Confirm').click()
+ await expect(dialog).toBeHidden()
+ await expect(opener).toBeFocused()
+ await expect(p.locator('.tt-toast [role=status]')).toHaveText('Draft discarded')
+})
+test('toast has one live region and can be dismissed',async({page:p})=>{
+ const trigger=p.getByRole('button',{name:'Show toast'})
+ const region=p.locator('.kit [role=status]')
+ await region.evaluate(node=>{
+  const updates=[]
+  new MutationObserver(()=>updates.push(node.textContent))
+   .observe(node,{childList:true,subtree:true,characterData:true})
+  node.updates=updates
+ })
+ await trigger.click()
+ await trigger.click()
+ expect(await region.evaluate(node=>node.updates)).toEqual(['Invoice ready'])
+ await expect(p.locator('.kit [role=status]')).toHaveCount(1)
+ await expect(p.locator('.kit [role=status]')).toHaveText('Invoice ready')
+ await p.getByRole('button',{name:'Dismiss'}).click()
+ await expect(trigger).toBeFocused()
+ await expect(p.locator('.kit [role=status]')).toBeEmpty()
+})
+test('status text, external hint and keyboard navigation',async({page:p})=>{
+ await expect(p.locator('.tt-badge')).toHaveText(['Draft','Pending','Paid','Overdue'])
+ const external=p.getByRole('link',{name:/GitHub.*new tab/})
+ await expect(external).toHaveAttribute('rel','noopener noreferrer')
+ await expect(external).toHaveAttribute('target','_blank')
+ await p.getByText('Browse tokens').focus()
+ await p.keyboard.press('Enter')
+ await expect(p).toHaveURL(/#tokens$/)
+})

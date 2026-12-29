@@ -1,0 +1,33 @@
+import {mkdirSync,writeFileSync,mkdtempSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {resolve} from 'node:path'
+import {build} from 'vite'
+import {chromium} from 'playwright'
+const root=mkdtempSync('dist/consumer-')
+const [pack]=JSON.parse(execFileSync(process.execPath,[process.env.npm_execpath,'pack','./dist/ui','--json','--ignore-scripts','--pack-destination',root],{encoding:'utf8'}))
+const pkg=root+'/node_modules/@tubatek/ui'
+mkdirSync(pkg,{recursive:true})
+execFileSync('tar',['-xzf',resolve(root,pack.filename),'-C',resolve(pkg),'--strip-components=1'])
+writeFileSync(root+'/index.html','<div id="app"></div><script type="module" src="./main.ts"></script>')
+writeFileSync(root+'/main.ts',`import {createApp,h} from 'vue'
+import {TtButton,TtBadge,TtDialog,TtLink,TtToast} from '@tubatek/ui'
+import '@tubatek/ui/style.css'
+createApp({render:()=>h('main',[
+ h(TtButton,{},()=> 'Hello'),h(TtBadge,{tone:'info',label:'Demo'}),
+ h(TtDialog,{open:false,title:'Title'}),h(TtLink,{href:'#app'},()=> 'Back'),
+ h(TtToast,{message:'Ready'})
+])}).mount('#app')`)
+execFileSync(process.execPath,['node_modules/typescript/bin/tsc','--noEmit','--strict','--target','ES2022','--moduleResolution','bundler','--module','ESNext',root+'/main.ts'],{stdio:'inherit'})
+await build({root,configFile:false,logLevel:'error',build:{outDir:'out'}})
+const {preview}=await import('vite')
+const server=await preview({root,configFile:false,build:{outDir:'out'},preview:{port:process.platform==='linux'?4193:4192,host:'127.0.0.1'}})
+try{
+ const browser=await chromium.launch()
+ try{
+  const p=await browser.newPage()
+  await p.goto(server.resolvedUrls.local[0])
+  await p.locator('main:has(.tt-button):has(.tt-badge):has(.tt-dialog):has(.tt-link):has(.tt-toast)').waitFor({timeout:5000})
+  if(await p.locator('.tt-button').evaluate(n=>getComputedStyle(n).minHeight)!=='44px')throw Error('CSS missing')
+  console.log('Packed Vue consumer passed',pack.filename)
+ }finally{await browser.close()}
+}finally{await server.close()}

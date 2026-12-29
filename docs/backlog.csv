@@ -11,12 +11,12 @@ DS-02C,DS-02,Đổi tenant,P0,DS-01,Engineering,Implemented,Xóa override cũ kh
 DS-02D,DS-02,Biểu tượng,P1,DS-01,Engineering,Implemented,20 icon có nhãn hoặc được ẩn khỏi trình đọc màn hình
 DS-02E,DS-02,Grid,P0,DS-01,Engineering,Implemented,Mẫu 4/8/12 cột tại 360/768/1440px không tràn
 DS-02F,DS-02,Mật độ,P0,DS-01,Engineering,Implemented,Hai mức compact và comfortable giữ focus khi chuyển
-DS-03A,DS-03,Button,P0,DS-02,Engineering,Planned,Enter và Space kích hoạt một lần và loading chặn nhấn lặp
-DS-03B,DS-03,Link,P0,DS-02,Engineering,Planned,Điều hướng với bàn phím và phân biệt liên kết ngoài
-DS-03C,DS-03,Badge,P0,DS-02,Engineering,Planned,Bốn trạng thái có nhãn chữ ngoài màu
-DS-03D,DS-03,Dialog,P0,DS-02,Engineering,Planned,Giữ focus trong hộp thoại và trả focus khi đóng
-DS-03E,DS-03,Toast,P0,DS-02,Engineering,Planned,Thông báo được đọc một lần và có nút đóng
-DS-03F,DS-03,Đóng gói,P0,DS-02,Engineering,Planned,App Vue trống import từng control không phụ thuộc Lab
+DS-03A,DS-03,Button,P0,DS-02,Engineering,Implemented,Enter và Space kích hoạt một lần và loading chặn nhấn lặp
+DS-03B,DS-03,Link,P0,DS-02,Engineering,Implemented,Điều hướng với bàn phím và phân biệt liên kết ngoài
+DS-03C,DS-03,Badge,P0,DS-02,Engineering,Implemented,Bốn trạng thái có nhãn chữ ngoài màu
+DS-03D,DS-03,Dialog,P0,DS-02,Engineering,Implemented,Giữ focus trong hộp thoại và trả focus khi đóng
+DS-03E,DS-03,Toast,P0,DS-02,Engineering,Implemented,Thông báo được đọc một lần và có nút đóng
+DS-03F,DS-03,Đóng gói,P0,DS-02,Engineering,Implemented,App Vue trống import từng control không phụ thuộc Lab
 DS-04A,DS-04,Field,P0,DS-03,Engineering,Planned,Label và lỗi liên kết đúng với id khi lặp trường
 DS-04B,DS-04,Select,P0,DS-03,Engineering,Planned,Tìm tiếng Việt và chọn bằng phím rồi Escape
 DS-04C,DS-04,Số tiền,P0,DS-03,Engineering,Planned,Nhập VND và USD không mất phần thập phân hợp lệ

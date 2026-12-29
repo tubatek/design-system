@@ -1,5 +1,5 @@
 import t from '../../packages/tokens/foundations.json'
-import {Shapes,Columns3,LayoutGrid,BookOpen,Palette,Type,Ruler,Radius,Braces,Map,PanelsTopLeft,PenTool} from '@lucide/vue'
+import {Blocks,Shapes,Columns3,LayoutGrid,BookOpen,Palette,Type,Ruler,Radius,Braces,Map,PanelsTopLeft,PenTool} from '@lucide/vue'
 import {ref} from 'vue'
 
 export const vi=ref(localStorage.getItem('tt-lang')==='vi')
@@ -12,6 +12,7 @@ export const pages=[
  ['type','Typography','Kiểu chữ',Type],
  ['space','Spacing','Khoảng cách',Ruler],
  ['radius','Radius','Bo góc',Radius],
+ ['core','Core components','Thành phần UI',Blocks],
  ['theme','Theme studio','Chủ đề',Palette],
  ['icons','Icons','Biểu tượng',Shapes],
  ['layout','Layout','Bố cục',Columns3],

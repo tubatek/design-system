@@ -1,0 +1,5 @@
+export {default as TtButton} from './Button.vue'
+export {default as TtLink} from './Link.vue'
+export {default as TtBadge} from './Badge.vue'
+export {default as TtDialog} from './Dialog.vue'
+export {default as TtToast} from './Toast.vue'
