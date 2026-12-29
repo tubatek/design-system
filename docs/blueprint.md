@@ -19,7 +19,7 @@ TubaTek MFE quản lý vòng đời ứng dụng. Design System cung cấp giao 
 ## Quy tắc thiết kế
 
 1. Mỗi vùng có tiêu đề, trạng thái và một hành động chính nổi bật. Giữ bộ lọc khi quay về danh sách. Hiển thị lý do khi người dùng không thể thao tác.
-2. Đề xuất dùng biểu tượng T xếp lớp và indigo cho thương hiệu. Slate cho phân cấp thông tin. Teal, amber và rose biểu đạt trạng thái kèm nhãn. Không dùng màu làm tín hiệu duy nhất. Logo vẫn chờ duyệt.
+2. Dùng biểu tượng T xếp lớp và indigo cho thương hiệu. Slate cho phân cấp thông tin. Teal, amber và rose biểu đạt trạng thái kèm nhãn. Không dùng màu làm tín hiệu duy nhất. Founder đã duyệt logo và màu chủ đạo.
 3. Inter hỗ trợ chữ Việt trong Lab. Ưu tiên đơn vị rem, khoảng cách lưới 4px, số tabular cho tiền, căn phải cột số. Ghi rõ đơn vị và phân biệt giá trị trống với số 0. Thử chuỗi dài như “Điều chỉnh công nợ phải thu”.
 4. Tách rõ trạng thái rỗng, đang tải, lỗi có thể thử lại và bị từ chối. Tác vụ phá hủy cần nêu đối tượng và hậu quả. Chỉ hiển thị thành công sau phản hồi nghiệp vụ trong sản phẩm thật.
 5. Mục tiêu WCAG 2.2 AA từ sprint đầu. Kiểm tra tương phản, focus, thứ tự đọc, zoom, chạm và bàn phím từng thay đổi. DS-09 dành cho đánh giá toàn luồng và thiết bị hỗ trợ.
@@ -31,7 +31,7 @@ TubaTek MFE quản lý vòng đời ứng dụng. Design System cung cấp giao 
 - Chỉ sửa nguồn JSON. Giá trị cơ sở như `--tt-color-indigo-600` được ánh xạ sang vai trò như `--tt-action`. Code sản phẩm dùng vai trò. Thêm token riêng của component khi có nhu cầu tùy biến độc lập được chứng minh trong hai tình huống.
 - CSS cung cấp biến có tiền tố tt. JSON giữ tham chiếu và thang giá trị gốc. Font cần được đóng gói với ứng dụng. Không tải CSS ngoài theo giá trị nhập của người dùng.
 - Shell nạp CSS một lần. Chọn theme bằng data-tt-theme trên từng vùng. Shadow DOM nhận biến kế thừa từ host. Tránh tự nạp lại bộ mặc định vào từng shadow root vì có thể ghi đè vai trò đang kế thừa.
-- DS-02 sẽ kiểm tra override theo danh sách cho phép, kiểu giá trị và tương phản. Khi đổi tenant, xóa override, hủy tác vụ cũ và chỉ áp dụng phản hồi đúng phiên. CSS không cung cấp ranh giới bảo mật. Server sản phẩm phải xác thực quyền cho từng thao tác.
+- DS-02 kiểm tra override theo danh sách cho phép, kiểu giá trị và tương phản. Khi đổi tenant, xóa override, hủy tác vụ cũ và chỉ áp dụng phản hồi đúng phiên. CSS không cung cấp ranh giới bảo mật. Server sản phẩm phải xác thực quyền cho từng thao tác.
 - DS-10 sẽ thỏa thuận major của theme giữa host và app, truyền snapshot chỉ đọc và hàm hủy đăng ký. Không giữ dữ liệu khách hàng trong event theme. Dọn style và listener khi unmount. Nếu major không khớp, dùng bản tương thích đã ghim hoặc dừng vùng lỗi.
 - Lab chỉ dùng fixture và lưu tùy chọn ngôn ngữ, sáng/tối trên trình duyệt. Không đưa PII, khóa truy cập hay tài nguyên tenant vào fixture, telemetry, screenshot hoặc catalog MCP.
 

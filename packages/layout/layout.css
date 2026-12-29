@@ -1,0 +1,10 @@
+[data-tt-density="compact"] { --tt-control-height:32px; --tt-gutter:8px }
+[data-tt-density="comfortable"] { --tt-control-height:44px; --tt-gutter:16px }
+.tt-grid {
+  display:grid;
+  grid-template-columns:repeat(var(--tt-columns,4),minmax(0,1fr));
+  gap:var(--tt-gutter,16px);
+}
+.tt-grid > * { min-width:0; overflow-wrap:anywhere }
+@media(min-width:768px){.tt-grid{--tt-columns:8}}
+@media(min-width:1200px){.tt-grid{--tt-columns:12}}

@@ -1,16 +1,16 @@
 ID,Sprint,Task,Priority,Dependency,Owner,Status,Acceptance
 DS-01A,DS-01,Nguyên tắc,P0,-,Engineering,Implemented,Có quy tắc phân cấp thông tin và ví dụ hóa đơn
-DS-01B,DS-01,Nhận diện,P0,DS-01A,Founder,Review,Founder duyệt biểu tượng và màu chủ đạo trên hai nền
+DS-01B,DS-01,Nhận diện,P0,DS-01A,Founder,Approved,Founder duyệt biểu tượng và màu chủ đạo trên hai nền
 DS-01C,DS-01,Token,P0,DS-01A,Engineering,Implemented,102 tên CSS duy nhất và 18 vai trò đồng nhất hai mode
 DS-01D,DS-01,Xuất bản nội bộ,P0,DS-01C,Engineering,Implemented,CSS và JSON khớp nguồn khi build sạch
 DS-01E,DS-01,Lab,P0,DS-01D,Engineering,Implemented,Tìm và sao chép biến bằng bàn phím trên ba engine
 DS-01F,DS-01,Kiểm tra,P0,DS-01E,Engineering,Implemented,Không tràn trang tại 320px và kiểm tra tương phản hai mode
-DS-02A,DS-02,Theme API,P0,DS-01,Engineering,Planned,apply và reset trên hai vùng lồng nhau không đổi vùng anh em
-DS-02B,DS-02,White label,P0,DS-01,Engineering,Planned,Chỉ nhận màu hợp lệ trong danh sách vai trò cho phép
-DS-02C,DS-02,Đổi tenant,P0,DS-01,Engineering,Planned,Xóa override cũ khi chuyển A sang B kể cả khi tải A hoàn tất muộn
-DS-02D,DS-02,Biểu tượng,P1,DS-01,Engineering,Planned,20 icon có nhãn hoặc được ẩn khỏi trình đọc màn hình
-DS-02E,DS-02,Grid,P0,DS-01,Engineering,Planned,Mẫu 4/8/12 cột tại 360/768/1440px không tràn
-DS-02F,DS-02,Mật độ,P0,DS-01,Engineering,Planned,Hai mức compact và comfortable giữ focus khi chuyển
+DS-02A,DS-02,Theme API,P0,DS-01,Engineering,Implemented,apply và reset trên hai vùng lồng nhau không đổi vùng anh em
+DS-02B,DS-02,White label,P0,DS-01,Engineering,Implemented,Chỉ nhận màu hợp lệ trong danh sách vai trò cho phép
+DS-02C,DS-02,Đổi tenant,P0,DS-01,Engineering,Implemented,Xóa override cũ khi chuyển A sang B kể cả khi tải A hoàn tất muộn
+DS-02D,DS-02,Biểu tượng,P1,DS-01,Engineering,Implemented,20 icon có nhãn hoặc được ẩn khỏi trình đọc màn hình
+DS-02E,DS-02,Grid,P0,DS-01,Engineering,Implemented,Mẫu 4/8/12 cột tại 360/768/1440px không tràn
+DS-02F,DS-02,Mật độ,P0,DS-01,Engineering,Implemented,Hai mức compact và comfortable giữ focus khi chuyển
 DS-03A,DS-03,Button,P0,DS-02,Engineering,Planned,Enter và Space kích hoạt một lần và loading chặn nhấn lặp
 DS-03B,DS-03,Link,P0,DS-02,Engineering,Planned,Điều hướng với bàn phím và phân biệt liên kết ngoài
 DS-03C,DS-03,Badge,P0,DS-02,Engineering,Planned,Bốn trạng thái có nhãn chữ ngoài màu

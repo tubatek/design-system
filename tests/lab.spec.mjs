@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 test.setTimeout(120000)
-const routes=['overview','start','brand','color','type','space','radius','tokens','play','roadmap']
+const routes=['overview','start','brand','color','type','space','radius','tokens','play','theme','icons','layout','roadmap']
 test('navigation and preferences',async({page:p})=>{
  await p.goto('/')
  await p.getByText('Explore tokens').click()
@@ -46,10 +46,10 @@ test('invoice sandbox',async({page:p})=>{
  await click('Invoice')
  await expect(p.locator('.invoice')).toContainText('Demo customer')
 })
-test('mobile routes stay local',async({page:p})=>{
+test('mobile routes stay local',async({page:p,baseURL})=>{
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
- p.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:4187/'))errors.push(r.url())})
+ p.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==baseURL)errors.push(r.url())})
  await p.setViewportSize({width:320,height:740})
  await p.goto('/')
  await p.locator('button.mobile').click()

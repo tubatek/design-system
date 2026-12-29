@@ -1,8 +1,10 @@
 # TubaTek Design System
 
-Bản nội bộ 0.1.0 · DS-01 · Private · UNLICENSED
+Bản nội bộ 0.2.0 · DS-02 · Private · UNLICENSED
 
 [Blueprint](docs/blueprint.md) · [Roadmap 12 tháng](docs/roadmap.md) · [Backlog 72 mục](docs/backlog.csv) · [Nghiệm thu DS-01](docs/ds-01.md) · [Giao diện mobile](docs/mobile.png)
+
+[DS-02 và API](docs/ds-02.md) · [Theme Studio](http://127.0.0.1:4186/#theme) · [Icons](http://127.0.0.1:4186/#icons) · [Layout](http://127.0.0.1:4186/#layout)
 
 ![TubaTek Design Lab](docs/lab.png)
 
@@ -37,4 +39,4 @@ npx playwright install chromium firefox webkit
 npm run verify
 ```
 
-Lệnh verify build ứng dụng tĩnh vào dist/lab, chạy test trên cổng 4187 và audit dependency. Để xem bản build riêng dùng npm run preview khi test đã dừng. Chưa có bước publish. Gói bên thứ ba giữ giấy phép riêng, gồm Inter, Lucide và Vue. Rà soát và đóng gói thông báo bản quyền trước khi phân phối.
+Lệnh verify build ứng dụng tĩnh vào dist/lab, chạy test trên cổng 4187 trên Windows hoặc 4188 trên Linux và audit dependency. Để xem bản build riêng dùng npm run preview khi test đã dừng. Chưa có bước publish. Gói bên thứ ba giữ giấy phép riêng, gồm Inter, Lucide và Vue. Rà soát và đóng gói thông báo bản quyền trước khi phân phối.
