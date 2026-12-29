@@ -29,3 +29,26 @@
 .tt-options{position:absolute;top:100%;left:0;right:0;z-index:3;max-height:180px;overflow:auto;border:1px solid var(--tt-line);background:var(--tt-surface);border-radius:8px;box-shadow:0 8px 24px #12142c20}
 .tt-options :is([role=option],[role=status]){padding:12px;cursor:pointer}
 .tt-options :is(.tt-active,[role=option]:hover){color:var(--tt-link);background:var(--tt-selected)}
+.tt-data{font:var(--tt-type-body);color:var(--tt-ink);min-width:0;max-width:100%}
+.tt-data *{box-sizing:border-box}
+.tt-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;font:var(--tt-type-label)}
+.tt-tools:last-child{margin-bottom:0}
+.tt-tools span:first-child{margin-right:auto}
+.tt-tools [role=status]{margin-left:auto}
+.tt-tools :is(input,button,select),.tt-editor{color:var(--tt-ink);background:var(--tt-surface);border:1px solid var(--tt-secondary);border-radius:8px;min-height:36px;font:inherit;padding:6px 10px;max-width:100%;min-width:0}
+.tt-tools input{width:min(340px,100%)}
+.tt-tools button:enabled:hover{background:var(--tt-selected);color:var(--tt-link)}
+.tt-tools button:disabled{opacity:.5}
+.tt-viewport{max-height:470px;overflow:auto;position:relative;border:1px solid var(--tt-line);border-radius:12px;background:var(--tt-surface);overscroll-behavior:contain}
+.tt-viewport [role=row]{display:grid;grid-template-columns:var(--tt-track);min-width:var(--tt-min);width:100%;height:var(--tt-row);border-bottom:1px solid var(--tt-line)}
+.tt-head{position:sticky;top:0;z-index:1;background:var(--tt-muted);font:var(--tt-type-label)}
+.tt-head button{background:none;border:0;cursor:pointer;padding:0;font:inherit;color:inherit}
+.tt-window{position:relative;min-width:var(--tt-min)}
+.tt-window [role=row]{position:absolute}
+.tt-window [role=row]:hover{background:var(--tt-subtle)}
+.tt-window [role=row][aria-selected=true]{background:var(--tt-selected)}
+.tt-viewport :is([role=gridcell],[role=columnheader]){padding:0 10px;align-content:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-viewport .tt-number{text-align:right;font-variant-numeric:tabular-nums}
+.tt-viewport [role=gridcell]:first-child,.tt-head [role=columnheader]:first-child{text-align:center}
+.tt-viewport input[type=checkbox]{accent-color:var(--tt-action);width:16px;height:16px;margin:0;vertical-align:middle}
+.tt-viewport [role=gridcell]:focus,.tt-editor:focus{outline:2px solid var(--tt-focus);outline-offset:-3px}

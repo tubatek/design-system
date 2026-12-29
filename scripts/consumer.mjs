@@ -10,9 +10,10 @@ mkdirSync(pkg,{recursive:true})
 execFileSync('tar',['-xzf',resolve(root,pack.filename),'-C',resolve(pkg),'--strip-components=1'])
 writeFileSync(root+'/index.html','<div id="app"></div><script type="module" src="./main.ts"></script>')
 writeFileSync(root+'/main.ts',`import {createApp,h} from 'vue'
-import {TtButton,TtBadge,TtDialog,TtLink,TtToast,TtInput,TtDate,TtSelect,TtMoney,parseMoney} from '@tubatek/ui'
+import {TtButton,TtBadge,TtDialog,TtLink,TtToast,TtInput,TtDate,TtSelect,TtMoney,parseMoney,TtDataGrid} from '@tubatek/ui'
 import '@tubatek/ui/style.css'
 createApp({render:()=>h('main',[
+ h(TtDataGrid,{label:'Orders',rows:[{id:'A'}],columns:[{key:'id',label:'ID'}]}),
  h(TtInput,{label:'Name',modelValue:''}),h(TtDate,{label:'Date',modelValue:''}),
  h(TtSelect,{label:'City',modelValue:'',options:[]}),h(TtMoney,{label:'Limit',modelValue:parseMoney('1','USD')!,currency:'USD'}),
  h(TtButton,{},()=> 'Hello'),h(TtBadge,{tone:'info',label:'Demo'}),
@@ -29,6 +30,7 @@ try{
   const p=await browser.newPage()
   await p.goto(server.resolvedUrls.local[0])
   await p.locator('main:has(.tt-button):has(.tt-badge):has(.tt-dialog):has(.tt-link):has(.tt-toast)').waitFor({timeout:5000})
+  await p.locator('[role=grid] [data-id=A]').waitFor({timeout:5000})
   if(await p.locator('.tt-field input').count()!==4)throw Error('Missing inputs')
   if(await p.locator('.tt-button').evaluate(n=>getComputedStyle(n).minHeight)!=='44px')throw Error('CSS missing')
   console.log('Packed Vue consumer passed',pack.filename)

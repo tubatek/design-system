@@ -23,12 +23,12 @@ DS-04C,DS-04,Số tiền,P0,DS-03,Engineering,Implemented,Nhập VND và USD kh�
 DS-04D,DS-04,Ngày,P0,DS-03,Engineering,Implemented,Ngày nghiệp vụ giữ nguyên tại UTC và UTC+7
 DS-04E,DS-04,Validation,P0,DS-03,Engineering,Implemented,Chỉ dùng kết quả kiểm tra bất đồng bộ mới nhất
 DS-04F,DS-04,Form khách hàng,P0,DS-03,Engineering,Implemented,Submit lỗi focus trường đầu và sửa giữ giá trị còn lại
-DS-05A,DS-05,Cột,P0,DS-04,Engineering,Planned,Số căn phải và tiêu đề có tên truy cập
-DS-05B,DS-05,Sắp xếp,P0,DS-04,Engineering,Planned,Sort ổn định bao gồm giá trị rỗng
-DS-05C,DS-05,Lọc,P0,DS-04,Engineering,Planned,Reset trả đúng tập gốc và bỏ phản hồi cũ
-DS-05D,DS-05,Phân trang,P0,DS-04,Engineering,Planned,Đổi trang không mất lựa chọn theo khóa
-DS-05E,DS-05,Ảo hóa,P1,DS-04,Engineering,Planned,10000 dòng giả lập và dưới 150 dòng DOM
-DS-05F,DS-05,Bàn phím,P0,DS-04,Engineering,Planned,Đi từ ô đầu tới cuối và trả focus sau chỉnh sửa
+DS-05A,DS-05,Cột,P0,DS-04,Engineering,Implemented,Số căn phải và tiêu đề có tên truy cập
+DS-05B,DS-05,Sắp xếp,P0,DS-04,Engineering,Implemented,Sort ổn định bao gồm giá trị rỗng
+DS-05C,DS-05,Lọc,P0,DS-04,Engineering,Implemented,Reset trả đúng tập gốc và bỏ phản hồi cũ
+DS-05D,DS-05,Phân trang,P0,DS-04,Engineering,Implemented,Đổi trang không mất lựa chọn theo khóa
+DS-05E,DS-05,Ảo hóa,P1,DS-04,Engineering,Implemented,10000 dòng giả lập và dưới 150 dòng DOM
+DS-05F,DS-05,Bàn phím,P0,DS-04,Engineering,Implemented,Đi từ ô đầu tới cuối và trả focus sau chỉnh sửa
 DS-06A,DS-06,Shell,P0,DS-05,Engineering,Planned,Skip link tới main và chỉ một landmark chính
 DS-06B,DS-06,Menu,P0,DS-05,Engineering,Planned,Đóng drawer bằng Escape rồi trả focus
 DS-06C,DS-06,Breadcrumb,P0,DS-05,Engineering,Planned,Deep link và Back giữ đúng cấp đang chọn

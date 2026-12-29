@@ -12,6 +12,7 @@ export const pages=[
  ['type','Typography','Kiểu chữ',Type],
  ['space','Spacing','Khoảng cách',Ruler],
  ['radius','Radius','Bo góc',Radius],
+ ['grid','Data grid','Bảng dữ liệu',Columns3],
  ['forms','Forms & validation','Biểu mẫu',ListChecks],
  ['core','Core components','Thành phần UI',Blocks],
  ['theme','Theme studio','Chủ đề',Palette],
