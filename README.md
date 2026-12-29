@@ -1,8 +1,10 @@
 # TubaTek Design System
 
-Bản nội bộ 0.5.0 · DS-05 · Private · UNLICENSED
+Bản nội bộ 0.6.0 · DS-06 · Private · UNLICENSED
 
 [Blueprint](docs/blueprint.md) · [Roadmap 12 tháng](docs/roadmap.md) · [Backlog 72 mục](docs/backlog.csv) · [Nghiệm thu DS-01](docs/ds-01.md) · [Giao diện mobile](docs/mobile.png)
+
+[DS-06 và API App Shell](docs/ds-06.md) · [Khung ứng dụng](http://127.0.0.1:4186/#shell)
 
 [DS-05 và API Data Grid](docs/ds-05.md) · [Bảng 10.000 hóa đơn](http://127.0.0.1:4186/#grid)
 

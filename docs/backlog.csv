@@ -29,12 +29,12 @@ DS-05C,DS-05,Lọc,P0,DS-04,Engineering,Implemented,Reset trả đúng tập g�
 DS-05D,DS-05,Phân trang,P0,DS-04,Engineering,Implemented,Đổi trang không mất lựa chọn theo khóa
 DS-05E,DS-05,Ảo hóa,P1,DS-04,Engineering,Implemented,10000 dòng giả lập và dưới 150 dòng DOM
 DS-05F,DS-05,Bàn phím,P0,DS-04,Engineering,Implemented,Đi từ ô đầu tới cuối và trả focus sau chỉnh sửa
-DS-06A,DS-06,Shell,P0,DS-05,Engineering,Planned,Skip link tới main và chỉ một landmark chính
-DS-06B,DS-06,Menu,P0,DS-05,Engineering,Planned,Đóng drawer bằng Escape rồi trả focus
-DS-06C,DS-06,Breadcrumb,P0,DS-05,Engineering,Planned,Deep link và Back giữ đúng cấp đang chọn
-DS-06D,DS-06,Workspace,P0,DS-05,Engineering,Planned,Chuyển tổ chức xóa lựa chọn và thông báo cũ
-DS-06E,DS-06,Phân quyền,P0,DS-05,Engineering,Planned,Ẩn mục bị cấm và mô phỏng phản hồi 403 an toàn
-DS-06F,DS-06,Lỗi app,P0,DS-05,Engineering,Planned,Một vùng lỗi có retry và menu còn hoạt động
+DS-06A,DS-06,Shell,P0,DS-05,Engineering,Implemented,Skip link tới main và chỉ một landmark chính
+DS-06B,DS-06,Menu,P0,DS-05,Engineering,Implemented,Đóng drawer bằng Escape rồi trả focus
+DS-06C,DS-06,Breadcrumb,P0,DS-05,Engineering,Implemented,Deep link và Back giữ đúng cấp đang chọn
+DS-06D,DS-06,Workspace,P0,DS-05,Engineering,Implemented,Chuyển tổ chức xóa lựa chọn và thông báo cũ
+DS-06E,DS-06,Phân quyền,P0,DS-05,Engineering,Implemented,Ẩn mục bị cấm và mô phỏng phản hồi 403 an toàn
+DS-06F,DS-06,Lỗi app,P0,DS-05,Engineering,Implemented,Một vùng lỗi có retry và menu còn hoạt động
 DS-07A,DS-07,Danh sách,P0,DS-06,Engineering,Planned,Có mẫu đang tải trống lỗi và có dữ liệu
 DS-07B,DS-07,Chi tiết,P0,DS-06,Engineering,Planned,Mở từ danh sách rồi quay lại giữ bộ lọc
 DS-07C,DS-07,Chứng từ,P0,DS-06,Engineering,Planned,Tổng dòng khớp tổng hóa đơn trên ba bộ fixture

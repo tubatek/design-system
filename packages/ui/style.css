@@ -52,3 +52,29 @@
 .tt-viewport [role=gridcell]:first-child,.tt-head [role=columnheader]:first-child{text-align:center}
 .tt-viewport input[type=checkbox]{accent-color:var(--tt-action);width:16px;height:16px;margin:0;vertical-align:middle}
 .tt-viewport [role=gridcell]:focus,.tt-editor:focus{outline:2px solid var(--tt-focus);outline-offset:-3px}
+.tt-shell{position:relative;min-width:0;background:var(--tt-surface);color:var(--tt-ink);font:var(--tt-type-body);border:1px solid var(--tt-line);border-radius:16px;overflow-wrap:anywhere;container-type:inline-size}
+.tt-shell *{box-sizing:border-box}
+.tt-skip{position:absolute;top:0;left:0;clip-path:inset(50%);color:var(--tt-link);background:var(--tt-surface);padding:10px}
+.tt-skip:focus{clip-path:none;z-index:2}
+.tt-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--tt-line)}
+.tt-top strong{margin-right:auto;font-size:18px}
+.tt-top select,.tt-open{min-height:38px;max-width:100%;padding:6px 10px;color:var(--tt-ink);background:var(--tt-surface);font:var(--tt-type-label);border:1px solid var(--tt-secondary);border-radius:8px;cursor:pointer}
+.tt-layout{display:grid;grid-template-columns:190px minmax(0,1fr)}
+.tt-shell .tt-side,.tt-shell .tt-links{padding:14px 10px}
+.tt-shell .tt-side{border-right:1px solid var(--tt-line);background:var(--tt-subtle);border-bottom-left-radius:16px}
+.tt-shell :is(.tt-side,.tt-links) a{display:flex;align-items:center;gap:10px;padding:12px;border-radius:9px;margin-bottom:4px;font:var(--tt-type-label);text-decoration:none;color:var(--tt-secondary)}
+.tt-shell :is(.tt-side,.tt-links) a:is(:hover,[aria-current]){color:var(--tt-link);background:var(--tt-selected)}
+.tt-shell .tt-view{padding:24px;min-width:0;min-height:370px;scroll-margin-top:80px}
+.tt-shell .tt-view:focus-visible{outline:2px solid var(--tt-focus);outline-offset:-3px}
+.tt-shell .tt-path{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0;font-size:13px;color:var(--tt-secondary)}
+.tt-shell .tt-path a{display:inline;color:var(--tt-link);font:inherit;min-height:auto;margin:0;padding:0;text-decoration:underline}
+.tt-shell .tt-open{display:none}
+.tt-region-error p{margin:0 0 14px}
+.tt-refused strong{font-size:32px}
+@container (max-width:720px){
+ .tt-shell .tt-open{display:block}
+ .tt-layout{grid-template-columns:minmax(0,1fr)}
+ .tt-shell .tt-side{display:none}
+ .tt-shell .tt-view{padding:16px}
+ .tt-top{padding:12px;gap:8px}
+}
