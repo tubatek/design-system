@@ -1,8 +1,10 @@
 # TubaTek Design System
 
-Bản nội bộ 0.3.0 · DS-03 · Private · UNLICENSED
+Bản nội bộ 0.4.0 · DS-04 · Private · UNLICENSED
 
 [Blueprint](docs/blueprint.md) · [Roadmap 12 tháng](docs/roadmap.md) · [Backlog 72 mục](docs/backlog.csv) · [Nghiệm thu DS-01](docs/ds-01.md) · [Giao diện mobile](docs/mobile.png)
+
+[DS-04](docs/ds-04.md) · [Biểu mẫu](http://127.0.0.1:4186/#forms) · [Nguồn nhận diện](docs/identity.md)
 
 [Core UI và hướng dẫn cài đặt](docs/ds-03.md) · [Core components](http://127.0.0.1:4186/#core)
 
@@ -23,7 +25,7 @@ Mở [Design Lab](http://127.0.0.1:4186/). Chọn VI để chuyển sang tiếng
 
 ## Dùng token trong app
 
-Chạy `npm run tokens` rồi sao chép dist/tokens/tokens.css vào thư mục phục vụ trang HTML. JSON đi kèm giữ cấu trúc nguồn để dùng với tooling. App tự cung cấp font Inter hoặc dùng fallback.
+Chạy `npm run tokens` rồi sao chép dist/tokens/tokens.css vào thư mục phục vụ trang HTML. JSON đi kèm giữ cấu trúc nguồn để dùng với tooling. Dùng font hệ thống.
 
 ```html
 <link rel="stylesheet" href="./tokens.css">
@@ -41,4 +43,4 @@ npx playwright install chromium firefox webkit
 npm run verify
 ```
 
-Lệnh verify build ứng dụng tĩnh vào dist/lab, chạy test trên cổng 4187 trên Windows hoặc 4188 trên Linux và audit dependency. Để xem bản build riêng dùng npm run preview khi test đã dừng. Chưa có bước publish. Gói bên thứ ba giữ giấy phép riêng, gồm Inter, Lucide và Vue. Rà soát và đóng gói thông báo bản quyền trước khi phân phối.
+Lệnh verify build ứng dụng tĩnh vào dist/lab, chạy test trên cổng 4187 trên Windows hoặc 4188 trên Linux và audit dependency. Để xem bản build riêng dùng npm run preview khi test đã dừng. Chưa có bước publish. Gói bên thứ ba giữ giấy phép riêng, gồm Vue. Rà soát và đóng gói thông báo bản quyền trước khi phân phối.

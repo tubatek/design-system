@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Home,Search,Menu,Plus,Check,X,Trash2,Pencil,Download,Upload,Settings,User,Users,Calendar,FileText,Filter,Bell,ArrowRight,Sun,Moon} from '@lucide/vue'
+import {Home,Search,Menu,Plus,Check,X,Trash2,Pencil,Download,Upload,Settings,User,Users,Calendar,FileText,Filter,Bell,ArrowRight,Sun,Moon} from './symbols'
 export const icons={Home,Search,Menu,Plus,Check,X,Trash2,Pencil,Download,Upload,Settings,User,Users,Calendar,FileText,Filter,Bell,ArrowRight,Sun,Moon}
 </script>
 <script setup lang="ts">

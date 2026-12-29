@@ -1,0 +1,81 @@
+import {test,expect} from '@playwright/test'
+import {parseMoney,latestValidation} from '../packages/ui/forms.ts'
+
+test('decimal strings preserve precision and reject ambiguous amounts',()=>{
+ expect(parseMoney('9007199254740993123456.01','USD')).toBe('9007199254740993123456.01')
+ expect(parseMoney('0003,2','USD')).toBe('3.20')
+ expect(parseMoney('0','VND')).toBe('0')
+ for(const bad of ['','1.000','12.345','-1','5e6','1,234.50']){
+   expect(parseMoney(bad,'USD')).toBeNull()
+   expect(parseMoney(bad,'VND')).toBeNull()
+ }
+})
+test('old results and late errors never win',async()=>{
+ const check=latestValidation()
+ let finish,fail
+ const first=check.run(()=>new Promise(resolve=>finish=resolve))
+ const second=check.run(()=>new Promise((_,reject)=>fail=reject))
+ expect(await check.run(async()=>true)).toEqual({result:true})
+ finish(false)
+ fail(Error('late'))
+ expect(await first).toBeUndefined()
+ expect(await second).toBeUndefined()
+ await expect(check.run(async()=>{throw Error('offline')})).rejects.toThrow('offline')
+})
+for(const timezoneId of ['UTC','Asia/Ho_Chi_Minh']){
+ test.describe(timezoneId,()=>{
+  test.use({timezoneId})
+  test('civil date survives form validation',async({page:p})=>{
+   await p.goto('/#forms')
+   const date=p.getByLabel('Start date')
+   await date.fill('2028-02-29')
+   await p.getByRole('button',{name:'Validate'}).click()
+   await expect(date).toHaveValue('2028-02-29')
+   await expect(p.locator('dd').nth(1)).toHaveText('2028-02-29')
+  })
+ })
+}
+test('form keeps values, labels errors, handles keyboard, duplicate and reset',async({page:p})=>{
+ await p.goto('/#forms')
+ const submit=p.getByRole('button',{name:'Validate',exact:true})
+ const name=p.getByLabel('Customer name'),email=p.getByLabel('Email'),city=p.getByRole('combobox',{name:'City'})
+ await submit.click()
+ await expect(name).toBeFocused()
+ const ids=await p.locator('.tt-field input').evaluateAll(inputs=>inputs.map(i=>{
+  const error=document.getElementById(i.getAttribute('aria-describedby'))
+  return i.labels.length===1&&error?.classList.contains('tt-error')?i.id:null
+ }))
+ expect(ids).not.toContain(null)
+ expect(new Set(ids).size).toBe(5)
+ await name.fill('Demo')
+ await email.fill('used@example.com')
+ await city.fill('da nang')
+ await p.keyboard.press('Enter')
+ await expect(city).toHaveValue('Đà Nẵng')
+ await city.fill('ha noi')
+ await p.keyboard.press('Escape')
+ await expect(city).toHaveValue('Đà Nẵng')
+ await city.fill('da')
+ await p.keyboard.press('ArrowDown')
+ await p.keyboard.press('Enter')
+ await expect(city).toHaveValue('Đà Lạt')
+ await p.getByLabel('Start date').fill('2027-02-01')
+ const money=p.getByLabel(/Credit limit/)
+ await money.fill('20.05')
+ await submit.click()
+ await expect(money).toBeFocused()
+ await p.getByLabel('Currency').selectOption('USD')
+ await submit.click()
+ await expect(email).toBeFocused()
+ await expect(p.locator('.tt-error')).toHaveText('Email already in use')
+ await email.fill('test@example.com')
+ await submit.click()
+ await expect(p.locator('.summary [role=status]')).toHaveText('Validated')
+ await expect(name).toHaveValue('Demo')
+ await expect(money).toHaveValue('20.05')
+ await expect(p.locator('dd').last()).toHaveText('20.05 USD')
+ await p.getByRole('button',{name:'Reset',exact:true}).click()
+ await expect(name).toHaveValue('')
+ await expect(city).toHaveValue('')
+ await expect(p.locator('.tt-error')).toHaveCount(0)
+})

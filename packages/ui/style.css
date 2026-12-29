@@ -19,3 +19,13 @@
 .tt-dismiss{flex:none;padding:0;width:36px;min-height:36px;color:var(--tt-ink);background:var(--tt-muted);font-size:20px}
 .tt-toast{padding:10px 14px}
 .tt-sr{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;padding:0;border:0;white-space:nowrap}
+.tt-field{display:flex;flex-direction:column;position:relative;gap:7px;min-width:0;color:var(--tt-ink);font:var(--tt-type-label)}
+.tt-field input,.tt-field select{appearance:none;box-sizing:border-box;width:100%;min-width:0;min-height:var(--tt-control-height,44px);border:1px solid var(--tt-secondary);color:var(--tt-ink);background:var(--tt-surface);border-radius:var(--tt-radius-md);padding:8px 12px;font:var(--tt-type-body)}
+.tt-field select,.tt-field input[type=date]{appearance:auto}
+.tt-field :is(input,select):focus-visible{outline:2px solid var(--tt-focus);outline-offset:2px}
+.tt-field small{color:var(--tt-secondary);font-size:13px;line-height:1.5}
+.tt-field .tt-error{color:var(--tt-danger)}
+.tt-field input[aria-invalid=true]{border-color:var(--tt-danger)}
+.tt-options{position:absolute;top:100%;left:0;right:0;z-index:3;max-height:180px;overflow:auto;border:1px solid var(--tt-line);background:var(--tt-surface);border-radius:8px;box-shadow:0 8px 24px #12142c20}
+.tt-options :is([role=option],[role=status]){padding:12px;cursor:pointer}
+.tt-options :is(.tt-active,[role=option]:hover){color:var(--tt-link);background:var(--tt-selected)}

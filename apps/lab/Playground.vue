@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed,ref} from 'vue'
-import {CodeXml,Copy,Plus,RotateCcw,ArrowRight,Check} from '@lucide/vue'
+import {CodeXml,Copy,Plus,RotateCcw,ArrowRight,Check} from '../../packages/icons/symbols'
 import {lang as l} from './data'
 const emit=defineEmits<{copy:[text:string],notify:[message:string]}>()
 const tabs=[['Buttons','Nút bấm'],['Inputs','Nhập liệu'],['Badges','Nhãn'],['Invoice','Hóa đơn']]

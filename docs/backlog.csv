@@ -17,12 +17,12 @@ DS-03C,DS-03,Badge,P0,DS-02,Engineering,Implemented,Bốn trạng thái có nhã
 DS-03D,DS-03,Dialog,P0,DS-02,Engineering,Implemented,Giữ focus trong hộp thoại và trả focus khi đóng
 DS-03E,DS-03,Toast,P0,DS-02,Engineering,Implemented,Thông báo được đọc một lần và có nút đóng
 DS-03F,DS-03,Đóng gói,P0,DS-02,Engineering,Implemented,App Vue trống import từng control không phụ thuộc Lab
-DS-04A,DS-04,Field,P0,DS-03,Engineering,Planned,Label và lỗi liên kết đúng với id khi lặp trường
-DS-04B,DS-04,Select,P0,DS-03,Engineering,Planned,Tìm tiếng Việt và chọn bằng phím rồi Escape
-DS-04C,DS-04,Số tiền,P0,DS-03,Engineering,Planned,Nhập VND và USD không mất phần thập phân hợp lệ
-DS-04D,DS-04,Ngày,P0,DS-03,Engineering,Planned,Ngày nghiệp vụ giữ nguyên tại UTC và UTC+7
-DS-04E,DS-04,Validation,P0,DS-03,Engineering,Planned,Chỉ dùng kết quả kiểm tra bất đồng bộ mới nhất
-DS-04F,DS-04,Form khách hàng,P0,DS-03,Engineering,Planned,Submit lỗi focus trường đầu và sửa giữ giá trị còn lại
+DS-04A,DS-04,Field,P0,DS-03,Engineering,Implemented,Label và lỗi liên kết đúng với id khi lặp trường
+DS-04B,DS-04,Select,P0,DS-03,Engineering,Implemented,Tìm tiếng Việt và chọn bằng phím rồi Escape
+DS-04C,DS-04,Số tiền,P0,DS-03,Engineering,Implemented,Nhập VND và USD không mất phần thập phân hợp lệ
+DS-04D,DS-04,Ngày,P0,DS-03,Engineering,Implemented,Ngày nghiệp vụ giữ nguyên tại UTC và UTC+7
+DS-04E,DS-04,Validation,P0,DS-03,Engineering,Implemented,Chỉ dùng kết quả kiểm tra bất đồng bộ mới nhất
+DS-04F,DS-04,Form khách hàng,P0,DS-03,Engineering,Implemented,Submit lỗi focus trường đầu và sửa giữ giá trị còn lại
 DS-05A,DS-05,Cột,P0,DS-04,Engineering,Planned,Số căn phải và tiêu đề có tên truy cập
 DS-05B,DS-05,Sắp xếp,P0,DS-04,Engineering,Planned,Sort ổn định bao gồm giá trị rỗng
 DS-05C,DS-05,Lọc,P0,DS-04,Engineering,Planned,Reset trả đúng tập gốc và bỏ phản hồi cũ

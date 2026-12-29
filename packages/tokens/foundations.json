@@ -172,7 +172,7 @@
     }
   },
   "font": {
-    "sans": "\"Inter Variable\", \"Segoe UI\", Arial, sans-serif",
-    "mono": "\"SFMono-Regular\", Consolas, monospace"
+    "sans": "system-ui, sans-serif",
+    "mono": "ui-monospace, monospace"
   }
 }

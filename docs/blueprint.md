@@ -20,7 +20,7 @@ TubaTek MFE quản lý vòng đời ứng dụng. Design System cung cấp giao 
 
 1. Mỗi vùng có tiêu đề, trạng thái và một hành động chính nổi bật. Giữ bộ lọc khi quay về danh sách. Hiển thị lý do khi người dùng không thể thao tác.
 2. Dùng biểu tượng T xếp lớp và indigo cho thương hiệu. Slate cho phân cấp thông tin. Teal, amber và rose biểu đạt trạng thái kèm nhãn. Không dùng màu làm tín hiệu duy nhất. Founder đã duyệt logo và màu chủ đạo.
-3. Inter hỗ trợ chữ Việt trong Lab. Ưu tiên đơn vị rem, khoảng cách lưới 4px, số tabular cho tiền, căn phải cột số. Ghi rõ đơn vị và phân biệt giá trị trống với số 0. Thử chuỗi dài như “Điều chỉnh công nợ phải thu”.
+3. Dùng font hệ thống và kiểm tra dấu tiếng Việt. Ưu tiên đơn vị rem, khoảng cách lưới 4px, số tabular cho tiền, căn phải cột số. Ghi rõ đơn vị và phân biệt giá trị trống với số 0. Thử chuỗi dài như “Điều chỉnh công nợ phải thu”.
 4. Tách rõ trạng thái rỗng, đang tải, lỗi có thể thử lại và bị từ chối. Tác vụ phá hủy cần nêu đối tượng và hậu quả. Chỉ hiển thị thành công sau phản hồi nghiệp vụ trong sản phẩm thật.
 5. Mục tiêu WCAG 2.2 AA từ sprint đầu. Kiểm tra tương phản, focus, thứ tự đọc, zoom, chạm và bàn phím từng thay đổi. DS-09 dành cho đánh giá toàn luồng và thiết bị hỗ trợ.
 
@@ -49,4 +49,4 @@ Sau v1, thêm token tương thích tăng minor, sửa lỗi tương thích tăng
 | Quá tải một người | Ưu tiên P0, dời P1 và adapter ít dùng sau khi đo nhu cầu |
 | Rò rỉ qua demo | Fixture tự tạo, kiểm tra request ra ngoài và rà secrets trước push |
 
-Tham khảo cách tổ chức mẫu trang của [SAP Fiori](https://help.sap.com/docs/SAPUI5/d625376e710e40cb9d40e43e1b02933b/c0eec49db81a441e878f528c8f3d28de.html) và cách dùng [CSS custom properties trong Salesforce](https://developer.salesforce.com/docs/platform/lwc/guide/create-components-css-custom-properties.html). TubaTek tự thiết kế tên biến, đồ họa và bố cục.
+TubaTek tự thiết kế hình học, tên biến và bố cục. Xem [nguồn tài sản](identity.md).
