@@ -35,12 +35,12 @@ DS-06C,DS-06,Breadcrumb,P0,DS-05,Engineering,Implemented,Deep link và Back gi�
 DS-06D,DS-06,Workspace,P0,DS-05,Engineering,Implemented,Chuyển tổ chức xóa lựa chọn và thông báo cũ
 DS-06E,DS-06,Phân quyền,P0,DS-05,Engineering,Implemented,Ẩn mục bị cấm và mô phỏng phản hồi 403 an toàn
 DS-06F,DS-06,Lỗi app,P0,DS-05,Engineering,Implemented,Một vùng lỗi có retry và menu còn hoạt động
-DS-07A,DS-07,Danh sách,P0,DS-06,Engineering,Planned,Có mẫu đang tải trống lỗi và có dữ liệu
-DS-07B,DS-07,Chi tiết,P0,DS-06,Engineering,Planned,Mở từ danh sách rồi quay lại giữ bộ lọc
-DS-07C,DS-07,Chứng từ,P0,DS-06,Engineering,Planned,Tổng dòng khớp tổng hóa đơn trên ba bộ fixture
-DS-07D,DS-07,Phê duyệt,P0,DS-06,Engineering,Planned,Hủy xác nhận không làm đổi trạng thái
-DS-07E,DS-07,Wizard,P0,DS-06,Engineering,Planned,Quay lại bước trước giữ nháp trong phiên
-DS-07F,DS-07,Ứng dụng mẫu,P0,DS-06,Engineering,Planned,Demo khách hàng đến hóa đơn chạy offline sau khi tải
+DS-07A,DS-07,Danh sách,P0,DS-06,Engineering,Implemented,Có mẫu đang tải trống lỗi và có dữ liệu
+DS-07B,DS-07,Chi tiết,P0,DS-06,Engineering,Implemented,Mở từ danh sách rồi quay lại giữ bộ lọc
+DS-07C,DS-07,Chứng từ,P0,DS-06,Engineering,Implemented,Tổng dòng khớp tổng hóa đơn trên ba bộ fixture
+DS-07D,DS-07,Phê duyệt,P0,DS-06,Engineering,Implemented,Hủy xác nhận không làm đổi trạng thái
+DS-07E,DS-07,Wizard,P0,DS-06,Engineering,Implemented,Quay lại bước trước giữ nháp trong phiên
+DS-07F,DS-07,Ứng dụng mẫu,P0,DS-06,Engineering,Implemented,Demo khách hàng đến hóa đơn chạy offline sau khi tải
 DS-08A,DS-08,KPI,P0,DS-07,Engineering,Planned,Phân biệt số không thiếu dữ liệu và kỳ so sánh
 DS-08B,DS-08,Đồ thị,P0,DS-07,Engineering,Planned,Cột và đường có bảng tương đương
 DS-08C,DS-08,Bộ lọc kỳ,P0,DS-07,Engineering,Planned,Đổi kỳ cập nhật đồng bộ thẻ và bảng

@@ -78,3 +78,29 @@
  .tt-shell .tt-view{padding:16px}
  .tt-top{padding:12px;gap:8px}
 }
+.tt-detail,.tt-wizard{display:grid;min-width:0;gap:24px;grid-template-columns:minmax(0,1fr);color:var(--tt-ink);font:var(--tt-type-body)}
+.tt-pattern-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tt-pattern-bar>*{max-width:100%}
+.tt-list-state{padding:36px 8px;text-align:center;background:var(--tt-subtle);color:var(--tt-ink);border-radius:12px}
+.tt-wizard ol{display:flex;flex-wrap:wrap;list-style:none;gap:8px;margin:18px 0 0;padding:0}
+.tt-wizard li{flex:1 1 112px;border-radius:8px;padding:12px;background:var(--tt-muted);color:var(--tt-secondary);font:var(--tt-type-label)}
+.tt-wizard li[aria-current]{background:var(--tt-selected);color:var(--tt-link);box-shadow:inset 0 -3px var(--tt-link)}
+.tt-document{max-width:100%;min-width:0;overflow:auto;font:var(--tt-type-body);color:var(--tt-ink)}
+.tt-document table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tt-document caption{text-align:left;font-weight:600;margin-bottom:12px}
+.tt-document :is(td,th){padding:14px 12px;border-bottom:1px solid var(--tt-line);text-align:right;white-space:nowrap}
+.tt-document th:first-child{text-align:left;white-space:normal;min-width:130px;overflow-wrap:anywhere}
+.tt-document thead{background:var(--tt-subtle)}
+.tt-document tbody th{font-weight:400}
+.tt-document tfoot{background:var(--tt-selected);color:var(--tt-link);font-weight:700}
+.tt-doc-shell{min-width:0;container-type:inline-size}
+@container (max-width:540px){
+ .tt-document table,.tt-document caption,.tt-document tbody,.tt-document tfoot{display:block;width:100%}
+ .tt-document thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .tt-document tr{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 12px;border-top:1px solid var(--tt-line)}
+ .tt-document :is(th,td),.tt-document th:first-child{min-width:0;border:none;padding:3px 0;white-space:normal;overflow-wrap:anywhere}
+ .tt-document tbody th{font-weight:650}
+ .tt-document tbody td{display:flex;justify-content:space-between;gap:8px}
+ .tt-document tbody td::before{content:attr(data-label);color:var(--tt-secondary);flex-shrink:0}
+ .tt-document tfoot tr{grid-template-columns:1fr 1fr;gap:8px}
+}

@@ -2,6 +2,7 @@
 import {computed,ref,watch,watchEffect,onMounted,onUnmounted,nextTick} from 'vue'
 import {PanelLeft,Search,Sun,Moon,ArrowRight,ArrowUpRight,ChevronRight,Menu,X,Copy,Download,Check,BookOpen,Languages,Box,Layers,Braces,ExternalLink} from '../../packages/icons/symbols'
 import {lang as l,vi,pages,label,tokens,foundations,type Page} from './data'
+import Business from './Business.vue'
 import Workspace from './Workspace.vue'
 import Grid from './Grid.vue'
 import Forms from './Forms.vue'
@@ -32,12 +33,12 @@ async function copy(text:string){
  try{await navigator.clipboard.writeText(text);notify(l('Copied to clipboard','Đã sao chép'))}
  catch{failed.value=text;await nextTick();document.querySelector<HTMLTextAreaElement>('#manual')?.select()}
 }
-const shellRoute=ref('home')
+const viewRoute=ref('home')
 function hash(){
  const inside=page.value==='shell'
  const [route,params]=location.hash.slice(1).split('?')
  page.value=pages.find(p=>p[0]===route)?.[0]||'overview'
- shellRoute.value=new URLSearchParams(params).get('view')||'home'
+ viewRoute.value=new URLSearchParams(params).get('view')||'home'
  query.value=new URLSearchParams(params).get('q')||''
  group.value=page.value==='tokens'?'all':page.value
  mobile.value=false;modal.value?.close();drawer.value?.close()
@@ -93,7 +94,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
    </section>
    </nav>
    <div class="railfoot"><a href="https://github.com/tubatek/design-system" target="_blank" rel="noopener"><Box/>GitHub<ArrowUpRight/></a>
-   <div class="version"><span class="dot"></span>v0.6.0 <span>DS-06</span></div></div>
+   <div class="version"><span class="dot"></span>v0.7.0 <span>DS-07</span></div></div>
  </Teleport>
  <div class="body">
  <header class="bar">
@@ -128,7 +129,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
     </a></div>
    </section>
  </template>
- <div v-else class="pagehead"><div class="eyebrow">TubaTek · DS-06</div><h1>{{label(page)}}</h1></div>
+ <div v-else class="pagehead"><div class="eyebrow">TubaTek · DS-07</div><h1>{{label(page)}}</h1></div>
  <section v-if="over||page==='play'" :class="{section:over}">
    <div class="heading"><h2 v-if="over">{{l('Live playground','Thử nghiệm trực tiếp')}}</h2><span v-else>{{l('Preview samples using the current theme.','Mẫu thử dùng giao diện đang chọn.')}}</span>
    <a v-if="over" href="#play">{{l('Open playground','Mở khu thử nghiệm')}}<ArrowUpRight/></a></div>
@@ -176,7 +177,8 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
   <a href="./mark.svg" download class="btn outline"><Download/>SVG</a>
   <p>{{l('Use indigo for the primary action, slate for structure and text, and labeled status colors for outcomes. Use sentence case and tabular numbers in business tables.','Dùng tím chàm cho hành động chính, xám xanh cho cấu trúc và chữ. Luôn ghi nhãn trạng thái bên cạnh màu. Căn số dạng bảng cho dữ liệu nghiệp vụ.')}}</p>
  </section>
- <Workspace v-else-if="page==='shell'" :route="shellRoute"/>
+ <Business v-else-if="page==='business'" :route="viewRoute"/>
+ <Workspace v-else-if="page==='shell'" :route="viewRoute"/>
  <Grid v-else-if="page==='grid'"/>
  <Forms v-else-if="page==='forms'"/>
  <Core v-else-if="page==='core'"/>

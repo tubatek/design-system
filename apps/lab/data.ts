@@ -1,5 +1,5 @@
 import t from '../../packages/tokens/foundations.json'
-import {ListChecks,Blocks,Shapes,Columns3,LayoutGrid,BookOpen,Palette,Type,Ruler,Radius,Braces,Map,PanelsTopLeft,PenTool} from '../../packages/icons/symbols'
+import {FileText,ListChecks,Blocks,Shapes,Columns3,LayoutGrid,BookOpen,Palette,Type,Ruler,Radius,Braces,Map,PanelsTopLeft,PenTool} from '../../packages/icons/symbols'
 import {ref} from 'vue'
 
 export const vi=ref(localStorage.getItem('tt-lang')==='vi')
@@ -12,6 +12,7 @@ export const pages=[
  ['type','Typography','Kiểu chữ',Type],
  ['space','Spacing','Khoảng cách',Ruler],
  ['radius','Radius','Bo góc',Radius],
+ ['business','Business patterns','Mẫu nghiệp vụ',FileText],
  ['shell','App shell','Khung ứng dụng',PanelsTopLeft],
  ['grid','Data grid','Bảng dữ liệu',Columns3],
  ['forms','Forms & validation','Biểu mẫu',ListChecks],
