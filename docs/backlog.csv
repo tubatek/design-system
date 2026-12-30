@@ -64,7 +64,7 @@ DS-11B,DS-11,CLI,P0,DS-10,Engineering,Implemented,Tạo app mẫu build được
 DS-11C,DS-11,Kiểm tra lệch chuẩn,P0,DS-10,Engineering,Implemented,Fixture dùng biến sai trả mã lỗi khác 0
 DS-11D,DS-11,MCP,P0,DS-10,Engineering,Implemented,Chỉ đọc catalog phiên bản đã duyệt và từ chối đường dẫn ngoài
 DS-11E,DS-11,AI,P1,DS-10,Engineering,Implemented,20 yêu cầu mẫu không sinh tên token ngoài catalog đã chọn
-DS-11F,DS-11,Quickstart,P0,DS-10,Engineering,Manual pending,Hai người thử độc lập chạy được ví dụ trong 15 phút
+DS-11F,DS-11,Quickstart,P0,DS-10,Engineering,Accepted - AI tested,Hai phiên Codex độc lập chạy ví dụ trong 15 phút mỗi lượt theo phê duyệt v1.0.0
 DS-12A,DS-12,Đóng băng API,P0,DS-11,Engineering,Implemented,Diff so với RC không có breaking change chưa duyệt
 DS-12B,DS-12,Chuỗi cung ứng,P0,DS-11,Engineering,Implemented,SBOM gắn phiên bản và checksum từng gói
 DS-12C,DS-12,Pháp lý,P0,DS-11,Founder,Approved,Kiểm kê quyền mã font icon logo và phạm vi phân phối

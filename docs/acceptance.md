@@ -1,6 +1,6 @@
 # Nghiệm thu TubaTek UI v1.0.0 · 30/12/2026
 
-Trong 72 mục có 66 mục triển khai, 2 mục được duyệt (DS-01B, DS-12C), 1 mục phát hành đã xác minh (DS-12F), 1 mục còn mở dù đã duyệt ngoại lệ phát hành (DS-12E) và 2 mục chờ thử trực tiếp (DS-09B, DS-11F). [Phiếu thử](field-checks.md) hướng dẫn thu thập bằng chứng còn thiếu.
+**70/72 mục đã chốt** gồm 66 mục triển khai, DS-01B và DS-12C đã duyệt, DS-11F đã nghiệm thu bằng AI và DS-12F đã xác minh phát hành. Chỉ còn DS-09B và DS-12E. Xem [phiếu thử và mẫu quyết định](field-checks.md).
 
 ## Phạm vi đối chiếu
 
@@ -33,17 +33,21 @@ Windows dùng Firefox chỉ mở Lab ở loopback. Chạy NVDA portable với t�
 
 ## DS-11F
 
-Mỗi người mới nhận riêng một bản sạch và [Quickstart](ds-11.md). Không xem lượt kia. Bấm giờ từ khi đọc hướng dẫn đến khi build thành công và bấm bộ đếm từ 0 lên 1. Ghi riêng phần thay ví dụ hóa đơn, build lại, lỗi và hỗ trợ. Mỗi lượt cần hoàn thành độc lập trong tối đa 15 phút.
+**Đã chốt theo quyết định của founder cho v1.0.0.** Tiêu chí ban đầu yêu cầu hai người thử mới độc lập. Founder đồng ý dùng hai phiên Codex độc lập để nghiệm thu Quickstart. Cả hai đều là AI. Không suy ra thời gian học của developer mới từ số đo này.
 
-| Người | Bắt đầu | Kết thúc | Phút | Build và bộ đếm | Hóa đơn | Hỗ trợ |
-|---|---|---|---|---|---|---|
-| A | | | | | | |
-| B | | | | | | |
+Ngày 30/12/2026 (UTC+7), mỗi phiên clone riêng tag v1.0.0 trên cùng máy Windows, Node 24.11.1, npm 11.18.0. Không xem kết quả của nhau. Đo từ trước khi đọc hướng dẫn đến khi cài đặt, build và bấm thành công nút TubaTek từ 0 lên 1. Mỗi lượt dưới 15 phút, không đặt lại đồng hồ. Sau đó cả hai lấy mẫu hóa đơn từ Portal, thay demo/Example.vue, kiểm tra tổng 10 ₫ và build lại thành công.
+
+| AI | Trình duyệt qua Playwright | Bắt đầu | Bộ đếm đạt 1 | Thời gian |
+|---|---|---|---|---|
+| Codex A | Chromium | 23:10:22.488 | 23:11:33.408 | 70,920 giây |
+| Codex B | Edge | 23:10:33.040 | 23:11:19.264 | 46,224 giây |
+
+A điều chỉnh cách truyền cổng trong PowerShell. B dùng tùy chọn bỏ audit khi cài, tìm nhầm App.vue rồi bấm Save trước khi chọn đúng nút. Hai phiên dùng cổng riêng và không nhận trợ giúp. Đây là thử nghiệm CLI tại tag đã nêu với catalog RC, tách biệt với kiểm tra cài gói npm.
 
 ## DS-12C, E, F
 
 - **DS-12C · Đã duyệt phạm vi.** Founder xác nhận quyền cấp Apache-2.0 cho mã nguồn, token và tài liệu gốc, Copyright 2026 TubaTek. Loại trừ logo và thương hiệu. Giữ điều khoản riêng của bên thứ ba theo [NOTICE](../NOTICE), [kiểm kê](ds-12.md) và [THIRD_PARTY](../THIRD_PARTY.md).
-- **DS-12E · Ngoại lệ riêng cho v1.0.0.** Founder cho phép phát hành khi DS-09B và DS-11F còn mở. Tiêu chí gốc không còn P0 mở và ký nghiệm thu đầy đủ vẫn chưa đạt. Sau khi hai mục đạt, đối chiếu bằng chứng và ghi xác nhận của founder. Không áp dụng ngoại lệ cho bản khác.
+- **DS-12E · Ngoại lệ riêng cho v1.0.0.** Founder cho phép phát hành khi DS-09B và DS-11F còn mở. Tiêu chí gốc không còn P0 mở và ký nghiệm thu đầy đủ vẫn chưa đạt. DS-11F sau đó đã được chấp nhận bằng AI. Chờ DS-09B đạt rồi đối chiếu bằng chứng và ghi xác nhận của founder. Không áp dụng ngoại lệ cho bản khác.
 - **DS-12F · Đã phát hành và kiểm tra.** [Workflow 52732681841](https://github.com/tubatek/design-system/actions/runs/52732681841) thành công. SHA-256 tarball npm trùng [giá trị đã duyệt](../.github/npm-release.sha256). Registry trả latest 1.0.0 và metadata provenance. Cài mới từ npm, đối chiếu SHA-512 lockfile và import Vue, MFE, React, Web Components đều đạt. npm run cdn:verify đã đối chiếu byte, CSS và thao tác bấm trên jsDelivr. Bản phát hành có hai SBOM và manifest checksum.
 
 ## Lịch sử kiểm tra trước phát hành trên Windows
