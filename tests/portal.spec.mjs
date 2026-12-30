@@ -1,0 +1,17 @@
+import {test,expect} from '@playwright/test'
+test('developer portal searches, copies and localizes the catalog',async({page:p})=>{
+ await p.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>window.copied=value}}))
+ await p.goto('/#portal')
+ const portal=p.locator('.portal')
+ await expect(portal.locator('option')).toHaveCount(21)
+ await portal.locator('select').selectOption('TtDataGrid')
+ await expect(portal).toContainText('GridColumn')
+ await expect(portal).toContainText('F2')
+ await portal.locator('input').fill('hóa đơn')
+ await portal.getByRole('button',{name:'Copy snippet'}).click()
+ await expect.poll(()=>p.evaluate(()=>window.copied)).toContain('TtDocument')
+ await portal.locator('input').fill('unknown')
+ await expect(portal).toContainText('Try a component name')
+ await p.getByRole('button',{name:/Tiếng Việt/}).click()
+ await expect(portal).toContainText('Mã dòng phải duy nhất')
+})

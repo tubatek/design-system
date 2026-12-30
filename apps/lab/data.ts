@@ -12,6 +12,7 @@ export const pages=[
  ['type','Typography','Kiểu chữ',Type],
  ['space','Spacing','Khoảng cách',Ruler],
  ['radius','Radius','Bo góc',Radius],
+ ['portal','Developer portal','Cổng lập trình',BookOpen],
  ['integration','Frameworks & MFE','Tích hợp MFE',Blocks],
  ['access','Accessibility','Trợ năng',Settings],
  ['analytics','Analytics','Phân tích',AnalyticsIcon],

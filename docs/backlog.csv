@@ -59,12 +59,12 @@ DS-10C,DS-10,Web Components,P0,DS-09,Engineering,Implemented,Shadow root nhận 
 DS-10D,DS-10,React,P0,DS-09,Engineering,Implemented,Strict Mode không đăng ký sự kiện trùng
 DS-10E,DS-10,Nhiều app,P0,DS-09,Engineering,Implemented,Hai app chạy song song đổi theme độc lập
 DS-10F,DS-10,Rollback,P0,DS-09,Engineering,Implemented,Thay bản adapter trước mà shell còn điều hướng được
-DS-11A,DS-11,Portal,P0,DS-10,Engineering,Planned,Mỗi component có API ví dụ lỗi và hướng dẫn bàn phím
-DS-11B,DS-11,CLI,P0,DS-10,Engineering,Planned,Tạo app mẫu build được từ thư mục trống
-DS-11C,DS-11,Kiểm tra lệch chuẩn,P0,DS-10,Engineering,Planned,Fixture dùng biến sai trả mã lỗi khác 0
-DS-11D,DS-11,MCP,P0,DS-10,Engineering,Planned,Chỉ đọc catalog phiên bản đã duyệt và từ chối đường dẫn ngoài
-DS-11E,DS-11,AI,P1,DS-10,Engineering,Planned,20 yêu cầu mẫu không sinh tên token ngoài catalog đã chọn
-DS-11F,DS-11,Quickstart,P0,DS-10,Engineering,Planned,Hai người thử độc lập chạy được ví dụ trong 15 phút
+DS-11A,DS-11,Portal,P0,DS-10,Engineering,Implemented,Mỗi component có API ví dụ lỗi và hướng dẫn bàn phím
+DS-11B,DS-11,CLI,P0,DS-10,Engineering,Implemented,Tạo app mẫu build được từ thư mục trống
+DS-11C,DS-11,Kiểm tra lệch chuẩn,P0,DS-10,Engineering,Implemented,Fixture dùng biến sai trả mã lỗi khác 0
+DS-11D,DS-11,MCP,P0,DS-10,Engineering,Implemented,Chỉ đọc catalog phiên bản đã duyệt và từ chối đường dẫn ngoài
+DS-11E,DS-11,AI,P1,DS-10,Engineering,Implemented,20 yêu cầu mẫu không sinh tên token ngoài catalog đã chọn
+DS-11F,DS-11,Quickstart,P0,DS-10,Engineering,Manual pending,Hai người thử độc lập chạy được ví dụ trong 15 phút
 DS-12A,DS-12,Đóng băng API,P0,DS-11,Engineering,Planned,Diff so với RC không có breaking change chưa duyệt
 DS-12B,DS-12,Chuỗi cung ứng,P0,DS-11,Engineering,Planned,SBOM gắn phiên bản và checksum từng gói
 DS-12C,DS-12,Pháp lý,P0,DS-11,Founder,Planned,Kiểm kê quyền mã font icon logo và phạm vi phân phối
