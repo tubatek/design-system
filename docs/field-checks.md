@@ -2,7 +2,9 @@
 
 Mỗi người giữ một bản riêng. Chỉ ghi mã người thử, thiết bị, phiên bản phần mềm, giờ và kết quả. Giữ bản điền ở nơi riêng tư. Không gửi mật khẩu, thông tin khách hàng hoặc log phiên đăng nhập.
 
-## DS-11F · Gửi riêng phần này cho A và B
+## DS-11F · Phiếu gốc tham khảo
+
+Đã [nghiệm thu bằng AI](acceptance.md#ds-11f). Nếu thử bổ sung với người mới, gửi riêng phần này cho A và B.
 
 Mỗi người mới cần Node 22.12+ hoặc Node 24, npm, Git và kết nối npm. Chuẩn bị một bản sạch trong thư mục mới trước khi bắt đầu. Không dùng bản đã cài dependency hoặc demo có sẵn.
 
@@ -53,6 +55,18 @@ Mỗi bước 1–4 ghi riêng:
 Thao tác | lời đọc thực tế | số lần | focus | đạt/lỗi/chưa thử
 ~~~
 
-## DS-12E · Chỉ sau khi hai mục trên đạt
+## DS-12E · Chờ DS-09B và quyết định của founder
+
+Mẫu dưới đây chưa được ký. Chỉ dùng sau khi kiểm tra đủ bằng chứng.
+
+~~~text
+Phạm vi: @tubatek/ui@1.0.0
+Commit: 6e04e2dd76213731d550ef9152d0647deec9f3a8
+SHA-256: 158ce1511db4aee8efc991f2fe70948f026125bcb7aaabfdc3fd8fc1ffe245c2
+DS-11F: hai lượt Codex được chấp nhận, xem acceptance.md
+DS-09B: tham chiếu phiếu NVDA và VoiceOver ...
+P0 còn mở ngoài DS-12E: ...
+Quyết định / ngày / người phê duyệt: ...
+~~~
 
 Đối chiếu phiếu thực tế với [phạm vi phát hành](acceptance.md), xử lý lỗi và kiểm tra lại. Người phê duyệt ghi quyết định, ngày, danh tính, commit, tên gói, phiên bản, SHA-256 và tham chiếu tới hai bộ bằng chứng. Giữ lịch sử ngoại lệ v1.0.0. Không ký lùi ngày.

@@ -150,7 +150,7 @@ Tuần 1 chốt tình huống, rủi ro và ví dụ. Tuần 2 xây API và Lab.
 | DS-11C | Kiểm tra lệch chuẩn | P0 | DS-10 | Fixture dùng biến sai trả mã lỗi khác 0 |
 | DS-11D | MCP | P0 | DS-10 | Chỉ đọc catalog phiên bản đã duyệt và từ chối đường dẫn ngoài |
 | DS-11E | AI | P1 | DS-10 | 20 yêu cầu mẫu không sinh tên token ngoài catalog đã chọn |
-| DS-11F | Quickstart | P0 | DS-10 | Hai người thử độc lập chạy được ví dụ trong 15 phút |
+| DS-11F | Quickstart | P0 | DS-10 | Hai phiên Codex độc lập chạy ví dụ trong 15 phút mỗi lượt theo phê duyệt v1.0.0 |
 
 ## DS-12
 
