@@ -1,6 +1,6 @@
 # Nghiệm thu TubaTek UI v1.0.0 · 30/12/2026
 
-**70/72 mục đã chốt** gồm 66 mục triển khai, DS-01B và DS-12C đã duyệt, DS-11F đã nghiệm thu bằng AI và DS-12F đã xác minh phát hành. Chỉ còn DS-09B và DS-12E. Xem [phiếu thử và mẫu quyết định](field-checks.md).
+**72/72 mục đã chốt cho v1.0.0.** Founder đã phê duyệt nghiệm thu ngày 30/12/2026. Không còn P0 mở trong [backlog](backlog.csv). Phạm vi bao gồm hai quyết định riêng về bằng chứng cho [DS-09B](#ds-09b) và [DS-11F](#ds-11f).
 
 ## Phạm vi đối chiếu
 
@@ -27,7 +27,9 @@ Ngày 30/12/2026, Lab tiếng Anh tại de1741e, Windows, Firefox Nightly 153.0 
 | Edit Note INV-00003, lưu Checked | Nghe tên hộp thoại, mã, Checked. Focus về ô | Chưa thử |
 | Mở lại, nhập Ignore, Cancel | Nghe Checked. Focus về đúng ô | Chưa thử |
 
-DS-09B còn mở. Đã bỏ qua iPhone theo yêu cầu. Chưa có bằng chứng VoiceOver trên nền tảng Apple khác. Chưa đánh giá riêng lời đọc khi sắp xếp, chọn City hay toàn bộ phím tắt bằng NVDA trong lượt này.
+**DS-09B đã được founder chấp nhận cho v1.0.0 dựa trên NVDA và WebKit.** Tiêu chí ban đầu yêu cầu NVDA và VoiceOver. Ngoài lượt nghe NVDA trên Windows nêu trên, đã giải nén Lab dựng từ tag v1.0.0 và chạy Playwright WebKit qua loopback. Đã kiểm tra lỗi khi gửi trống, email trùng và hợp lệ, chọn INV-00001, lưu Checked, hủy Ignore và trả focus về ô ghi chú INV-00003.
+
+**Chưa thử VoiceOver trên Mac thật.** WebKit chỉ kiểm tra hành vi giao diện và focus. Chưa có bằng chứng lời đọc VoiceOver trên thiết bị Apple. Lượt nghe NVDA sau RC chưa đánh giá riêng lời đọc khi sắp xếp, chọn City hay toàn bộ phím tắt. [Phiếu kiểm tra bổ sung](field-checks.md) vẫn có thể dùng cho lần thử sau. Quyết định này không chứng nhận tuân thủ WCAG 2.2 AA.
 
 Windows dùng Firefox chỉ mở Lab ở loopback. Chạy NVDA portable với tùy chọn --disable-logging, nghe trực tiếp, không thu âm, không bật Speech Viewer. Kiểm tra foreground trước mỗi bước. Khi mất foreground, dừng, loại lượt đó và chỉ chạy lại khi đã cách ly được phiên thử. Thử cả F2, Enter, Escape và Tab tới Lưu, Hủy. Kiểm tra focus không thoát hộp thoại trước khi đóng.
 
@@ -47,7 +49,7 @@ A điều chỉnh cách truyền cổng trong PowerShell. B dùng tùy chọn b�
 ## DS-12C, E, F
 
 - **DS-12C · Đã duyệt phạm vi.** Founder xác nhận quyền cấp Apache-2.0 cho mã nguồn, token và tài liệu gốc, Copyright 2026 TubaTek. Loại trừ logo và thương hiệu. Giữ điều khoản riêng của bên thứ ba theo [NOTICE](../NOTICE), [kiểm kê](ds-12.md) và [THIRD_PARTY](../THIRD_PARTY.md).
-- **DS-12E · Ngoại lệ riêng cho v1.0.0.** Founder cho phép phát hành khi DS-09B và DS-11F còn mở. Tiêu chí gốc không còn P0 mở và ký nghiệm thu đầy đủ vẫn chưa đạt. DS-11F sau đó đã được chấp nhận bằng AI. Chờ DS-09B đạt rồi đối chiếu bằng chứng và ghi xác nhận của founder. Không áp dụng ngoại lệ cho bản khác.
+- **DS-12E · Founder đã duyệt nghiệm thu ngày 30/12/2026.** Khi phát hành v1.0.0, DS-09B và DS-11F còn mở theo ngoại lệ. Sau đó founder đã chấp nhận hai lượt Codex độc lập cho DS-11F và kết quả NVDA cùng WebKit cho DS-09B, rồi duyệt nghiệm thu @tubatek/ui@1.0.0. Không còn P0 mở. [Biên bản quyết định](field-checks.md#ds-12e) ghi commit và checksum. Phê duyệt này chỉ áp dụng cho v1.0.0.
 - **DS-12F · Đã phát hành và kiểm tra.** [Workflow 52732681841](https://github.com/tubatek/design-system/actions/runs/52732681841) thành công. SHA-256 tarball npm trùng [giá trị đã duyệt](../.github/npm-release.sha256). Registry trả latest 1.0.0 và metadata provenance. Cài mới từ npm, đối chiếu SHA-512 lockfile và import Vue, MFE, React, Web Components đều đạt. npm run cdn:verify đã đối chiếu byte, CSS và thao tác bấm trên jsDelivr. Bản phát hành có hai SBOM và manifest checksum.
 
 ## Lịch sử kiểm tra trước phát hành trên Windows

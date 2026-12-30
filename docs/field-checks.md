@@ -40,7 +40,9 @@ Hóa đơn hiển thị / build lại:
 Lỗi hoặc hỗ trợ đã nhận:
 ~~~
 
-## DS-09B · Safari và VoiceOver trên Mac thật
+## DS-09B · Phiếu thử bổ sung trên Mac
+
+Mục này đã được [nghiệm thu bằng NVDA và WebKit](acceptance.md#ds-09b). Chưa thử VoiceOver trên Mac thật. Các bước sau dùng để bổ sung bằng chứng khi có thiết bị.
 
 Dùng bản sạch như trên. Từ gốc repo chạy npm ci và npm run dev. Mở Safari, chọn tiếng Anh trong Lab. Bật VoiceOver bằng Command + F5 hoặc trong cài đặt Trợ năng. Nếu VoiceOver giữ phím mũi tên, tương tác với bảng bằng Control + Option + Shift + mũi tên xuống. Ghi phím thực tế sử dụng và mọi bước không thể hoàn tất.
 
@@ -55,18 +57,15 @@ Mỗi bước 1–4 ghi riêng:
 Thao tác | lời đọc thực tế | số lần | focus | đạt/lỗi/chưa thử
 ~~~
 
-## DS-12E · Chờ DS-09B và quyết định của founder
+## DS-12E
 
-Mẫu dưới đây chưa được ký. Chỉ dùng sau khi kiểm tra đủ bằng chứng.
+Ngày 30/12/2026, founder đã phê duyệt nghiệm thu cuối cho phạm vi dưới đây. Đây là bản ghi quyết định, không phải chữ ký số.
 
-~~~text
-Phạm vi: @tubatek/ui@1.0.0
-Commit: 6e04e2dd76213731d550ef9152d0647deec9f3a8
-SHA-256: 158ce1511db4aee8efc991f2fe70948f026125bcb7aaabfdc3fd8fc1ffe245c2
-DS-11F: hai lượt Codex được chấp nhận, xem acceptance.md
-DS-09B: tham chiếu phiếu NVDA và VoiceOver ...
-P0 còn mở ngoài DS-12E: ...
-Quyết định / ngày / người phê duyệt: ...
-~~~
-
-Đối chiếu phiếu thực tế với [phạm vi phát hành](acceptance.md), xử lý lỗi và kiểm tra lại. Người phê duyệt ghi quyết định, ngày, danh tính, commit, tên gói, phiên bản, SHA-256 và tham chiếu tới hai bộ bằng chứng. Giữ lịch sử ngoại lệ v1.0.0. Không ký lùi ngày.
+| Nội dung | Kết quả |
+|---|---|
+| Gói | @tubatek/ui@1.0.0 |
+| Commit phát hành | 6e04e2dd76213731d550ef9152d0647deec9f3a8 |
+| SHA-256 tarball | 158ce1511db4aee8efc991f2fe70948f026125bcb7aaabfdc3fd8fc1ffe245c2 |
+| [DS-09B](acceptance.md#ds-09b) | Chấp nhận NVDA và WebKit. Chưa thử VoiceOver trên Mac thật. |
+| [DS-11F](acceptance.md#ds-11f) | Chấp nhận hai phiên AI Codex độc lập. |
+| Backlog | 72/72 mục đã chốt, không còn P0 mở. |
