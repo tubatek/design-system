@@ -30,19 +30,19 @@ jobs:
       digest: ${{ steps.assets.outputs.digest }}
       manifest: ${{ steps.assets.outputs.manifest }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.11.1
       - name: Scan Git history and archives
         run: |
           set -euo pipefail
-          file=gitleaks_8.24.3_linux_x64.tar.gz
-          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/$file" -o "$RUNNER_TEMP/$file"
-          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/$file" | sha256sum -c -
+          file=gitleaks_8.28.0_linux_x64.tar.gz
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/$file" -o "$RUNNER_TEMP/$file"
+          echo "a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb  $RUNNER_TEMP/$file" | sha256sum -c -
           tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/$file" gitleaks
           "$RUNNER_TEMP/gitleaks" git --redact --max-decode-depth 2 .
           "$RUNNER_TEMP/gitleaks" dir --redact --max-archive-depth 3 packages
@@ -76,7 +76,7 @@ jobs:
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           echo "manifest=$(sha256sum SHA256SUMS CDN-SHA256SUMS | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "Verified @tubatek/ui@1.0.0 SHA-256 $digest at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_tag == 'v1.0.0'
         with:
           name: ui-assets
@@ -94,7 +94,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: ui-assets
       - name: Publish reviewed GitHub assets without moving any tag
@@ -124,13 +124,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.11.1
-      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: ui-assets
           path: dist/release
@@ -151,7 +151,7 @@ jobs:
       DIGEST: ${{ needs.verify.outputs.digest }}
       NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
     steps:
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.11.1
       - run: npm install --global npm@11.18.0 --ignore-scripts
@@ -181,7 +181,7 @@ jobs:
     timeout-minutes: 8
     permissions: {}
     steps:
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.11.1
       - name: Verify anonymous npm download and imports
