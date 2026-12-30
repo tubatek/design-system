@@ -6,4 +6,4 @@ write('dist/ui/package.json',JSON.stringify({
  peerDependenciesMeta:Object.fromEntries(['vue','react','react-dom','@tubatek/mfe'].map(name=>[name,{optional:true}])),sideEffects:['*.css'],
  exports:{...Object.fromEntries(['mfe','react','vue-adapter','elements'].map(key=>['./'+key,{types:'./'+key+'.d.ts',import:'./'+key+'.js'}])),'.':{types:'./index.d.ts',import:'./index.js'},'./style.css':'./style.css'}
 },null,2))
-write('dist/ui/style.css',read('dist/tokens/tokens.css','utf8')+read('packages/ui/style.css','utf8'))
+write('dist/ui/style.css',(read('dist/tokens/tokens.css','utf8')+read('packages/ui/style.css','utf8')).replaceAll('\r\n','\n'))

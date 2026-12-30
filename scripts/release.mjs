@@ -18,7 +18,7 @@ const out='dist/rc'
 mkdirSync(out,{recursive:true})
 assert.equal(pkg.version,version)
 assert.equal(pkg.private,true)
-assert.equal(pkg.license,'UNLICENSED')
+assert.equal(pkg.license,'Apache-2.0')
 assert.equal(lock.version,version)
 assert.equal(hash(old),'6a7b499c5f01dc10382b0087065c30243132a8855db892d0dac632d076294518')
 const mfe='packages/vendor/tubatek-mfe-1.0.0.tgz'
