@@ -1,30 +1,30 @@
-# DS-09B · Bằng chứng trên 1.0.0-rc.1
+# DS-09B · Evidence for 1.0.0-rc.1
 
 ## Windows
 
-Đã thử [NVDA 2026.3.3](https://www.nvaccess.org/download/) bản portable, bộ cài có chữ ký hợp lệ của NV Access Limited. Firefox Nightly 153.0 do Playwright điều khiển, Lab tiếng Anh. Ghi nhận từ sự kiện Speaking trong log của NVDA. Không có đánh giá chất lượng âm thanh hay thử độc lập của người khiếm thị. Lần đầu cửa sổ thử không ở foreground nên loại kết quả và chạy lại với Firefox ở foreground. Không lưu nhật ký thô trong repo.
+Portable [NVDA 2026.3.3](https://www.nvaccess.org/download/) used an installer with a valid NV Access Limited signature. Playwright drove Firefox Nightly 153.0 in the English Lab. Results came from NVDA Speaking events. The run excluded audio quality assessment and independent testing by a blind participant. The first run lost foreground and was discarded. Firefox stayed in front for the rerun. Raw logs are excluded from the repository.
 
-| Bước | Kết quả ghi nhận |
+| Step | Observation |
 |---|---|
-| Forms, gửi trống | Customer name, edit, required, invalid entry, Required |
-| Điền Demo, used@example.com, tìm da nang, Enter | City, combo box, trạng thái collapsed |
-| Ngày 2027-02-01, hạn mức 20000 VND, gửi | Email already in use một lần |
-| Sửa thành test@example.com, gửi lại | Validated một lần |
-| Grid, chọn ô đầu và Space | Select INV-00001, row 2, column 1, sau đó selected |
-| Mũi tên phải, Ctrl+End | Invoice, column 2 rồi Note, row 10001, column 6. Hàng tiêu đề tính là hàng 1 |
-| F2, Checked, Enter rồi F2, Ignore, Escape | Đọc lại Checked. Ctrl+Home về dòng 2, cột 1, còn chọn |
+| Submit empty Forms | Customer name, edit, required, invalid entry, Required |
+| Enter Demo and used@example.com, search for `da nang` and press Enter | City, combo box, collapsed |
+| Submit 2027-02-01 and VND 20000 | Email already in use once |
+| Change to test@example.com and resubmit | Validated once |
+| Select first Grid cell and press Space | Select INV-00001, row 2, column 1, then selected |
+| Right arrow and Ctrl+End | Invoice, column 2 then Note, row 10001, column 6. Header counts as row 1 |
+| F2, Checked, Enter then F2, Ignore, Escape | Checked announced again. Ctrl+Home returned to row 2, column 1 with selection intact |
 
-## Kiểm tra lại trên mã nguồn sau RC
+## Post-RC checks
 
-Bảng Windows ở trên chỉ áp dụng cho RC lưu trữ. Dùng [phiếu mới](acceptance.md) cho bản có hộp thoại.
+The Windows table covers only the archived RC. See [updated evidence](acceptance.md) for the dialog version.
 
-## Safari trên iPhone hoặc iPad
+## Safari on iPhone or iPad
 
-1. Máy tính và điện thoại dùng chung Wi-Fi riêng đáng tin cậy. Chạy `npm run build`. Trên Windows dùng `ipconfig` tìm IPv4 của card Wi-Fi. Thay địa chỉ ví dụ trong `node scripts/voiceover.mjs 192.168.1.25` bằng IPv4 đó.
-2. Mở URL in ra trong Safari. Chỉ bản build Lab được phục vụ trong 15 phút qua HTTP, không mở thư mục mã nguồn. Giữ kín URL ngẫu nhiên. Không chuyển tiếp cổng, không dùng mạng công cộng, chỉ nhập dữ liệu giả. Dừng bằng Ctrl+C. Nếu mạng chặn thiết bị liên lạc, chuyển sang mạng riêng cho phép kết nối.
-3. Vào Cài đặt → Trợ năng → VoiceOver. [Hướng dẫn cử chỉ của Apple](https://support.apple.com/guide/iphone/learn-voiceover-gestures-iph3e2e2281/ios). Vuốt phải hoặc trái để chuyển mục, chạm hai lần để kích hoạt. Ghi dòng máy, phiên bản iOS hoặc iPadOS, giọng đọc và ngôn ngữ.
-4. Tại Forms thử các bước trên. Ghi xem focus có về ô lỗi, tên trường và lời báo lỗi có rõ, có lặp, có nghe Validated sau khi sửa đúng.
-5. Đổi phần cuối URL từ #forms thành #grid. Duyệt tiêu đề, sắp xếp, chọn một dòng, kiểm tra trạng thái và vị trí. Trên Lab sau RC, đặt lại thứ tự gốc, tìm nút Edit Note INV-00003, chạm hai lần. Kiểm tra tên hộp thoại và focus ở trường Note. Nhập Checked, kích hoạt Save và kiểm tra giá trị cùng vị trí focus. Mở lại, thay bằng Ignore, kích hoạt Cancel rồi mở lại để xác nhận vẫn là Checked. Ghi bước bị chặn nếu có. Không coi thao tác chạm hai lần của VoiceOver tương đương sự kiện dblclick của chuột.
-6. Ghi kết quả và lời đọc thực tế cho từng bước, chỉ dùng dữ liệu giả. Kiểm tra lại mọi lỗi sau khi sửa.
+1. Connect both devices to trusted private Wi-Fi. Run `npm run build`. On Windows find the Wi-Fi IPv4 address with `ipconfig` and substitute it in `node scripts/voiceover.mjs 192.168.1.25`.
+2. Open the printed URL in Safari. The server exposes only the built Lab over HTTP for 15 minutes. Keep the random URL private. Avoid port forwarding and public networks. Use synthetic data. Stop with Ctrl+C. If peer traffic is blocked, use a private network that allows it.
+3. Open Settings → Accessibility → VoiceOver. Follow [Apple’s gesture guide](https://support.apple.com/guide/iphone/learn-voiceover-gestures-iph3e2e2281/ios). Swipe left or right to navigate and double-tap to activate. Record device, OS, voice and language.
+4. Repeat Forms steps above. Record error focus, label clarity, duplicate announcements and whether Validated follows correction.
+5. Replace #forms with #grid. Inspect headers, sort, select and check position and state. In the post-RC Lab restore original order and double-tap Edit Note INV-00003. Verify the dialog name and Note focus. Save Checked and verify value and focus. Reopen, enter Ignore, cancel and reopen to confirm Checked. Record blockers. VoiceOver double-tap and mouse dblclick are different actions.
+6. Record actual speech and outcomes per step using fixtures. Retest every fix.
 
-Đã kiểm tra server ở loopback, WebKit 390 × 844 với touch, mở biểu mẫu và grid thành công. Chưa có kết quả VoiceOver trên máy thật. Bài cảm ứng không kiểm chứng tổ hợp phím macOS. Bài kiểm tra gốc nêu macOS trong hướng dẫn, backlog DS-09B yêu cầu NVDA và VoiceOver. Ghi riêng nền tảng khi nghiệm thu. Không suy rộng thành tuân thủ WCAG cho toàn sản phẩm.
+Loopback WebKit at 390 × 844 with touch opened Forms and Grid. Real-device VoiceOver and macOS keyboard behavior remain unverified by this test. Original instructions specified macOS and DS-09B called for NVDA and VoiceOver. Record each platform separately. Avoid product-wide WCAG claims.

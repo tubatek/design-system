@@ -1,12 +1,12 @@
-# Phiếu thử v1.0.0
+# v1.0.0 field worksheets
 
-Mỗi người giữ một bản riêng. Chỉ ghi mã người thử, thiết bị, phiên bản phần mềm, giờ và kết quả. Giữ bản điền ở nơi riêng tư. Không gửi mật khẩu, thông tin khách hàng hoặc log phiên đăng nhập.
+Keep separate private copies. Record only participant IDs, devices, software versions, times and results. Exclude passwords, customer data and session logs.
 
-## DS-11F · Phiếu gốc tham khảo
+## DS-11F · Original worksheet
 
-Đã [nghiệm thu bằng AI](acceptance.md#ds-11f). Nếu thử bổ sung với người mới, gửi riêng phần này cho A và B.
+[AI trials were accepted](acceptance.md#ds-11f). For supplementary human research, share this section separately with A and B.
 
-Mỗi người mới cần Node 22.12+ hoặc Node 24, npm, Git và kết nối npm. Chuẩn bị một bản sạch trong thư mục mới trước khi bắt đầu. Không dùng bản đã cài dependency hoặc demo có sẵn.
+Each first-time participant needs Node 22.12+ or 24, npm, Git and registry access. Prepare a clean checkout in a fresh directory without existing dependencies or demos.
 
 ~~~sh
 git clone --depth 1 --branch v1.0.0 https://github.com/tubatek/design-system.git
@@ -15,7 +15,7 @@ node -v
 npm -v
 ~~~
 
-Bấm giờ khi bắt đầu đọc [Quickstart](ds-11.md#quickstart). Làm độc lập, không xem kết quả của người còn lại. Tính cả thời gian cài đặt và build.
+Start timing when you begin reading the [Quickstart](ds-11.md#quickstart). Work independently without seeing the other results. Include installation and build time.
 
 ~~~sh
 npm ci
@@ -28,44 +28,44 @@ npm run build
 npm run dev
 ~~~
 
-1. Mở URL vừa in ra. Bấm nút TubaTek. Dừng đồng hồ khi thấy 0 chuyển thành 1. Mỗi người phải đạt trong tối đa 15 phút, không lấy trung bình.
-2. Ghi riêng bước mở terminal thứ hai tại gốc repo, chạy npm run dev, vào [Portal](http://127.0.0.1:4186/#portal), tìm “hóa đơn” và thay nội dung demo/Example.vue bằng ví dụ. Kiểm tra trang demo rồi dừng máy chủ demo bằng Ctrl+C và chạy lại npm run build trong demo.
-3. Nếu gặp lỗi hoặc cần trợ giúp, ghi thời điểm và bước vướng. Giữ kết quả lần đầu kể cả khi thử lại thành công.
+1. Open the printed URL. Click TubaTek and stop when 0 becomes 1. Each participant has 15 minutes. Score individually.
+2. Separately, open a second terminal at the repository root, run `npm run dev`, open [Portal](http://127.0.0.1:4186/#portal), search for invoice and replace demo/Example.vue with the example. Inspect the demo, stop its server with Ctrl+C and repeat `npm run build` in demo.
+3. Record the time and step for any blocker or assistance. Preserve first results even after successful retries.
 
 ~~~text
-Mã A hoặc B / ngày / hệ điều hành / Node / npm:
-Bắt đầu / kết thúc / tổng phút và giây:
-Build thành công / bộ đếm 0 → 1:
-Hóa đơn hiển thị / build lại:
-Lỗi hoặc hỗ trợ đã nhận:
+Participant A or B / date / OS / Node / npm
+Start / finish / minutes and seconds
+Build success / counter 0 → 1
+Invoice visible / rebuild
+Errors or assistance
 ~~~
 
-## DS-09B · Phiếu thử bổ sung trên Mac
+## DS-09B · Supplementary Mac worksheet
 
-Mục này đã được [nghiệm thu bằng NVDA và WebKit](acceptance.md#ds-09b). Chưa thử VoiceOver trên Mac thật. Các bước sau dùng để bổ sung bằng chứng khi có thiết bị.
+The founder [accepted NVDA and WebKit](acceptance.md#ds-09b). VoiceOver on a physical Mac remains untested. Use this worksheet when a device is available.
 
-Dùng bản sạch như trên. Từ gốc repo chạy npm ci và npm run dev. Mở Safari, chọn tiếng Anh trong Lab. Bật VoiceOver bằng Command + F5 hoặc trong cài đặt Trợ năng. Nếu VoiceOver giữ phím mũi tên, tương tác với bảng bằng Control + Option + Shift + mũi tên xuống. Ghi phím thực tế sử dụng và mọi bước không thể hoàn tất.
+In a clean checkout run `npm ci` and `npm run dev`. Open Safari and choose English in the Lab. Enable VoiceOver with Command+F5 or Accessibility settings. If VoiceOver captures arrows, interact with the grid using Control+Option+Shift+Down. Record actual keys and blocked steps.
 
-1. Mở [Forms](http://127.0.0.1:4186/#forms). Bấm Validate khi trống. Ghi tên trường đầu, lỗi bắt buộc, vị trí focus và số lần thông báo.
-2. Nhập Demo, used@example.com, tìm da nang, chọn Đà Nẵng bằng bàn phím, ngày 2027-02-01 và hạn mức 20000. Validate rồi đổi sang test@example.com và Validate lại. Ghi riêng lỗi email trùng và thông báo Validated.
-3. Mở [Grid](http://127.0.0.1:4186/#grid). Sắp xếp, nghe tên cột và chiều sắp xếp. Trả về thứ tự gốc. Chọn INV-00001, kiểm tra mã, dòng, cột và trạng thái chọn. Thử phím điều hướng theo [DS-09](ds-09.md).
-4. Mở Edit Note INV-00003. Nghe tên hộp thoại và trường Note. Lưu Checked, kiểm tra focus. Mở lại, nhập Ignore, hủy và xác nhận vẫn còn Checked. Ghi mọi chỗ đọc lặp hoặc mất focus. Tắt VoiceOver nếu ban đầu đang tắt.
+1. In [Forms](http://127.0.0.1:4186/#forms), select Validate with empty fields. Record first field, required error, focus and announcement count.
+2. Enter Demo and used@example.com. Search for `da nang`, select Da Nang by keyboard and enter 2027-02-01 and 20000. Validate. Change to test@example.com and validate again. Record duplicate email and Validated separately.
+3. Open [Grid](http://127.0.0.1:4186/#grid). Sort and listen for column and direction. Restore original order. Select INV-00001 and check ID, row, column and selection. Try [DS-09](ds-09.md) navigation.
+4. Open Edit Note INV-00003. Listen for the dialog and Note field. Save Checked and inspect focus. Reopen, type Ignore, cancel and confirm Checked remains. Record repeated speech and focus loss. Restore the original VoiceOver setting.
 
 ~~~text
-Ngày / macOS / Safari / VoiceOver / ngôn ngữ:
-Mỗi bước 1–4 ghi riêng:
-Thao tác | lời đọc thực tế | số lần | focus | đạt/lỗi/chưa thử
+Date / macOS / Safari / VoiceOver / language
+Record steps 1–4 separately
+Action | actual speech | count | focus | pass/fail/untested
 ~~~
 
 ## DS-12E
 
-Ngày 30/12/2026, founder đã phê duyệt nghiệm thu cuối cho phạm vi dưới đây. Đây là bản ghi quyết định, không phải chữ ký số.
+The founder approved the following scope on 30 December 2026. This decision record carries no digital signature.
 
-| Nội dung | Kết quả |
+| Item | Result |
 |---|---|
-| Gói | @tubatek/ui@1.0.0 |
-| Commit phát hành | 6e04e2dd76213731d550ef9152d0647deec9f3a8 |
+| Package | @tubatek/ui@1.0.0 |
+| Release commit | 6e04e2dd76213731d550ef9152d0647deec9f3a8 |
 | SHA-256 tarball | 158ce1511db4aee8efc991f2fe70948f026125bcb7aaabfdc3fd8fc1ffe245c2 |
-| [DS-09B](acceptance.md#ds-09b) | Chấp nhận NVDA và WebKit. Chưa thử VoiceOver trên Mac thật. |
-| [DS-11F](acceptance.md#ds-11f) | Chấp nhận hai phiên AI Codex độc lập. |
-| Backlog | 72/72 mục đã chốt, không còn P0 mở. |
+| [DS-09B](acceptance.md#ds-09b) | NVDA and WebKit accepted. VoiceOver on a physical Mac remains untested. |
+| [DS-11F](acceptance.md#ds-11f) | Two independent Codex AI sessions accepted. |
+| Backlog | 72/72 closed with no open P0 items. |

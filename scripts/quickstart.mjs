@@ -18,12 +18,12 @@ try{
   const input=p.getByLabel('Email',{exact:true})
   await input.fill('bad')
   await input.press('Enter')
-  await p.getByText('Kiểm tra lại email').waitFor()
+  await p.getByText('Enter a valid email address').waitFor()
   await input.fill('demo@example.com')
-  await p.getByRole('button',{name:'Lưu'}).press('Space')
-  await p.getByText('Đã lưu trong phiên này').waitFor()
-  await p.getByRole('button',{name:'Đóng'}).click()
-  await p.getByText('Đã lưu trong phiên này').waitFor({state:'hidden'})
+  await p.getByRole('button',{name:'Save'}).press('Space')
+  await p.getByText('Saved for this session').waitFor()
+  await p.getByRole('button',{name:'Close'}).click()
+  await p.getByText('Saved for this session').waitFor({state:'hidden'})
   console.log('Email example passed')
  }finally{await browser.close()}
 }finally{await server.close()}
