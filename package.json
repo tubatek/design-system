@@ -1,6 +1,6 @@
 {
   "name": "@tubatek/design-system",
-  "version": "0.11.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -17,6 +17,7 @@
     "tt": "node packages/devkit/cli.mjs",
     "mcp": "node packages/devkit/mcp.mjs",
     "test": "node scripts/catalog.mjs && node --test tests/devkit.test.mjs tests/tokens.test.mjs && node scripts/quickstart.mjs && node scripts/consumer.mjs && node scripts/zoom.mjs && playwright test",
+    "rc": "node scripts/release.mjs",
     "verify": "npm run build && npm test && npm audit --audit-level=low"
   },
   "devDependencies": {

@@ -14,7 +14,7 @@ writeFileSync(root+'/main.ts',`import './adapters'
 import {createApp,h} from 'vue'
 import {TtButton,TtBadge,TtDialog,TtLink,TtToast,TtInput,TtDate,TtSelect,TtMoney,parseMoney,TtDataGrid,TtAppShell,TtWizard,TtDocument,TtDetailPage,TtApproval,TtListState,TtKpi,TtComparisonChart,TtLocale} from '@tubatek/ui'
 import '@tubatek/ui/style.css'
-createApp({render:()=>h(TtAppShell,{label:'Demo',route:'home',pages:[{id:'home',label:'Home'}],permissions:[],workspace:'a',workspaces:[{id:'a',label:'A'}],href:(id:string)=>'#'+id},()=>[
+createApp({render:()=>h(TtAppShell,{label:'Demo',route:'home',pages:[{id:'home',label:'Home'},{id:'blocked',label:'Invalid destination'}],permissions:[],workspace:'a',workspaces:[{id:'a',label:'A'}],href:(id:string)=>id==='blocked'?'data:text/plain,invalid':'#'+id},()=>[
  h(TtListState,{state:'ready'},()=>h(TtDetailPage,{title:'Example',backLabel:'Back'},()=>[
  h(TtDocument,{title:'Demo',lines:[{label:'Item',quantity:2,unitPrice:60}]}),h(TtApproval,{recordId:'A'})])),
  h(TtWizard,{step:0,steps:['First','Second'],finishLabel:'Done'}),
@@ -38,6 +38,8 @@ try{
   const p=await browser.newPage()
   await p.goto(server.resolvedUrls.local[0])
   await p.locator('main:has(.tt-button):has(.tt-badge):has(.tt-dialog):has(.tt-link):has(.tt-toast)').waitFor({timeout:5000})
+  const blocked=p.getByText('Invalid destination',{exact:true})
+  if(!await blocked.count()||await blocked.first().getAttribute('href')!==null)throw Error('Unsupported navigation scheme')
   if(await p.getByRole('main').count()!==1)throw Error('Missing main')
   await p.locator('.tt-detail tfoot td').filter({hasText:'120'}).waitFor({timeout:5000})
   await p.locator('.tt-locale[lang=ar][dir=rtl]').waitFor({timeout:5000})

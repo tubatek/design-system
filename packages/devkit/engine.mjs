@@ -1,6 +1,6 @@
 import catalog from './catalog.json' with {type:'json'}
 export {catalog}
-if(catalog.version!=='0.11.0')throw Error('Unsupported catalog')
+if(catalog.version!=='1.0.0-rc.1')throw Error('Unsupported catalog')
 const words=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d').match(/[a-z0-9]+/g)??[]
 const bindings={
  TtDialog:"const open=ref(true)",

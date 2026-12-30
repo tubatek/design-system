@@ -102,7 +102,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
    </section>
    </nav>
    <div class="railfoot"><a href="https://github.com/tubatek/design-system" target="_blank" rel="noopener"><Box/>GitHub<ArrowUpRight/></a>
-   <div class="version"><span class="dot"></span>v0.11.0 <span>DS-11</span></div></div>
+   <div class="version"><span class="dot"></span>v1.0.0-rc.1 <span>DS-12</span></div></div>
  </Teleport>
  <div class="body">
  <header class="bar">
@@ -137,7 +137,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
     </a></div>
    </section>
  </template>
- <div v-else class="pagehead"><div class="eyebrow">TubaTek · DS-11</div><h1>{{label(page)}}</h1></div>
+ <div v-else class="pagehead"><div class="eyebrow">TubaTek · DS-12</div><h1>{{label(page)}}</h1></div>
  <section v-if="over||page==='play'" :class="{section:over}">
    <div class="heading"><h2 v-if="over">{{l('Live playground','Thử nghiệm trực tiếp')}}</h2><span v-else>{{l('Preview samples using the current theme.','Mẫu thử dùng giao diện đang chọn.')}}</span>
    <a v-if="over" href="#play">{{l('Open playground','Mở khu thử nghiệm')}}<ArrowUpRight/></a></div>

@@ -1,8 +1,10 @@
 # TubaTek Design System
 
-Bản nội bộ 0.11.0 · DS-11 · Private · UNLICENSED
+Bản nội bộ 1.0.0-rc.1 · DS-12 · Private · UNLICENSED
 
 [Blueprint](docs/blueprint.md) · [Roadmap 12 tháng](docs/roadmap.md) · [Backlog 72 mục](docs/backlog.csv) · [Nghiệm thu DS-01](docs/ds-01.md) · [Giao diện mobile](docs/mobile.png)
+
+[DS-12 · Release Candidate](docs/ds-12.md) · [Hồ sơ trình đọc màn hình](docs/assistive.md) · [SBOM](docs/rc/build.cdx.json)
 
 [DS-11 hướng dẫn CLI, MCP và AI](docs/ds-11.md) · [Developer Portal](http://127.0.0.1:4186/#portal)
 

@@ -1,0 +1,165 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "@tubatek/ui",
+      "version": "1.0.0-rc.1",
+      "bom-ref": "@tubatek/ui@1.0.0-rc.1",
+      "purl": "pkg:npm/%40tubatek/ui@1.0.0-rc.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ceef8fbee110736dd62ee815ac864cf034e84d9d4f1ae5bfd15dea458c8a181b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "tubatek:distribution",
+          "value": "private UNLICENSED"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "@tubatek/mfe@1.0.0",
+      "type": "library",
+      "name": "@tubatek/mfe",
+      "version": "1.0.0",
+      "scope": "optional",
+      "purl": "pkg:npm/%40tubatek/mfe@1.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "68c6aee7d2fd8f3d1f8676da132ee362502231e2ece03b03cc138b7c6da688d7a6f35fd006ee3bbccf7ba13a746c2e653a887763e01d422f62183e0b3d8d4ca3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "react@19.3.1",
+      "type": "library",
+      "name": "react",
+      "version": "19.3.1",
+      "scope": "optional",
+      "purl": "pkg:npm/react@19.3.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react/-/react-19.3.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "40d85676dee7ae05565901b9f10b86b004778efdc76dee266f8bf3ef0d9cb271dabdc89926075ad423cd6a5745e9e571bfdd2e7778d45e92a51cbebd80edfccb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "react-dom@19.3.1",
+      "type": "library",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "scope": "optional",
+      "purl": "pkg:npm/react-dom@19.3.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6346c0473e77961102d4d302012b34fe3f9f681ff3aaddd1f21a6f8357bcfbad59549e142f451d0b87016d77d931c22e86b7e07882d32def9978109abd03ed29"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vue@3.5.48",
+      "type": "library",
+      "name": "vue",
+      "version": "3.5.48",
+      "scope": "optional",
+      "purl": "pkg:npm/vue@3.5.48",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/vue/-/vue-3.5.48.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "80a64d4d13795e78d466c0b1ccff059893e1d828dec908628309e6085ba09dad03ad784f166e8c409bead9505a139b0571aae02134ce929131761517ce7e9239"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "@tubatek/ui@1.0.0-rc.1",
+      "dependsOn": [
+        "@tubatek/mfe@1.0.0",
+        "react@19.3.1",
+        "react-dom@19.3.1",
+        "vue@3.5.48"
+      ]
+    }
+  ]
+}

@@ -59,5 +59,5 @@ E là có bằng chứng kỹ thuật hoặc kiểm tra mã trong phạm vi mô 
 | 3.3.4 AA | Hạn chế lỗi giao dịch | N | Lab không tạo giao dịch thật. business vẫn kiểm tra bước xem lại và hủy |
 | 3.3.7 A | Tránh nhập lặp | E | business giữ dữ liệu khi quay lại bước trước, forms giữ các trường hợp lệ |
 | 3.3.8 AA | Xác thực dễ tiếp cận | N | Không có đăng nhập trong Lab |
-| 4.1.2 A | Tên, vai trò và giá trị | R | Kiểm tra cây trợ năng của trường và lưới, cần xác nhận với NVDA và VoiceOver |
-| 4.1.3 AA | Thông báo trạng thái | R | core kiểm tra một lần cập nhật DOM. Cần xác nhận nghe một lần khi dùng AT |
+| 4.1.2 A | Tên, vai trò và giá trị | R | Kiểm tra cây trợ năng của trường và lưới, [NVDA đã thử hai luồng trên RC](assistive.md), chờ VoiceOver |
+| 4.1.3 AA | Thông báo trạng thái | R | core kiểm tra một lần cập nhật DOM. [NVDA ghi nhận Validated một lần](assistive.md), còn VoiceOver và các thông báo khác |

@@ -25,6 +25,13 @@ const menu=computed(()=>valid.value?props.pages.filter(p=>!p.hidden&&resolveTrai
 const active=computed(()=>[...trail.value].reverse().find(p=>!p.hidden)?.id)
 const scope=computed(()=>JSON.stringify([props.workspace,props.permissions,props.route]))
 function focus(){content.value?.focus()}
+function navigationUrl(id:string){
+ const href=props.href(id)
+ try{
+  const url=new URL(href,'https://example.invalid/')
+  return ['https:','http:'].includes(url.protocol)?href:undefined
+ }catch{return undefined}
+}
 function enter(){
  opened.value=false
  nextTick(focus)
@@ -50,7 +57,7 @@ function switchWorkspace(e:Event){
   </div>
   <div class="tt-layout">
    <nav class="tt-side" :aria-label="l('Workspace navigation','Điều hướng ứng dụng')">
-    <a v-for="page in menu" :key="page.id" :href="href(page.id)" @click="enter"
+    <a v-for="page in menu" :key="page.id" :href="navigationUrl(page.id)" @click="enter"
      :aria-current="active===page.id?(route===page.id?'page':'location'):undefined">
      <slot name="icon" :page="page"/>{{page.label}}
     </a>
@@ -61,7 +68,7 @@ function switchWorkspace(e:Event){
       <template v-for="(page,i) in trail" :key="page.id">
        <span v-if="i" class="tt-directional" aria-hidden="true">›</span>
        <span v-if="page.id===route" aria-current="page">{{page.label}}</span>
-       <a v-else :href="href(page.id)" @click="enter">{{page.label}}</a>
+       <a v-else :href="navigationUrl(page.id)" @click="enter">{{page.label}}</a>
       </template>
      </nav>
      <Region :key="scope" :locale="locale" @retry="emit('retry')">
@@ -76,7 +83,7 @@ function switchWorkspace(e:Event){
   </div>
   <Dialog v-model:open="opened" :title="l('Menu','Danh mục')" :close-label="l('Close menu','Đóng danh mục')">
    <nav class="tt-links" :aria-label="l('Workspace menu','Menu ứng dụng')">
-    <a v-for="page in menu" :key="page.id" :href="href(page.id)" @click="enter"
+    <a v-for="page in menu" :key="page.id" :href="navigationUrl(page.id)" @click="enter"
      :aria-current="active===page.id?(route===page.id?'page':'location'):undefined">
      <slot name="icon" :page="page"/>{{page.label}}
     </a>

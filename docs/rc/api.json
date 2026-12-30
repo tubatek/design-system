@@ -1,0 +1,129 @@
+{
+  "name": "@tubatek/ui",
+  "entries": {
+    "./mfe": {
+      "types": "./mfe.d.ts",
+      "import": "./mfe.js"
+    },
+    "./react": {
+      "types": "./react.d.ts",
+      "import": "./react.js"
+    },
+    "./vue-adapter": {
+      "types": "./vue-adapter.d.ts",
+      "import": "./vue-adapter.js"
+    },
+    "./elements": {
+      "types": "./elements.d.ts",
+      "import": "./elements.js"
+    },
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./style.css": "./style.css"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "@tubatek/mfe": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "@tubatek/mfe": {
+      "optional": true
+    }
+  },
+  "types": {
+    "AppShell.vue.d.ts": "3ed1ba4254a6c22701fe20337b4fa6cf2021f1f00ac291518db7e0d5c57f999a",
+    "Approval.vue.d.ts": "1406d3b499c4ef9f1e2c09f59818310620a1de14bbfe829d0664577f5e898c66",
+    "Badge.vue.d.ts": "ed54e372a40ac66463d225e7fc6f8ff3be72356f9304a4459ca8df882314fc96",
+    "Button.vue.d.ts": "0af547e0bb240fdf6f9949f334dd902925db548f6e45d94191f72851921c55d8",
+    "ComparisonChart.vue.d.ts": "da4a7891b622789de4cc01cb0dc0f1ce180272abbdfe90168954f63fe72ddd75",
+    "DataGrid.vue.d.ts": "a2b36ff807aabe8bd26bd2425cf88949e5fb7985597db73a4716a76d8ec4b8dd",
+    "Date.vue.d.ts": "ae738829a61ee314ba8dbc54997cc138a9e96417b9b1163bdb1fcb8a2c4cc644",
+    "DetailPage.vue.d.ts": "f6a6319612d365da9d3df064f33e5ae8079c2ff7fc78ac97d70e1287cd46fa7b",
+    "Dialog.vue.d.ts": "2e6bc12c60f6ce8bc97a458bfcd9ebbf8eb63d6330f837252f7e93879a72384b",
+    "Document.vue.d.ts": "ab47243d2f49a53e8e53f34b58adee39d08f0f4dc1695a027aaa13a60bd1265c",
+    "Field.vue.d.ts": "71ed567724ef8d67b7cc9e786816e9d606fa7ca959f135bb6ce3731ef75c74e3",
+    "Input.vue.d.ts": "6c23a837c0dc3cf2b642c43176677a5684bb164979f185f1e8ef7c36ff0ba493",
+    "Kpi.vue.d.ts": "30a5b0f7376684f03184bdf682612be4177f64bc3dbbf493323324f2255a3ded",
+    "Link.vue.d.ts": "5c32a120fe5fbcba5f17e28c4770bc010a660932332503b85311f3e0cff1dc03",
+    "ListState.vue.d.ts": "872ce0b9a16435f94e03cc5e250b13233e1df6091430a77f84d0a5981b328f2f",
+    "Locale.vue.d.ts": "c2b150f8dd28383c2ec3a50e91918a5618a1cf7b6bd85d6b715d6cf4681a7a95",
+    "Money.vue.d.ts": "24b097b2e3dc4f7d7e43c29c7a4772d53f29d9bbb1f7d556e63d56439b8014ee",
+    "Region.vue.d.ts": "5da192d06a114556b62e0ad967658004b96fc6810077189fcb1f8f0a191666c6",
+    "Select.vue.d.ts": "4cb3d5ede408fae889573eedbeeab29d89b36988391858d7ed71f3a2545524ed",
+    "Toast.vue.d.ts": "e6b4591ecd63e02bec471e5ebc3ee284f4590bcca762d41ff97ecddb684eba0c",
+    "Wizard.vue.d.ts": "776a02344602a6a14498f72fcac301a841c088de87a912ee13e50115766c602b",
+    "analytics.d.ts": "9ffdc8ccdac0bc4aedb36aec004d55811fb8b6533141cd2e786fc7ee2d87207c",
+    "document.d.ts": "5947a7e70520461a3d2027e0e92cb50ff1b45b50087fa330c9f12add3780b48a",
+    "elements.d.ts": "d8cb47cf357ffc1e63db85c8bc0b67eba2b6b1a322834b7ab0df0f8d41fc1aab",
+    "forms.d.ts": "28c4f8ca497a78da33106cfced9adcded98560fe2435c88589fd49fcf1d90398",
+    "grid.d.ts": "cfae306eeb1acb6a31951de76dd0ac12c9d36f71bbebbc8192bfe6d67d030b15",
+    "index.d.ts": "cfd21593362abce883016f81bf0b72cb416661b47f866fcc8e829d94aff41cf9",
+    "locale.d.ts": "58629428c874ff5582136619383728841e91cae6ea52c4d44d01f6d9446924a5",
+    "mfe.d.ts": "334726f091f4c4c10ac10f800de0a936044c3272db90a253a0b3296378bb3b03",
+    "react.d.ts": "eb2e66ca2a6ef69c3d3419a2943cfff77ed98b5ee2569ca1e3ae7b74916e79eb",
+    "shell.d.ts": "7c27314f258a52b7347a7406523c3a9a1eb5536ff112d98f4b35d80fab3a41e6",
+    "vue-adapter.d.ts": "debd2f1a1dc6e4a82e1de0b028027567cb486999efc6d5d619ea91d2abc03d47"
+  },
+  "runtime": {
+    "elements.js": [
+      "elementDesignApp"
+    ],
+    "index.js": [
+      "TtAppShell",
+      "TtApproval",
+      "TtBadge",
+      "TtButton",
+      "TtComparisonChart",
+      "TtDataGrid",
+      "TtDate",
+      "TtDetailPage",
+      "TtDialog",
+      "TtDocument",
+      "TtField",
+      "TtInput",
+      "TtKpi",
+      "TtLink",
+      "TtListState",
+      "TtLocale",
+      "TtMoney",
+      "TtRegion",
+      "TtSelect",
+      "TtToast",
+      "TtWizard",
+      "chartGeometry",
+      "compareMetric",
+      "documentTotals",
+      "fold",
+      "latestValidation",
+      "localeDirection",
+      "localeFormat",
+      "parseMoney",
+      "reportCsv",
+      "resolveTrail",
+      "sortRows"
+    ],
+    "mfe.js": [
+      "createDesignHost",
+      "designApp"
+    ],
+    "react.js": [
+      "reactDesignApp"
+    ],
+    "vue-adapter.js": [
+      "vueDesignApp"
+    ]
+  }
+}
