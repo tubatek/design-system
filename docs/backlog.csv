@@ -67,7 +67,7 @@ DS-11E,DS-11,AI,P1,DS-10,Engineering,Implemented,20 yêu cầu mẫu không sinh
 DS-11F,DS-11,Quickstart,P0,DS-10,Engineering,Manual pending,Hai người thử độc lập chạy được ví dụ trong 15 phút
 DS-12A,DS-12,Đóng băng API,P0,DS-11,Engineering,Implemented,Diff so với RC không có breaking change chưa duyệt
 DS-12B,DS-12,Chuỗi cung ứng,P0,DS-11,Engineering,Implemented,SBOM gắn phiên bản và checksum từng gói
-DS-12C,DS-12,Pháp lý,P0,DS-11,Founder,Founder review,Kiểm kê quyền mã font icon logo và phạm vi phân phối
+DS-12C,DS-12,Pháp lý,P0,DS-11,Founder,Approved,Kiểm kê quyền mã font icon logo và phạm vi phân phối
 DS-12D,DS-12,Diễn tập,P0,DS-11,Engineering,Implemented,Cài sạch RC rồi quay lại bản trước từ artifact lưu
-DS-12E,DS-12,Nghiệm thu,P0,DS-11,Founder,Blocked,Không còn P0 mở và founder ký phạm vi phát hành
-DS-12F,DS-12,Phát hành,P0,DS-12E,Founder,Not authorized,Chỉ publish gói trong danh sách duyệt và smoke test cài mới
+DS-12E,DS-12,Nghiệm thu,P0,DS-11,Founder,Open - release exception granted,Không còn P0 mở và founder ký phạm vi phát hành
+DS-12F,DS-12,Phát hành,P0,DS-12E,Founder,Released and verified,Chỉ publish gói trong danh sách duyệt và smoke test cài mới
