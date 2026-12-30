@@ -120,7 +120,7 @@ Tuần 1 chốt tình huống, rủi ro và ví dụ. Tuần 2 xây API và Lab.
 | ID | Công việc | Ưu tiên | Phụ thuộc | Nghiệm thu |
 |---|---|---|---|---|
 | DS-09A | Ma trận AA | P0 | DS-08 | Mỗi mục áp dụng có bằng chứng hoặc lỗi được ghi |
-| DS-09B | Đọc màn hình | P0 | DS-08 | Hoàn tất biểu mẫu và bảng với NVDA và VoiceOver |
+| DS-09B | Đọc màn hình | P0 | DS-08 | Founder duyệt NVDA và WebKit cho v1.0.0. Chưa thử VoiceOver trên Mac thật |
 | DS-09C | Reflow | P0 | DS-08 | 320px và zoom 400% chỉ bảng cuộn ngang nội bộ |
 | DS-09D | Ngôn ngữ | P0 | DS-08 | VI và EN không thiếu khóa và chuỗi dài không che nút |
 | DS-09E | RTL | P0 | DS-08 | Kiểm tra thứ tự tab và icon định hướng trong mẫu RTL |
@@ -162,5 +162,5 @@ Tuần 1 chốt tình huống, rủi ro và ví dụ. Tuần 2 xây API và Lab.
 | DS-12B | Chuỗi cung ứng | P0 | DS-11 | SBOM gắn phiên bản và checksum từng gói |
 | DS-12C | Pháp lý | P0 | DS-11 | Kiểm kê quyền mã font icon logo và phạm vi phân phối |
 | DS-12D | Diễn tập | P0 | DS-11 | Cài sạch RC rồi quay lại bản trước từ artifact lưu |
-| DS-12E | Nghiệm thu | P0 | DS-11 | Không còn P0 mở và founder ký phạm vi phát hành |
+| DS-12E | Nghiệm thu | P0 | DS-11 | Không còn P0 mở và founder phê duyệt nghiệm thu v1.0.0 |
 | DS-12F | Phát hành | P0 | DS-12E | Chỉ publish gói trong danh sách duyệt và smoke test cài mới |

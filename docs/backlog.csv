@@ -48,7 +48,7 @@ DS-08D,DS-08,Drill down,P0,DS-07,Engineering,Implemented,Tổng chi tiết bằn
 DS-08E,DS-08,Export,P0,DS-07,Engineering,Implemented,CSV vô hiệu hóa công thức trong dữ liệu nhập
 DS-08F,DS-08,In,P1,DS-07,Engineering,Implemented,PDF qua trình duyệt giữ tiêu đề và đơn vị trên A4
 DS-09A,DS-09,Ma trận AA,P0,DS-08,Engineering,Implemented,Mỗi mục áp dụng có bằng chứng hoặc lỗi được ghi
-DS-09B,DS-09,Đọc màn hình,P0,DS-08,Engineering,Manual pending,Hoàn tất biểu mẫu và bảng với NVDA và VoiceOver
+DS-09B,DS-09,Đọc màn hình,P0,DS-08,Engineering,Accepted - NVDA and WebKit,Founder duyệt NVDA và WebKit cho v1.0.0. Chưa thử VoiceOver trên Mac thật
 DS-09C,DS-09,Reflow,P0,DS-08,Engineering,Implemented,320px và zoom 400% chỉ bảng cuộn ngang nội bộ
 DS-09D,DS-09,Ngôn ngữ,P0,DS-08,Engineering,Implemented,VI và EN không thiếu khóa và chuỗi dài không che nút
 DS-09E,DS-09,RTL,P0,DS-08,Engineering,Implemented,Kiểm tra thứ tự tab và icon định hướng trong mẫu RTL
@@ -69,5 +69,5 @@ DS-12A,DS-12,Đóng băng API,P0,DS-11,Engineering,Implemented,Diff so với RC 
 DS-12B,DS-12,Chuỗi cung ứng,P0,DS-11,Engineering,Implemented,SBOM gắn phiên bản và checksum từng gói
 DS-12C,DS-12,Pháp lý,P0,DS-11,Founder,Approved,Kiểm kê quyền mã font icon logo và phạm vi phân phối
 DS-12D,DS-12,Diễn tập,P0,DS-11,Engineering,Implemented,Cài sạch RC rồi quay lại bản trước từ artifact lưu
-DS-12E,DS-12,Nghiệm thu,P0,DS-11,Founder,Open - release exception granted,Không còn P0 mở và founder ký phạm vi phát hành
+DS-12E,DS-12,Nghiệm thu,P0,DS-11,Founder,Approved,Không còn P0 mở và founder phê duyệt nghiệm thu v1.0.0
 DS-12F,DS-12,Phát hành,P0,DS-12E,Founder,Released and verified,Chỉ publish gói trong danh sách duyệt và smoke test cài mới
