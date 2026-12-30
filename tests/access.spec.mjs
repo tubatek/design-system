@@ -38,7 +38,7 @@ test('RTL scope, tab sequence, directional icons and long labels',async({page:p}
 test('all routes bilingual navigation, RTL reflow and grid keys',async({page:p})=>{
  await p.goto('/#access')
  const links=p.locator('#navtarget nav a')
- await expect(links).toHaveCount(20)
+ await expect(links).toHaveCount(21)
  const english=await links.allTextContents()
  expect(english.every(v=>v.trim())).toBe(true)
  const paths=await links.evaluateAll(all=>all.map(a=>a.hash))

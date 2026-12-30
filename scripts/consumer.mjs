@@ -1,4 +1,4 @@
-import {mkdirSync,writeFileSync,mkdtempSync} from 'node:fs'
+import {copyFileSync,mkdirSync,writeFileSync,mkdtempSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {resolve} from 'node:path'
 import {build} from 'vite'
@@ -9,7 +9,9 @@ const pkg=root+'/node_modules/@tubatek/ui'
 mkdirSync(pkg,{recursive:true})
 execFileSync('tar',['-xzf',resolve(root,pack.filename),'-C',resolve(pkg),'--strip-components=1'])
 writeFileSync(root+'/index.html','<div id="app"></div><script type="module" src="./main.ts"></script>')
-writeFileSync(root+'/main.ts',`import {createApp,h} from 'vue'
+copyFileSync('scripts/adapters.ts',root+'/adapters.ts')
+writeFileSync(root+'/main.ts',`import './adapters'
+import {createApp,h} from 'vue'
 import {TtButton,TtBadge,TtDialog,TtLink,TtToast,TtInput,TtDate,TtSelect,TtMoney,parseMoney,TtDataGrid,TtAppShell,TtWizard,TtDocument,TtDetailPage,TtApproval,TtListState,TtKpi,TtComparisonChart,TtLocale} from '@tubatek/ui'
 import '@tubatek/ui/style.css'
 createApp({render:()=>h(TtAppShell,{label:'Demo',route:'home',pages:[{id:'home',label:'Home'}],permissions:[],workspace:'a',workspaces:[{id:'a',label:'A'}],href:(id:string)=>'#'+id},()=>[
@@ -27,7 +29,7 @@ createApp({render:()=>h(TtAppShell,{label:'Demo',route:'home',pages:[{id:'home',
  h(TtToast,{message:'Ready'})
 ])}).mount('#app')`)
 execFileSync(process.execPath,['node_modules/typescript/bin/tsc','--noEmit','--strict','--target','ES2022','--moduleResolution','bundler','--module','ESNext',root+'/main.ts'],{stdio:'inherit'})
-await build({root,configFile:false,logLevel:'error',build:{outDir:'out'}})
+await build({root,configFile:false,define:{'process.env.NODE_ENV':'"development"'},logLevel:'error',build:{outDir:'out'}})
 const {preview}=await import('vite')
 const server=await preview({root,configFile:false,build:{outDir:'out'},preview:{port:process.platform==='linux'?4193:4192,host:'127.0.0.1'}})
 try{
@@ -44,6 +46,9 @@ try{
   await p.locator('[role=grid] [data-id=A]').waitFor({timeout:5000})
   if(await p.locator('.tt-field input').count()!==4)throw Error('Missing inputs')
   if(await p.getByRole('button',{name:'Hello',exact:true}).evaluate(n=>getComputedStyle(n).minHeight)!=='44px')throw Error('CSS missing')
+  await p.waitForFunction(()=>document.title.length>0,null,{timeout:15000})
+  if(await p.title()!=='verified')throw Error(await p.title())
+  console.log('100 cycles per adapter with Strict Mode passed')
   console.log('Packed Vue consumer passed',pack.filename)
  }finally{await browser.close()}
 }finally{await server.close()}

@@ -24,7 +24,7 @@ try{
  await p.goto(server.resolvedUrls.local[0])
  await p.locator('h1').waitFor()
  const routes=await p.locator('#navtarget nav a').evaluateAll(nodes=>nodes.map(n=>n.hash))
- assert.equal(routes.length,20)
+ assert.equal(routes.length,21)
  for(const css of ['html{font-size:200%!important}', '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}']){
   const style=await p.addStyleTag({content:css})
   for(const route of routes){

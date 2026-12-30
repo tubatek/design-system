@@ -53,12 +53,12 @@ DS-09C,DS-09,Reflow,P0,DS-08,Engineering,Implemented,320px và zoom 400% chỉ b
 DS-09D,DS-09,Ngôn ngữ,P0,DS-08,Engineering,Implemented,VI và EN không thiếu khóa và chuỗi dài không che nút
 DS-09E,DS-09,RTL,P0,DS-08,Engineering,Implemented,Kiểm tra thứ tự tab và icon định hướng trong mẫu RTL
 DS-09F,DS-09,Chuyển động,P0,DS-08,Engineering,Implemented,Reduced motion và forced colors vẫn nhận ra focus
-DS-10A,DS-10,Hợp đồng host,P0,DS-09,Engineering,Planned,Host công bố phiên bản theme và từ chối major lạ
-DS-10B,DS-10,Vue,P0,DS-09,Engineering,Planned,Mount và unmount 100 lần không tích lũy listener
-DS-10C,DS-10,Web Components,P0,DS-09,Engineering,Planned,Shadow root nhận vai trò đúng và reset được
-DS-10D,DS-10,React,P0,DS-09,Engineering,Planned,Strict Mode không đăng ký sự kiện trùng
-DS-10E,DS-10,Nhiều app,P0,DS-09,Engineering,Planned,Hai app chạy song song đổi theme độc lập
-DS-10F,DS-10,Rollback,P0,DS-09,Engineering,Planned,Thay bản adapter trước mà shell còn điều hướng được
+DS-10A,DS-10,Hợp đồng host,P0,DS-09,Engineering,Implemented,Host công bố phiên bản theme và từ chối major lạ
+DS-10B,DS-10,Vue,P0,DS-09,Engineering,Implemented,Mount và unmount 100 lần không tích lũy listener
+DS-10C,DS-10,Web Components,P0,DS-09,Engineering,Implemented,Shadow root nhận vai trò đúng và reset được
+DS-10D,DS-10,React,P0,DS-09,Engineering,Implemented,Strict Mode không đăng ký sự kiện trùng
+DS-10E,DS-10,Nhiều app,P0,DS-09,Engineering,Implemented,Hai app chạy song song đổi theme độc lập
+DS-10F,DS-10,Rollback,P0,DS-09,Engineering,Implemented,Thay bản adapter trước mà shell còn điều hướng được
 DS-11A,DS-11,Portal,P0,DS-10,Engineering,Planned,Mỗi component có API ví dụ lỗi và hướng dẫn bàn phím
 DS-11B,DS-11,CLI,P0,DS-10,Engineering,Planned,Tạo app mẫu build được từ thư mục trống
 DS-11C,DS-11,Kiểm tra lệch chuẩn,P0,DS-10,Engineering,Planned,Fixture dùng biến sai trả mã lỗi khác 0

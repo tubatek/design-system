@@ -1,8 +1,10 @@
 # TubaTek Design System
 
-Bản nội bộ 0.9.0 · DS-09 · Private · UNLICENSED
+Bản nội bộ 0.10.0 · DS-10 · Private · UNLICENSED
 
 [Blueprint](docs/blueprint.md) · [Roadmap 12 tháng](docs/roadmap.md) · [Backlog 72 mục](docs/backlog.csv) · [Nghiệm thu DS-01](docs/ds-01.md) · [Giao diện mobile](docs/mobile.png)
+
+[DS-10 và API tích hợp](docs/ds-10.md) · [Vue, React và Web Components](http://127.0.0.1:4186/#integration)
 
 [DS-09 và API ngôn ngữ](docs/ds-09.md) · [Trợ năng](http://127.0.0.1:4186/#access) · [Ma trận WCAG](docs/wcag-22.md)
 
