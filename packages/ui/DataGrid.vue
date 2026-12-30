@@ -32,7 +32,8 @@ const viewport=ref<HTMLElement>()
 const start=ref(0)
 const windowRows=computed(()=>rows.value.slice(start.value,start.value+24))
 const active=ref(0),column=ref(0)
-const edit=ref<{id:string;key:string;draft:string}>()
+const dialog=ref<HTMLDialogElement>()
+const edit=ref<{label:string;id:string;key:string;draft:string}>()
 const tracks=computed(()=>['44px',...props.columns.map(c=>'minmax('+(c.width||130)+'px,1fr)')].join(' '))
 const minimum=computed(()=>44+props.columns.reduce((sum,c)=>sum+(c.width||130),0))
 function resetPosition(){
@@ -106,14 +107,17 @@ async function focusCell(i:number,j:number){
 async function begin(i:number,j:number){
  const c=props.columns[j-1],row=rows.value[i]
  if(!c?.editable||c.key==='id'||c.numeric||!row)return
- edit.value={id:row.id,key:c.key,draft:String(row[c.key]??'')}
+ activate(i,j)
+ edit.value={label:c.label,id:row.id,key:c.key,draft:String(row[c.key]??'')}
  await nextTick()
- viewport.value?.querySelector<HTMLInputElement>('.tt-editor')?.select()
+ dialog.value?.showModal()
+ dialog.value?.querySelector<HTMLInputElement>('.tt-editor')?.select()
 }
 async function finish(save:boolean){
  const state=edit.value
  if(!state)return
  const j=column.value
+ dialog.value?.close()
  edit.value=undefined
  if(save)emit('edit',{id:state.id,key:state.key,value:state.draft})
  await nextTick()
@@ -169,9 +173,10 @@ function activate(i:number,j:number){active.value=i;column.value=j}
      <div v-for="(c,k) in columns" :key="c.key" role="gridcell" :data-cell="(start+n)+'-'+(k+1)"
       :aria-readonly="!c.editable||!!c.numeric||c.key==='id'" :class="{'tt-number':c.numeric}" :tabindex="active===start+n&&column===k+1?0:-1"
       @focus="activate(start+n,k+1)" @keydown="key($event,start+n,k+1)" @dblclick="begin(start+n,k+1)">
-      <input v-if="edit&&edit.id===r.id&&edit.key===c.key" class="tt-editor" type="text" :aria-label="c.label"
-       v-model="edit.draft" @keydown.enter.prevent="finish(true)" @keydown.esc.prevent="finish(false)" @blur="edit=undefined">
-      <slot v-else name="cell" :row="r" :column="c" :value="r[c.key]">{{typeof r[c.key]==='number'?fmt.format(Number(r[c.key])):r[c.key]||'—'}}</slot>
+      <button v-if="c.editable&&!c.numeric&&c.key!=='id'" type="button" class="tt-edit-trigger" tabindex="-1"
+       aria-haspopup="dialog" :aria-label="l('Edit ','Sửa ')+c.label+' '+r.id"
+       @click.stop="begin(start+n,k+1)" @dblclick.stop @keydown.stop>{{l('Edit','Sửa')}}</button>
+      <slot name="cell" :row="r" :column="c" :value="r[c.key]">{{typeof r[c.key]==='number'?fmt.format(Number(r[c.key])):r[c.key]||'—'}}</slot>
      </div>
     </div>
    </div>
@@ -186,5 +191,16 @@ function activate(i:number,j:number){active.value=i;column.value=j}
    <span>{{page+1}} / {{limit?Math.max(1,Math.ceil(sorted.length/limit)):1}}</span>
    <button type="button" :disabled="!limit||offset+limit>=sorted.length" @click="page++;resetPosition()">{{l('Next','Sau')}}</button>
   </div>
+  <dialog v-if="edit" ref="dialog" class="tt-grid-dialog" :aria-label="l('Edit ','Sửa ')+edit.label+' '+edit.id"
+   @cancel.prevent="finish(false)">
+   <label>{{edit.label}} · {{edit.id}}
+    <input autofocus class="tt-editor" type="text" v-model="edit.draft"
+     @keydown.enter="!$event.isComposing && finish(true)">
+   </label>
+   <div class="tt-tools">
+    <button type="button" @click="finish(true)">{{l('Save','Lưu')}}</button>
+    <button type="button" @click="finish(false)">{{l('Cancel','Hủy')}}</button>
+   </div>
+  </dialog>
  </section>
 </template>

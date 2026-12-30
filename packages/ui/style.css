@@ -151,3 +151,8 @@
  .tt-chart circle{fill:Canvas}
  .tt-field [aria-invalid=true]{border:2px dashed CanvasText}
 }
+
+.tt-edit-trigger{float:inline-end;min-width:36px;min-height:36px;font:inherit;color:var(--tt-action);background:transparent;border:0;text-decoration:underline;cursor:pointer}
+.tt-grid-dialog{color:var(--tt-ink);background:var(--tt-surface);border:1px solid var(--tt-secondary);border-radius:12px;overflow-wrap:anywhere}
+.tt-grid-dialog .tt-editor{display:block;margin-block:12px;font-size:16px}
+.tt-grid-dialog::backdrop{background:rgb(0 0 0 / 45%)}
