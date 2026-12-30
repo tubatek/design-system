@@ -1,17 +1,17 @@
-# Nguồn nhận diện TubaTek
+# TubaTek brand asset provenance
 
-## Phạm vi từ 0.4.0
+## Assets since 0.4.0
 
-- [Logo](../apps/lab/public/mark.svg) do trợ lý dựng bằng SVG cho TubaTek trong DS-01. Ba mảng tạo thành chữ T với gradient #8771FF đến #4831D3. [Minh họa nhiều lớp](../apps/lab/public/layers.svg) dùng cùng hình học. Founder duyệt logo và màu khi bắt đầu DS-02.
-- [Bảng màu](../packages/tokens/foundations.json) được khai báo trực tiếp ở commit 281b8e4. Vai trò action dùng indigo-600 (#5B43E0) trên nền sáng và indigo-300 (#A9A0FF) trên nền tối. Indigo chỉ là tên dải màu. DS-04 giữ nguyên giá trị màu.
-- [45 biểu tượng](../packages/icons/symbols.ts) tự dựng bằng đường SVG trên lưới 24 đơn vị. [Danh mục](../packages/icons/Icon.vue) giới thiệu 20 biểu tượng, phần còn lại phục vụ Lab. Dùng ký hiệu chung cho tác vụ quen thuộc. Không nhập gói hình ảnh từ bên ngoài.
-- Font chữ dùng system-ui và ui-monospace. Hệ điều hành quyết định font thực tế, nên kết quả hiển thị có thể khác giữa các máy. Không phân phối file font kèm bản build.
-- Các bản trước dùng Inter và Lucide. DS-04 đã gỡ hai phụ thuộc. Lịch sử Git giữ nguyên. Vue và công cụ phát triển vẫn là phần mềm bên thứ ba theo giấy phép tương ứng.
+- An AI assistant created the [SVG logo](../apps/lab/public/mark.svg) for TubaTek in DS-01. Three shapes form a T with a gradient from #8771FF to #4831D3. The [layer illustration](../apps/lab/public/layers.svg) shares its geometry. The founder approved the mark and color at the start of DS-02.
+- Commit 281b8e4 introduced the [palette](../packages/tokens/foundations.json). The action role uses indigo-600 (#5B43E0) in light mode and indigo-300 (#A9A0FF) in dark mode. Indigo denotes the color scale. DS-04 retained these values.
+- The [45 icons](../packages/icons/symbols.ts) use original SVG paths on a 24-unit grid. The [catalog](../packages/icons/Icon.vue) features 20. The rest support the Lab. Familiar actions use conventional symbols without imported image packs.
+- system-ui and ui-monospace resolve through the operating system. Rendering varies by device. Builds include no font files.
+- DS-04 removed Inter and Lucide. Earlier references remain in Git history. Vue and development tools retain their third-party licenses.
 
-![Danh mục biểu tượng TubaTek](icons.png)
+![TubaTek icons](icons.png)
 
-## Kiểm tra khi thay đổi
+## Reviewing changes
 
-Lưu mã nguồn tài sản mới và mô tả cách tạo trong repo. Không đưa logo, bảng màu lấy từ hệ thống riêng, screenshot hoặc thư viện thiết kế của tổ chức khác vào nguồn nhận diện. Khi đổi logo hoặc màu chủ đạo, ghi nhận phê duyệt của founder. Có thể đối chiếu bản đầu bằng git diff 281b8e4 -- apps/lab/public/mark.svg packages/tokens/foundations.json.
+Commit asset sources and describe how they were created. Exclude other organizations’ marks, private palettes, screenshots and design libraries. Record founder approval for logo or primary color changes. Compare with `git diff 281b8e4 -- apps/lab/public/mark.svg packages/tokens/foundations.json`.
 
-Hồ sơ này mô tả quá trình tạo và kiểm tra nguồn trong dự án. Chưa tra cứu nhãn hiệu tương tự hoặc xác minh tính độc quyền trên thị trường.
+This record documents creation and source review. Similar trademarks and market exclusivity remain unverified.

@@ -1,16 +1,16 @@
-# @tubatek/ui · npm và CDN
+# @tubatek/ui on npm and the CDN
 
-Repo tubatek/design-system tạo một gói npm ở mốc 1.0.0. Các đường dẫn react, vue-adapter, elements, mfe và style.css là subpath của cùng gói. Không publish workspace gốc. uiVersion xác định phiên bản phân phối, còn version ở gốc và lockfile giữ mốc dựng RC cũ. Không sửa các tệp trong packages/release và docs/rc.
+Version 1.0.0 ships one npm package with `react`, `vue-adapter`, `elements`, `mfe` and `style.css` subpaths. Never publish the root workspace. `uiVersion` controls distribution. The root version and lockfile retain the RC build baseline. Preserve `packages/release` and `docs/rc`.
 
-## Sử dụng phiên bản 1.0.0
+## Install 1.0.0
 
-Bản [v1.0.0](https://github.com/tubatek/design-system/releases/tag/v1.0.0) đã có trên [npm](https://www.npmjs.com/package/@tubatek/ui/v/1.0.0) và jsDelivr. Xem [bằng chứng nghiệm thu](acceptance.md).
+[v1.0.0](https://github.com/tubatek/design-system/releases/tag/v1.0.0) is available on [npm](https://www.npmjs.com/package/@tubatek/ui/v/1.0.0) and jsDelivr. See [acceptance evidence](acceptance.md).
 
 ~~~sh
 npm install @tubatek/ui@1.0.0 vue@^3.5
 ~~~
 
-Xem [ví dụ Vue](../packages/ui/README.md). Với jsDelivr, giữ nguyên phiên bản trong đường dẫn. Module ESM dùng Vue do ứng dụng cung cấp. Adapter React cần thêm ánh xạ cho react, react-dom và react-dom/client khi tải trực tiếp bằng trình duyệt.
+See the [Vue example](../packages/ui/README.md). Pin the jsDelivr URL to a version. The host supplies Vue. For direct browser use with React, also map `react`, `react-dom` and `react-dom/client`.
 
 ~~~html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tubatek/design-system@v1.0.0/cdn/style.css">
@@ -26,9 +26,9 @@ createApp({render: () => h(TtButton, {onClick: () => count.value++}, () => 'Coun
 </script>
 ~~~
 
-## Kiểm tra trước phát hành
+## Preflight checks
 
-Dùng Node 24.11.1 và npm 11.18.0 từ gốc repo.
+Use Node 24.11.1 and npm 11.18.0 at the repository root.
 
 ~~~sh
 npm ci --ignore-scripts
@@ -37,12 +37,12 @@ npm run verify
 npm publish ./dist/release/tubatek-ui-1.0.0.tgz --dry-run --offline --ignore-scripts --access public --registry=https://registry.npmjs.org/
 ~~~
 
-Lệnh verify kiểm tra RC, API, rollback, gói npm, adapter, CDN mô phỏng, trình duyệt, trợ năng tự động và audit. Gói dưới dist/release phải khớp .github/npm-release.sha256. Các file CDN phải trùng từng byte với tarball. Để cập nhật sau thay đổi có chủ đích, chạy npm run build, npm run rc, npm run prepare:ui rồi kiểm tra diff, chạy lại verify và duyệt lại hash. Không tự cập nhật hash trong CI.
+Verification covers the RC, API, rollback, package, adapters, simulated CDN, browser tests, automated accessibility and dependency audit. Match the archive against `.github/npm-release.sha256` and compare CDN files byte for byte with archive contents. For intentional changes run `npm run build`, `npm run rc` and `npm run prepare:ui`. Review the diff, repeat verification and approve the new digest. Never refresh it automatically in CI.
 
-## Quy trình duyệt
+## Release approvals
 
-1. Push hoặc PR vào main chỉ kiểm tra. Hoàn tất nghiệm thu, duyệt quyền, commit và SHA-256 của tarball cuối. Không đưa hồ sơ cá nhân vào repo. Kiểm tra quyền quản lý scope và tình trạng phiên bản trên npm. Cấu hình [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) cho owner tubatek, repo design-system, workflow npm-publish.yml, environment npm-public. Xác minh khả năng thiết lập gói mới trước khi tạo tag. Nếu npm chưa cho cấu hình lần đầu, dừng và thống nhất cách khởi tạo với chủ scope. Không gửi token qua chat.
-2. Mở [workflow](https://github.com/tubatek/design-system/actions/workflows/npm-publish.yml) trên main. Để trống cả hai ô nếu chỉ kiểm tra. Khi được phép phát hành, nhập release_tag bằng v1.0.0 và approved_sha256 bằng 64 ký tự từ .github/npm-release.sha256 đã duyệt.
-3. Người duyệt release-public kiểm tra commit, log và tarball trước khi cho tạo GitHub Release và tag. Tag này là nguồn CDN. Không di chuyển tag đã tồn tại. Nếu jsDelivr chưa đồng bộ, chạy lại job thất bại sau khi kiểm tra nguyên nhân. Không tạo lại gói dưới cùng tag.
-4. Sau khi xác minh nội dung jsDelivr và thử trình duyệt, duyệt npm-public riêng để dùng OIDC publish đúng tarball với provenance và tag latest. Job registry không có quyền ghi, tải lại ẩn danh, so SHA-256, integrity SHA-512, cài sạch và thử các entry. Chỉ ghi nhận phát hành thành công khi kênh thực tế đã qua kiểm tra.
-5. Khi có lỗi, giữ ứng dụng ở bản đã xác minh. Không ghi đè phiên bản npm hoặc tag đã công bố. Kiểm tra trạng thái từng kênh trước khi chạy lại job thất bại. Với lỗi trong mã đã phát hành, chuẩn bị phiên bản vá mới.
+1. Pushes and PRs to main run checks only. Confirm acceptance, rights, commit, final SHA-256, scope ownership and npm version availability. Keep personal records private. Configure [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for `tubatek/design-system`, `npm-publish.yml` and `npm-public`. Resolve any initial package setup with the scope owner before tagging. Never share tokens in chat.
+2. Open the [workflow](https://github.com/tubatek/design-system/actions/workflows/npm-publish.yml) on main. Leave both fields blank for verification. For the approved 1.0.0 release the inputs were `release_tag=v1.0.0` and the approved 64-character `approved_sha256` from `.github/npm-release.sha256`.
+3. The `release-public` reviewer checks the commit, logs and archive before GitHub Release and CDN tag creation. Never move a tag or rebuild under it. If jsDelivr propagation lags, diagnose and retry the failed job.
+4. After CDN and browser verification, approve `npm-public` separately for OIDC publication with provenance and the latest tag. The read-only registry job downloads anonymously, checks SHA-256 and SHA-512 integrity, installs cleanly and exercises entry points. Confirm both live channels before recording success.
+5. Keep consumers on a verified release during failures. Inspect both channels before retrying. Never overwrite published npm versions or tags. Ship code fixes as a new patch.

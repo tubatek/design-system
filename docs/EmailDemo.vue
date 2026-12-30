@@ -5,17 +5,17 @@ import '@tubatek/ui/style.css'
 const email=ref(''),error=ref(''),message=ref(''),saved=ref('')
 function save(){
  const value=email.value.trim()
- error.value=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)?'':'Kiểm tra lại email'
+ error.value=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)?'':'Enter a valid email address'
  if(!error.value)saved.value=value
- message.value=error.value?'':'Đã lưu trong phiên này'
+ message.value=error.value?'':'Saved for this session'
 }
 </script>
 <template>
- <form lang="vi" @submit.prevent="save" novalidate>
+ <form lang="en" @submit.prevent="save" novalidate>
   <TtInput label="Email" v-model="email" type="email" autocomplete="email" :error="error"
    @update:model-value="error='';message=''"/>
-  <TtButton @click="save">Lưu</TtButton>
-  <TtToast :message="message" close-label="Đóng" @dismiss="message=''"/>
+  <TtButton @click="save">Save</TtButton>
+  <TtToast :message="message" close-label="Close" @dismiss="message=''"/>
  </form>
 </template>
 <style scoped>

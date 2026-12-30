@@ -1,64 +1,66 @@
 # TubaTek Design System
 
-Mã nguồn mở theo [Apache-2.0](LICENSE). Xem [phạm vi và thương hiệu](NOTICE) và [thành phần bên thứ ba](THIRD_PARTY.md).
+TubaTek provides Vue components, design tokens and framework adapters for business applications. Install [@tubatek/ui 1.0.0](https://www.npmjs.com/package/@tubatek/ui/v/1.0.0) or follow the [npm and CDN guide](docs/distribution.md). See [releases](https://github.com/tubatek/design-system/releases) for published versions. Sprint records describe the project at each milestone.
 
-Gói [@tubatek/ui 1.0.0](https://www.npmjs.com/package/@tubatek/ui/v/1.0.0) gồm các component Vue, token và adapter. Xem [hướng dẫn npm và CDN](docs/distribution.md) cùng [các phiên bản đã phát hành](https://github.com/tubatek/design-system/releases). Các tài liệu RC dưới đây ghi lại mốc thử nghiệm trước khi mở mã nguồn.
+The project uses [Apache-2.0](LICENSE). See [brand exclusions](NOTICE) and [third-party licenses](THIRD_PARTY.md).
 
-[Blueprint](docs/blueprint.md) · [Roadmap 12 tháng](docs/roadmap.md) · [Backlog 72 mục](docs/backlog.csv) · [Nghiệm thu DS-01](docs/ds-01.md) · [Giao diện mobile](docs/mobile.png)
+## Documentation and local demos
 
-[Nghiệm thu 72/72 mục](docs/release-review.md) · [Bằng chứng và giới hạn kiểm thử](docs/acceptance.md) · [DS-12 · Release Candidate](docs/ds-12.md) · [Hồ sơ trình đọc màn hình](docs/assistive.md) · [SBOM](docs/rc/build.cdx.json)
+[Blueprint](docs/blueprint.md) · [12-month roadmap](docs/roadmap.md) · [72-item backlog](docs/backlog.csv) · [DS-01 acceptance](docs/ds-01.md) · [Mobile preview](docs/mobile.png)
 
-[DS-11 hướng dẫn CLI, MCP và AI](docs/ds-11.md) · [Developer Portal](http://127.0.0.1:4186/#portal)
+[Release review (72/72)](docs/release-review.md) · [Evidence and test limitations](docs/acceptance.md) · [DS-12 release candidate](docs/ds-12.md) · [Screen reader results](docs/assistive.md) · [SBOM](docs/rc/build.cdx.json)
 
-[DS-10 và API tích hợp](docs/ds-10.md) · [Vue, React và Web Components](http://127.0.0.1:4186/#integration)
+[DS-11 CLI, MCP and AI](docs/ds-11.md) · [Developer portal](http://127.0.0.1:4186/#portal)
 
-[DS-09 và API ngôn ngữ](docs/ds-09.md) · [Trợ năng](http://127.0.0.1:4186/#access) · [Ma trận WCAG](docs/wcag-22.md)
+[DS-10 integration APIs](docs/ds-10.md) · [Vue, React and Web Components](http://127.0.0.1:4186/#integration)
 
-[DS-08 và API biểu đồ](docs/ds-08.md) · [Dashboard](http://127.0.0.1:4186/#analytics)
+[DS-09 localization APIs](docs/ds-09.md) · [Accessibility](http://127.0.0.1:4186/#access) · [WCAG matrix](docs/wcag-22.md)
 
-[DS-07 và API mẫu nghiệp vụ](docs/ds-07.md) · [Hóa đơn bán hàng](http://127.0.0.1:4186/#business)
+[DS-08 chart APIs](docs/ds-08.md) · [Dashboard](http://127.0.0.1:4186/#analytics)
 
-[DS-06 và API App Shell](docs/ds-06.md) · [Khung ứng dụng](http://127.0.0.1:4186/#shell)
+[DS-07 business patterns](docs/ds-07.md) · [Sales invoices](http://127.0.0.1:4186/#business)
 
-[DS-05 và API Data Grid](docs/ds-05.md) · [Bảng 10.000 hóa đơn](http://127.0.0.1:4186/#grid)
+[DS-06 shell API](docs/ds-06.md) · [App shell](http://127.0.0.1:4186/#shell)
 
-[DS-04](docs/ds-04.md) · [Biểu mẫu](http://127.0.0.1:4186/#forms) · [Nguồn nhận diện](docs/identity.md)
+[DS-05 grid API](docs/ds-05.md) · [10,000-invoice grid](http://127.0.0.1:4186/#grid)
 
-[Core UI và hướng dẫn cài đặt](docs/ds-03.md) · [Core components](http://127.0.0.1:4186/#core)
+[DS-04](docs/ds-04.md) · [Forms](http://127.0.0.1:4186/#forms) · [Brand assets](docs/identity.md)
 
-[DS-02 và API](docs/ds-02.md) · [Theme Studio](http://127.0.0.1:4186/#theme) · [Icons](http://127.0.0.1:4186/#icons) · [Layout](http://127.0.0.1:4186/#layout)
+[Core UI and installation](docs/ds-03.md) · [Core components](http://127.0.0.1:4186/#core)
+
+[DS-02 theme API](docs/ds-02.md) · [Theme Studio](http://127.0.0.1:4186/#theme) · [Icons](http://127.0.0.1:4186/#icons) · [Layout](http://127.0.0.1:4186/#layout)
 
 ![TubaTek Design Lab](docs/lab.png)
 
-## Chạy Lab
+## Run the Lab
 
-Dùng Node 22.12+ hoặc Node 24 và npm. Từ thư mục repo chạy
+Use Node.js 22.12+ or 24 and npm from the repository root.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Mở [Design Lab](http://127.0.0.1:4186/). Chọn VI để chuyển sang tiếng Việt. Dùng Ctrl K hoặc Cmd K tìm indigo-600 và Enter để mở kết quả. Nhấn vào token để sao chép biến. Xem Playground để thử hóa đơn.
+Open the [Design Lab](http://127.0.0.1:4186/). English is the default. Select VI for Vietnamese. Press Ctrl+K or Cmd+K, search for `indigo-600` and press Enter. Select a token to copy its CSS variable. Try the invoice in Playground.
 
-## Dùng token trong app
+## Use tokens in an application
 
-Chạy `npm run tokens` rồi sao chép dist/tokens/tokens.css vào thư mục phục vụ trang HTML. JSON đi kèm giữ cấu trúc nguồn để dùng với tooling. Dùng font hệ thống.
+Run `npm run tokens` and copy `dist/tokens/tokens.css` to your static directory. The accompanying JSON preserves the source structure for tooling. Typography uses system fonts.
 
 ```html
 <link rel="stylesheet" href="./tokens.css">
 <section data-tt-theme="dark" style="background:var(--tt-surface);color:var(--tt-ink);padding:var(--tt-space-4);font:var(--tt-type-body)">
-  Hóa đơn đang chờ thu
+  Invoice awaiting payment
 </section>
 ```
 
-Sau khi sửa foundations.json hãy chạy lại lệnh sinh token và tải lại Lab. Không commit file sinh tự động.
+After editing `foundations.json`, regenerate the tokens and reload the Lab. Keep generated files out of commits.
 
-## Kiểm thử
+## Verification
 
 ```sh
 npx playwright install chromium firefox webkit
 npm run verify
 ```
 
-Lệnh verify build ứng dụng tĩnh vào dist/lab, chạy test trên cổng 4187 trên Windows hoặc 4188 trên Linux và audit dependency. Để xem bản build riêng dùng npm run preview khi test đã dừng. Lệnh verify không phát hành. Quy trình phát hành riêng được mô tả trong [hướng dẫn phân phối](docs/distribution.md). Gói bên thứ ba giữ giấy phép riêng, gồm Vue. Rà soát và đóng gói thông báo bản quyền trước khi phân phối.
+Verification builds `dist/lab`, runs tests on port 4187 on Windows or 4188 on Linux and audits dependencies. Run `npm run preview` after tests stop. Publishing requires a separate [release workflow](docs/distribution.md). Include required notices for Vue and other third-party dependencies before distribution.

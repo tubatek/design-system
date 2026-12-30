@@ -1,52 +1,52 @@
 # TubaTek Design System · Blueprint
 
-## Mục tiêu và phạm vi
+## Goals and scope
 
-Người dùng ERP phải nhận ra việc cần làm, đọc đúng số liệu và biết tác động trước khi xác nhận. Lập trình viên phải tái sử dụng được quyết định về giao diện giữa nhiều ứng dụng phát hành riêng. Tình huống kiểm chứng đầu tiên là một nhân viên xem hóa đơn, phân biệt chờ thu với quá hạn và ghi nhận thanh toán. Lab chỉ mô phỏng thay đổi trạng thái trong bộ nhớ.
+ERP users need to identify the next action, read figures accurately and understand consequences before confirming. Developers need consistent interface decisions across independently released apps. The first scenario follows a staff member who reviews an invoice, distinguishes outstanding from overdue and records payment. The Lab simulates changes in memory.
 
-| Lớp | Trách nhiệm | Thời điểm |
+| Layer | Responsibility | Milestone |
 |---|---|---|
-| Foundations | Giá trị cơ sở, vai trò giao diện, CSS và JSON độc lập framework | DS-01 |
-| Design Lab | Tra cứu, thử tình huống, tải artifact, chỉ dẫn sử dụng | DS-01 và cập nhật mỗi sprint |
-| Theme | Phạm vi theo container, logo và màu thương hiệu được duyệt, mật độ | DS-02 |
-| Controls | Hành vi, bàn phím, thông báo, binding Vue | DS-03–04 |
-| Enterprise UI | Grid, bố cục, mẫu nghiệp vụ và báo cáo | DS-05–08 |
-| Integration | Kiểm tra tiếp cận, hợp đồng MFE, adapter và tooling | DS-09–11 |
-| Sản phẩm | Speechy giữ API nghiệp vụ, phân quyền, dữ liệu, cấu hình riêng và hỗ trợ khách hàng | Repo sản phẩm |
+| Foundations | Framework-independent values, roles, CSS and JSON | DS-01 |
+| Design Lab | Search, scenarios, downloads and guidance | DS-01 and every sprint |
+| Theme | Container scopes, approved marks and colors, density | DS-02 |
+| Controls | Behavior, keyboard actions, notifications and Vue bindings | DS-03–04 |
+| Enterprise UI | Grids, layouts, business workflows and reports | DS-05–08 |
+| Integration | Accessibility, MFE contracts, adapters and tools | DS-09–11 |
+| Product | Speechy owns business APIs, permissions, data, configuration and support | Product repository |
 
-TubaTek MFE quản lý vòng đời ứng dụng. Design System cung cấp giao diện và vẫn phải chạy độc lập khi thiếu runtime MFE. TubaTek ERP và Speechy là các ứng dụng tiêu thụ. Đề xuất mở mã nguồn token, controls, adapters và tài liệu chung sau DS-12. Loại trừ dữ liệu, cấu hình khách hàng, nhãn hiệu và quy trình riêng. Founder duyệt từng gói và giấy phép trước khi phát hành.
+TubaTek MFE manages application lifecycles. The design system must also work independently. TubaTek ERP and Speechy consume it. The DS-12 plan proposed publishing shared tokens, controls, adapters and documentation with founder approval for each package and license. Exclude customer data, private configuration, trademarks and proprietary workflows.
 
-## Quy tắc thiết kế
+## Design principles
 
-1. Mỗi vùng có tiêu đề, trạng thái và một hành động chính nổi bật. Giữ bộ lọc khi quay về danh sách. Hiển thị lý do khi người dùng không thể thao tác.
-2. Dùng biểu tượng T xếp lớp và indigo cho thương hiệu. Slate cho phân cấp thông tin. Teal, amber và rose biểu đạt trạng thái kèm nhãn. Không dùng màu làm tín hiệu duy nhất. Founder đã duyệt logo và màu chủ đạo.
-3. Dùng font hệ thống và kiểm tra dấu tiếng Việt. Ưu tiên đơn vị rem, khoảng cách lưới 4px, số tabular cho tiền, căn phải cột số. Ghi rõ đơn vị và phân biệt giá trị trống với số 0. Thử chuỗi dài như “Điều chỉnh công nợ phải thu”.
-4. Tách rõ trạng thái rỗng, đang tải, lỗi có thể thử lại và bị từ chối. Tác vụ phá hủy cần nêu đối tượng và hậu quả. Chỉ hiển thị thành công sau phản hồi nghiệp vụ trong sản phẩm thật.
-5. Mục tiêu WCAG 2.2 AA từ sprint đầu. Kiểm tra tương phản, focus, thứ tự đọc, zoom, chạm và bàn phím từng thay đổi. DS-09 dành cho đánh giá toàn luồng và thiết bị hỗ trợ.
+1. Give each region a heading, status and prominent primary action. Preserve filters on return. Explain unavailable actions.
+2. Use the approved layered T and indigo for branding. Use slate for hierarchy and teal, amber and rose with explicit status labels. Always pair color with another cue.
+3. Use system fonts and check Vietnamese accents. Prefer rem units, a 4px spacing grid, tabular digits and right-aligned numbers. State units and distinguish missing values from zero. Test long labels such as “Accounts receivable adjustment”.
+4. Distinguish empty, loading, retryable error and denied states. Identify the target and consequences of destructive actions. Wait for business confirmation before reporting success.
+5. Target WCAG 2.2 AA from the first sprint. Check contrast, focus, reading order, zoom, touch and keyboard behavior with each change. DS-09 covers complete workflows and assistive technology.
 
-## Luồng kỹ thuật
+## Technical workflow
 
-`packages/tokens/foundations.json → scripts/tokens.mjs → dist/tokens → Lab và ứng dụng`
+`packages/tokens/foundations.json → scripts/tokens.mjs → dist/tokens → Lab and applications`
 
-- Chỉ sửa nguồn JSON. Giá trị cơ sở như `--tt-color-indigo-600` được ánh xạ sang vai trò như `--tt-action`. Code sản phẩm dùng vai trò. Thêm token riêng của component khi có nhu cầu tùy biến độc lập được chứng minh trong hai tình huống.
-- CSS cung cấp biến có tiền tố tt. JSON giữ tham chiếu và thang giá trị gốc. Font cần được đóng gói với ứng dụng. Không tải CSS ngoài theo giá trị nhập của người dùng.
-- Shell nạp CSS một lần. Chọn theme bằng data-tt-theme trên từng vùng. Shadow DOM nhận biến kế thừa từ host. Tránh tự nạp lại bộ mặc định vào từng shadow root vì có thể ghi đè vai trò đang kế thừa.
-- DS-02 kiểm tra override theo danh sách cho phép, kiểu giá trị và tương phản. Khi đổi tenant, xóa override, hủy tác vụ cũ và chỉ áp dụng phản hồi đúng phiên. CSS không cung cấp ranh giới bảo mật. Server sản phẩm phải xác thực quyền cho từng thao tác.
-- DS-10 sẽ thỏa thuận major của theme giữa host và app, truyền snapshot chỉ đọc và hàm hủy đăng ký. Không giữ dữ liệu khách hàng trong event theme. Dọn style và listener khi unmount. Nếu major không khớp, dùng bản tương thích đã ghim hoặc dừng vùng lỗi.
-- Lab chỉ dùng fixture và lưu tùy chọn ngôn ngữ, sáng/tối trên trình duyệt. Không đưa PII, khóa truy cập hay tài nguyên tenant vào fixture, telemetry, screenshot hoặc catalog MCP.
+- Edit the JSON source. Map primitives such as `--tt-color-indigo-600` to semantic roles such as `--tt-action`. Use roles in products. Introduce component tokens when two scenarios demonstrate independent customization needs.
+- CSS variables use the tt prefix. JSON preserves references and scales. Bundle any required fonts with the consuming app. Never load external CSS from user input.
+- Load CSS once in the shell. Scope themes with data-tt-theme. Shadow roots inherit host variables. Reloading defaults inside each root can override inherited roles.
+- DS-02 validates allowed overrides, types and contrast. Clear overrides, cancel requests and apply only current-session results on tenant changes. Enforce each operation on the server. CSS cannot enforce authorization.
+- DS-10 defines host and app theme major compatibility, immutable snapshots and unsubscribe functions. Keep customer data out of events. Release styles and listeners on unmount. Pin a compatible version or stop the affected region on mismatch.
+- Use fixtures in the Lab. Store language and appearance preferences locally. Keep personal information, credentials and tenant resources out of fixtures, telemetry, screenshots and the MCP catalog.
 
-## Quy trình thay đổi và vận hành
+## Change management
 
-Engineering (founder cùng trợ lý AI) ghi nhu cầu, ví dụ trước/sau, ảnh hai theme và tác động tới app tiêu thụ. Founder duyệt thay đổi thương hiệu, hợp đồng công khai và phát hành. Theo dõi tỷ lệ app dùng phiên bản hỗ trợ, lỗi truy cập còn mở, kích thước CSS sau nén và thời gian quickstart. Lập baseline khi có consumer đầu tiên. Chưa suy diễn chỉ số áp dụng từ Lab.
+Engineering documents needs, before-and-after examples, screenshots in both themes and consumer impact. The founder approves brand, public contract and release changes. Track supported-version adoption, open accessibility issues, compressed CSS size and quickstart duration. Establish a baseline with the first consumer. Lab usage alone cannot measure adoption.
 
-Sau v1, thêm token tương thích tăng minor, sửa lỗi tương thích tăng patch, đổi tên hoặc xóa vai trò tăng major. Đánh dấu deprecated trước ít nhất một minor, cung cấp alias và bảng chuyển đổi. Lưu artifact bất biến cùng checksum và lockfile. Thử một app trước, kiểm tra theme, focus và layout. Nếu sai thì khôi phục đồng bộ CSS và gói UI theo phiên bản đã ghim, chạy lại smoke test, ghi lỗi và ngừng mở rộng.
+After v1, use minor releases for additive tokens, patches for compatible fixes and major releases for role removal or renaming. Deprecate for at least one minor release with aliases and a migration table. Archive immutable artifacts, checksums and lockfiles. Pilot one app and check theme, focus and layout. On failure restore matching pinned CSS and UI versions, rerun smoke tests, document the issue and pause rollout.
 
-| Rủi ro | Cách phát hiện và xử lý |
+| Risk | Detection and response |
 |---|---|
-| Sai khác giữa app | So ảnh cùng fixture ở 320, 768, 1440px, kiểm tra biến qua computed style |
-| Màu khách hàng khó đọc | Từ chối cấu hình vi phạm tương phản và giữ theme chuẩn |
-| Phụ thuộc framework | Smoke test CSS trong HTML thuần trước adapter |
-| Quá tải một người | Ưu tiên P0, dời P1 và adapter ít dùng sau khi đo nhu cầu |
-| Rò rỉ qua demo | Fixture tự tạo, kiểm tra request ra ngoài và rà secrets trước push |
+| Visual drift | Compare identical fixtures at 320, 768 and 1440px and inspect computed styles |
+| Illegible brand colors | Reject insufficient contrast and retain default themes |
+| Framework coupling | Smoke-test CSS in plain HTML before adapters |
+| Limited capacity | Prioritize P0 and assess demand before deferring P1 or less-used adapters |
+| Demo data leakage | Generate fixtures, inspect outbound requests and scan for secrets before pushing |
 
-TubaTek tự thiết kế hình học, tên biến và bố cục. Xem [nguồn tài sản](identity.md).
+TubaTek designed the geometry, variable names and layouts. See [asset provenance](identity.md).

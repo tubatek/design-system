@@ -1,59 +1,59 @@
-# Nghiệm thu TubaTek UI v1.0.0 · 30/12/2026
+# TubaTek UI v1.0.0 acceptance · 30 December 2026
 
-**72/72 mục đã chốt cho v1.0.0.** Founder đã phê duyệt nghiệm thu ngày 30/12/2026. Không còn P0 mở trong [backlog](backlog.csv). Phạm vi bao gồm hai quyết định riêng về bằng chứng cho [DS-09B](#ds-09b) và [DS-11F](#ds-11f).
+**72/72 items closed for v1.0.0.** The founder approved acceptance on 30 December 2026. No P0 remains open in the [backlog](backlog.csv). Separate evidence decisions apply to [DS-09B](#ds-09b) and [DS-11F](#ds-11f).
 
-## Phạm vi đối chiếu
+## Verification scope
 
-Bản [v1.0.0](https://github.com/tubatek/design-system/releases/tag/v1.0.0) tại 6e04e2dd76213731d550ef9152d0647deec9f3a8. Chỉ phát hành gói ổn định @tubatek/ui@1.0.0. Catalog và bộ công cụ nội bộ vẫn dùng mốc RC. Kiểm tra lại cả 8 SHA-256 trong [danh sách RC](rc/SHA256SUMS) đều khớp.
+[v1.0.0](https://github.com/tubatek/design-system/releases/tag/v1.0.0) points to 6e04e2dd76213731d550ef9152d0647deec9f3a8. Only @tubatek/ui@1.0.0 shipped as stable. The catalog and internal tools retain the RC baseline. All eight [RC checksums](rc/SHA256SUMS) matched.
 
-Trên Windows, cài sạch và chạy npm run verify đạt 4 kiểm thử phân phối, 8 kiểm thử Node khác, 147 kiểm thử Playwright trên Chromium, Firefox và WebKit, kiểm tra adapter, rollback và 22 trang khi tăng cỡ chữ và khoảng cách văn bản. npm audit báo 0 tại thời điểm kiểm tra. Đã thử riêng CLI tạo demo, build, bấm bộ đếm 0 → 1, thay mẫu TtDocument và build lại. Đây là kiểm tra tự động. Chưa kết luận đạt toàn bộ WCAG 2.2 AA.
+A clean Windows `npm run verify` passed four distribution tests, eight other Node tests, 147 Playwright tests across Chromium, Firefox and WebKit, adapters, rollback and 22 pages with enlarged and spaced text. npm audit reported zero findings at the time. A separate automated CLI trial created and built a demo, advanced the counter from 0 to 1, inserted TtDocument and rebuilt. Full WCAG 2.2 AA conformance remains unverified.
 
-## Cách ghi kết quả
+## Recording results
 
-Tạo bản riêng cho mỗi lượt. Ghi commit, diff nếu chưa commit, ngày giờ, người thử, thiết bị, hệ điều hành, trình duyệt, ngôn ngữ, phiên bản công cụ và mã lỗi nếu có. Không thay bằng chứng [RC đóng băng](ds-12.md). Gói tạo trong dist có thể trùng tên và khác hash với RC. Không phân phối.
+Keep a separate record per run with commit, uncommitted diff, timestamp, tester, device, OS, browser, language, tool versions and error codes. Preserve [frozen RC evidence](ds-12.md). Local dist packages can share RC filenames with different hashes. Keep them out of distribution.
 
 ## DS-09B
 
-Dùng dữ liệu giả và [kịch bản Forms, Grid](assistive.md). Ghi riêng lời đọc thực tế, focus, kết quả và bước tái hiện lỗi cho mỗi dòng.
+Use fixtures and the [Forms and Grid scenarios](assistive.md). Record speech, focus, result and reproduction steps separately.
 
-Ngày 30/12/2026, Lab tiếng Anh tại de1741e, Windows, Firefox Nightly 153.0 và NVDA portable 2026.3.3. Người thử nghe trực tiếp trong lúc điều khiển qua Windows UI Automation và bàn phím. Tắt ghi log. Chỉ tính lần mở hộp thoại thành công sau khi kiểm tra lại foreground. Mỗi thông báo dưới đây được xác nhận nghe một lần, không lặp. Đây là bản tóm tắt, không phải bản chép lời.
+On 30 December 2026 a tester listened to the English Lab at de1741e on Windows with Firefox Nightly 153.0 and portable NVDA 2026.3.3. Windows UI Automation and keyboard actions ran with logging disabled. Only the successful dialog run after foreground verification counted. The tester confirmed one announcement per step. The table summarizes observations.
 
-| Bước | NVDA và Firefox | VoiceOver |
+| Step | NVDA and Firefox | VoiceOver |
 |---|---|---|
-| Gửi trống, lặp lại theo yêu cầu | Focus Customer name. Lượt xác nhận nghe lỗi một lần | Chưa thử |
-| Chọn Đà Nẵng, email trùng | Focus Email. Nghe Email already in use | Chưa thử |
-| Đổi email, gửi lại | Nghe Validated | Chưa thử |
-| Chọn INV-00001 | Nghe mã, dòng, cột, selected | Chưa thử |
-| Edit Note INV-00003, lưu Checked | Nghe tên hộp thoại, mã, Checked. Focus về ô | Chưa thử |
-| Mở lại, nhập Ignore, Cancel | Nghe Checked. Focus về đúng ô | Chưa thử |
+| Empty submission repeated on request | Customer name focused. Error heard once on confirmation | Untested |
+| Select Da Nang and submit duplicate email | Email focused. Heard Email already in use | Untested |
+| Correct email and resubmit | Heard Validated | Untested |
+| Select INV-00001 | Heard ID, row, column and selected | Untested |
+| Edit Note INV-00003 and save Checked | Heard dialog name, ID and Checked. Focus returned to cell | Untested |
+| Reopen, enter Ignore and cancel | Heard Checked. Focus returned to original cell | Untested |
 
-**DS-09B đã được founder chấp nhận cho v1.0.0 dựa trên NVDA và WebKit.** Tiêu chí ban đầu yêu cầu NVDA và VoiceOver. Ngoài lượt nghe NVDA trên Windows nêu trên, đã giải nén Lab dựng từ tag v1.0.0 và chạy Playwright WebKit qua loopback. Đã kiểm tra lỗi khi gửi trống, email trùng và hợp lệ, chọn INV-00001, lưu Checked, hủy Ignore và trả focus về ô ghi chú INV-00003.
+**The founder accepted NVDA and WebKit for DS-09B in v1.0.0.** The original requirement specified NVDA and VoiceOver. In addition to live Windows listening, Playwright WebKit ran the extracted v1.0.0 Lab build over loopback. Checks covered empty, duplicate and valid submissions, INV-00001 selection, saving Checked, canceling Ignore and restoring INV-00003 note focus.
 
-**Chưa thử VoiceOver trên Mac thật.** WebKit chỉ kiểm tra hành vi giao diện và focus. Chưa có bằng chứng lời đọc VoiceOver trên thiết bị Apple. Lượt nghe NVDA sau RC chưa đánh giá riêng lời đọc khi sắp xếp, chọn City hay toàn bộ phím tắt. [Phiếu kiểm tra bổ sung](field-checks.md) vẫn có thể dùng cho lần thử sau. Quyết định này không chứng nhận tuân thủ WCAG 2.2 AA.
+**VoiceOver on a physical Mac remains untested.** WebKit checked UI behavior and focus only. No Apple device speech evidence exists. Post-RC NVDA listening did not separately assess sorting, City selection or every shortcut. Use the [supplementary worksheet](field-checks.md) for future trials. This decision grants no WCAG certification.
 
-Windows dùng Firefox chỉ mở Lab ở loopback. Chạy NVDA portable với tùy chọn --disable-logging, nghe trực tiếp, không thu âm, không bật Speech Viewer. Kiểm tra foreground trước mỗi bước. Khi mất foreground, dừng, loại lượt đó và chỉ chạy lại khi đã cách ly được phiên thử. Thử cả F2, Enter, Escape và Tab tới Lưu, Hủy. Kiểm tra focus không thoát hộp thoại trước khi đóng.
+Isolate Firefox to the loopback Lab. Start portable NVDA with `--disable-logging`. Listen live without recording or Speech Viewer. Verify foreground before each action. Discard interrupted trials and isolate the session before repeating. Test F2, Enter, Escape and Tab to Save and Cancel. Check focus stays in the dialog until close.
 
 ## DS-11F
 
-**Đã chốt theo quyết định của founder cho v1.0.0.** Tiêu chí ban đầu yêu cầu hai người thử mới độc lập. Founder đồng ý dùng hai phiên Codex độc lập để nghiệm thu Quickstart. Cả hai đều là AI. Không suy ra thời gian học của developer mới từ số đo này.
+**Founder-approved for v1.0.0.** Two independent Codex AI sessions replaced the original requirement for two first-time participants. These measurements cannot establish onboarding times for human developers.
 
-Ngày 30/12/2026 (UTC+7), mỗi phiên clone riêng tag v1.0.0 trên cùng máy Windows, Node 24.11.1, npm 11.18.0. Không xem kết quả của nhau. Đo từ trước khi đọc hướng dẫn đến khi cài đặt, build và bấm thành công nút TubaTek từ 0 lên 1. Mỗi lượt dưới 15 phút, không đặt lại đồng hồ. Sau đó cả hai lấy mẫu hóa đơn từ Portal, thay demo/Example.vue, kiểm tra tổng 10 ₫ và build lại thành công.
+On 30 December 2026 (UTC+7) each session cloned v1.0.0 independently on the same Windows machine with Node 24.11.1 and npm 11.18.0. Neither saw the other’s results. Timing started before reading and included installation, build and advancing the TubaTek button from 0 to 1. Both finished under 15 minutes without resetting the timer. Both then copied the Portal invoice into demo/Example.vue, confirmed a VND 10 total and rebuilt successfully.
 
-| AI | Trình duyệt qua Playwright | Bắt đầu | Bộ đếm đạt 1 | Thời gian |
+| AI | Playwright browser | Start | Counter at 1 | Duration |
 |---|---|---|---|---|
-| Codex A | Chromium | 23:10:22.488 | 23:11:33.408 | 70,920 giây |
-| Codex B | Edge | 23:10:33.040 | 23:11:19.264 | 46,224 giây |
+| Codex A | Chromium | 23:10:22.488 | 23:11:33.408 | 70.920 seconds |
+| Codex B | Edge | 23:10:33.040 | 23:11:19.264 | 46.224 seconds |
 
-A điều chỉnh cách truyền cổng trong PowerShell. B dùng tùy chọn bỏ audit khi cài, tìm nhầm App.vue rồi bấm Save trước khi chọn đúng nút. Hai phiên dùng cổng riêng và không nhận trợ giúp. Đây là thử nghiệm CLI tại tag đã nêu với catalog RC, tách biệt với kiểm tra cài gói npm.
+A adjusted PowerShell port arguments. B skipped the install audit, initially looked for App.vue and clicked Save before finding the counter. Both used separate ports without assistance. This trial exercised the tagged CLI and RC catalog. npm package installation was checked separately.
 
 ## DS-12C, E, F
 
-- **DS-12C · Đã duyệt phạm vi.** Founder xác nhận quyền cấp Apache-2.0 cho mã nguồn, token và tài liệu gốc, Copyright 2026 TubaTek. Loại trừ logo và thương hiệu. Giữ điều khoản riêng của bên thứ ba theo [NOTICE](../NOTICE), [kiểm kê](ds-12.md) và [THIRD_PARTY](../THIRD_PARTY.md).
-- **DS-12E · Founder đã duyệt nghiệm thu ngày 30/12/2026.** Khi phát hành v1.0.0, DS-09B và DS-11F còn mở theo ngoại lệ. Sau đó founder đã chấp nhận hai lượt Codex độc lập cho DS-11F và kết quả NVDA cùng WebKit cho DS-09B, rồi duyệt nghiệm thu @tubatek/ui@1.0.0. Không còn P0 mở. [Biên bản quyết định](field-checks.md#ds-12e) ghi commit và checksum. Phê duyệt này chỉ áp dụng cho v1.0.0.
-- **DS-12F · Đã phát hành và kiểm tra.** [Workflow 52732681841](https://github.com/tubatek/design-system/actions/runs/52732681841) thành công. SHA-256 tarball npm trùng [giá trị đã duyệt](../.github/npm-release.sha256). Registry trả latest 1.0.0 và metadata provenance. Cài mới từ npm, đối chiếu SHA-512 lockfile và import Vue, MFE, React, Web Components đều đạt. npm run cdn:verify đã đối chiếu byte, CSS và thao tác bấm trên jsDelivr. Bản phát hành có hai SBOM và manifest checksum.
+- **DS-12C · Scope approved.** The founder confirmed Apache-2.0 rights for original source, tokens and documentation, Copyright 2026 TubaTek. Logos and trademarks are excluded. Preserve third-party terms under [NOTICE](../NOTICE), [inventory](ds-12.md) and [THIRD_PARTY](../THIRD_PARTY.md).
+- **DS-12E · Accepted on 30 December 2026.** DS-09B and DS-11F remained open by exception at release. The founder subsequently accepted two independent Codex trials and NVDA plus WebKit, then approved @tubatek/ui@1.0.0 with no open P0 items. The [decision record](field-checks.md#ds-12e) identifies the commit and checksum. Approval applies only to v1.0.0.
+- **DS-12F · Published and verified.** [Workflow 52732681841](https://github.com/tubatek/design-system/actions/runs/52732681841) completed. The npm archive matched the [approved SHA-256](../.github/npm-release.sha256). Registry metadata confirmed latest 1.0.0 and provenance. Clean installation, lockfile SHA-512 and Vue, MFE, React and Web Component imports passed. `npm run cdn:verify` checked jsDelivr bytes, CSS and clicks. The release includes two SBOMs and a checksum manifest.
 
-## Lịch sử kiểm tra trước phát hành trên Windows
+## Windows pre-release history
 
-Trên mã sửa từ 169f3db, npm run build đạt. npm test đạt 8/8 Node, Quickstart, consumer, zoom 22 trang và 144/144 Playwright. Sau đó chạy riêng npx playwright test grid-dialog đạt thêm 3/3 cho Tab, Hủy và axe trong hộp thoại tiếng Việt. Chromium, Firefox, WebKit đều đạt ca cảm ứng mô phỏng 390 × 844. node scripts/access-review.mjs đạt 22 trang ở mỗi chế độ phóng chữ và giãn chữ. npm audit báo 0 tại thời điểm chạy.
+Changes based on 169f3db passed build, 8/8 Node tests, Quickstart, consumer checks, zoom on 22 pages and 144/144 Playwright tests. An additional grid-dialog run passed 3/3 for Tab, cancellation and axe in Vietnamese. All three engines passed simulated touch at 390 × 844. scripts/access-review.mjs passed 22 pages per text size and spacing mode. npm audit was clean.
 
-npm run rc kiểm tra API, cài bản build private và quay lại 0.11.0 thành công. SHA-256 gói thử là 3caabfc9c71c033714a7b7cc1e4bdac8273c577a2de257bc0fdc7d838e28e73a. Cả 8 mục trong docs/rc/SHA256SUMS vẫn khớp. Không áp dụng kết quả này cho lời đọc thực tế.
+`npm run rc` verified the API, private build installation and rollback to 0.11.0. Trial SHA-256 was 3caabfc9c71c033714a7b7cc1e4bdac8273c577a2de257bc0fdc7d838e28e73a. All eight archived checksums matched. These checks measured no live speech.

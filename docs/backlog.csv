@@ -1,73 +1,73 @@
 ID,Sprint,Task,Priority,Dependency,Owner,Status,Acceptance
-DS-01A,DS-01,Nguyên tắc,P0,-,Engineering,Implemented,Có quy tắc phân cấp thông tin và ví dụ hóa đơn
-DS-01B,DS-01,Nhận diện,P0,DS-01A,Founder,Approved,Founder duyệt biểu tượng và màu chủ đạo trên hai nền
-DS-01C,DS-01,Token,P0,DS-01A,Engineering,Implemented,102 tên CSS duy nhất và 18 vai trò đồng nhất hai mode
-DS-01D,DS-01,Xuất bản nội bộ,P0,DS-01C,Engineering,Implemented,CSS và JSON khớp nguồn khi build sạch
-DS-01E,DS-01,Lab,P0,DS-01D,Engineering,Implemented,Tìm và sao chép biến bằng bàn phím trên ba engine
-DS-01F,DS-01,Kiểm tra,P0,DS-01E,Engineering,Implemented,Không tràn trang tại 320px và kiểm tra tương phản hai mode
-DS-02A,DS-02,Theme API,P0,DS-01,Engineering,Implemented,apply và reset trên hai vùng lồng nhau không đổi vùng anh em
-DS-02B,DS-02,White label,P0,DS-01,Engineering,Implemented,Chỉ nhận màu hợp lệ trong danh sách vai trò cho phép
-DS-02C,DS-02,Đổi tenant,P0,DS-01,Engineering,Implemented,Xóa override cũ khi chuyển A sang B kể cả khi tải A hoàn tất muộn
-DS-02D,DS-02,Biểu tượng,P1,DS-01,Engineering,Implemented,20 icon có nhãn hoặc được ẩn khỏi trình đọc màn hình
-DS-02E,DS-02,Grid,P0,DS-01,Engineering,Implemented,Mẫu 4/8/12 cột tại 360/768/1440px không tràn
-DS-02F,DS-02,Mật độ,P0,DS-01,Engineering,Implemented,Hai mức compact và comfortable giữ focus khi chuyển
-DS-03A,DS-03,Button,P0,DS-02,Engineering,Implemented,Enter và Space kích hoạt một lần và loading chặn nhấn lặp
-DS-03B,DS-03,Link,P0,DS-02,Engineering,Implemented,Điều hướng với bàn phím và phân biệt liên kết ngoài
-DS-03C,DS-03,Badge,P0,DS-02,Engineering,Implemented,Bốn trạng thái có nhãn chữ ngoài màu
-DS-03D,DS-03,Dialog,P0,DS-02,Engineering,Implemented,Giữ focus trong hộp thoại và trả focus khi đóng
-DS-03E,DS-03,Toast,P0,DS-02,Engineering,Implemented,Thông báo được đọc một lần và có nút đóng
-DS-03F,DS-03,Đóng gói,P0,DS-02,Engineering,Implemented,App Vue trống import từng control không phụ thuộc Lab
-DS-04A,DS-04,Field,P0,DS-03,Engineering,Implemented,Label và lỗi liên kết đúng với id khi lặp trường
-DS-04B,DS-04,Select,P0,DS-03,Engineering,Implemented,Tìm tiếng Việt và chọn bằng phím rồi Escape
-DS-04C,DS-04,Số tiền,P0,DS-03,Engineering,Implemented,Nhập VND và USD không mất phần thập phân hợp lệ
-DS-04D,DS-04,Ngày,P0,DS-03,Engineering,Implemented,Ngày nghiệp vụ giữ nguyên tại UTC và UTC+7
-DS-04E,DS-04,Validation,P0,DS-03,Engineering,Implemented,Chỉ dùng kết quả kiểm tra bất đồng bộ mới nhất
-DS-04F,DS-04,Form khách hàng,P0,DS-03,Engineering,Implemented,Submit lỗi focus trường đầu và sửa giữ giá trị còn lại
-DS-05A,DS-05,Cột,P0,DS-04,Engineering,Implemented,Số căn phải và tiêu đề có tên truy cập
-DS-05B,DS-05,Sắp xếp,P0,DS-04,Engineering,Implemented,Sort ổn định bao gồm giá trị rỗng
-DS-05C,DS-05,Lọc,P0,DS-04,Engineering,Implemented,Reset trả đúng tập gốc và bỏ phản hồi cũ
-DS-05D,DS-05,Phân trang,P0,DS-04,Engineering,Implemented,Đổi trang không mất lựa chọn theo khóa
-DS-05E,DS-05,Ảo hóa,P1,DS-04,Engineering,Implemented,10000 dòng giả lập và dưới 150 dòng DOM
-DS-05F,DS-05,Bàn phím,P0,DS-04,Engineering,Implemented,Đi từ ô đầu tới cuối và trả focus sau chỉnh sửa
-DS-06A,DS-06,Shell,P0,DS-05,Engineering,Implemented,Skip link tới main và chỉ một landmark chính
-DS-06B,DS-06,Menu,P0,DS-05,Engineering,Implemented,Đóng drawer bằng Escape rồi trả focus
-DS-06C,DS-06,Breadcrumb,P0,DS-05,Engineering,Implemented,Deep link và Back giữ đúng cấp đang chọn
-DS-06D,DS-06,Workspace,P0,DS-05,Engineering,Implemented,Chuyển tổ chức xóa lựa chọn và thông báo cũ
-DS-06E,DS-06,Phân quyền,P0,DS-05,Engineering,Implemented,Ẩn mục bị cấm và mô phỏng phản hồi 403 an toàn
-DS-06F,DS-06,Lỗi app,P0,DS-05,Engineering,Implemented,Một vùng lỗi có retry và menu còn hoạt động
-DS-07A,DS-07,Danh sách,P0,DS-06,Engineering,Implemented,Có mẫu đang tải trống lỗi và có dữ liệu
-DS-07B,DS-07,Chi tiết,P0,DS-06,Engineering,Implemented,Mở từ danh sách rồi quay lại giữ bộ lọc
-DS-07C,DS-07,Chứng từ,P0,DS-06,Engineering,Implemented,Tổng dòng khớp tổng hóa đơn trên ba bộ fixture
-DS-07D,DS-07,Phê duyệt,P0,DS-06,Engineering,Implemented,Hủy xác nhận không làm đổi trạng thái
-DS-07E,DS-07,Wizard,P0,DS-06,Engineering,Implemented,Quay lại bước trước giữ nháp trong phiên
-DS-07F,DS-07,Ứng dụng mẫu,P0,DS-06,Engineering,Implemented,Demo khách hàng đến hóa đơn chạy offline sau khi tải
-DS-08A,DS-08,KPI,P0,DS-07,Engineering,Implemented,Phân biệt số không thiếu dữ liệu và kỳ so sánh
-DS-08B,DS-08,Đồ thị,P0,DS-07,Engineering,Implemented,Cột và đường có bảng tương đương
-DS-08C,DS-08,Bộ lọc kỳ,P0,DS-07,Engineering,Implemented,Đổi kỳ cập nhật đồng bộ thẻ và bảng
-DS-08D,DS-08,Drill down,P0,DS-07,Engineering,Implemented,Tổng chi tiết bằng KPI được chọn
-DS-08E,DS-08,Export,P0,DS-07,Engineering,Implemented,CSV vô hiệu hóa công thức trong dữ liệu nhập
-DS-08F,DS-08,In,P1,DS-07,Engineering,Implemented,PDF qua trình duyệt giữ tiêu đề và đơn vị trên A4
-DS-09A,DS-09,Ma trận AA,P0,DS-08,Engineering,Implemented,Mỗi mục áp dụng có bằng chứng hoặc lỗi được ghi
-DS-09B,DS-09,Đọc màn hình,P0,DS-08,Engineering,Accepted - NVDA and WebKit,Founder duyệt NVDA và WebKit cho v1.0.0. Chưa thử VoiceOver trên Mac thật
-DS-09C,DS-09,Reflow,P0,DS-08,Engineering,Implemented,320px và zoom 400% chỉ bảng cuộn ngang nội bộ
-DS-09D,DS-09,Ngôn ngữ,P0,DS-08,Engineering,Implemented,VI và EN không thiếu khóa và chuỗi dài không che nút
-DS-09E,DS-09,RTL,P0,DS-08,Engineering,Implemented,Kiểm tra thứ tự tab và icon định hướng trong mẫu RTL
-DS-09F,DS-09,Chuyển động,P0,DS-08,Engineering,Implemented,Reduced motion và forced colors vẫn nhận ra focus
-DS-10A,DS-10,Hợp đồng host,P0,DS-09,Engineering,Implemented,Host công bố phiên bản theme và từ chối major lạ
-DS-10B,DS-10,Vue,P0,DS-09,Engineering,Implemented,Mount và unmount 100 lần không tích lũy listener
-DS-10C,DS-10,Web Components,P0,DS-09,Engineering,Implemented,Shadow root nhận vai trò đúng và reset được
-DS-10D,DS-10,React,P0,DS-09,Engineering,Implemented,Strict Mode không đăng ký sự kiện trùng
-DS-10E,DS-10,Nhiều app,P0,DS-09,Engineering,Implemented,Hai app chạy song song đổi theme độc lập
-DS-10F,DS-10,Rollback,P0,DS-09,Engineering,Implemented,Thay bản adapter trước mà shell còn điều hướng được
-DS-11A,DS-11,Portal,P0,DS-10,Engineering,Implemented,Mỗi component có API ví dụ lỗi và hướng dẫn bàn phím
-DS-11B,DS-11,CLI,P0,DS-10,Engineering,Implemented,Tạo app mẫu build được từ thư mục trống
-DS-11C,DS-11,Kiểm tra lệch chuẩn,P0,DS-10,Engineering,Implemented,Fixture dùng biến sai trả mã lỗi khác 0
-DS-11D,DS-11,MCP,P0,DS-10,Engineering,Implemented,Chỉ đọc catalog phiên bản đã duyệt và từ chối đường dẫn ngoài
-DS-11E,DS-11,AI,P1,DS-10,Engineering,Implemented,20 yêu cầu mẫu không sinh tên token ngoài catalog đã chọn
-DS-11F,DS-11,Quickstart,P0,DS-10,Engineering,Accepted - AI tested,Hai phiên Codex độc lập chạy ví dụ trong 15 phút mỗi lượt theo phê duyệt v1.0.0
-DS-12A,DS-12,Đóng băng API,P0,DS-11,Engineering,Implemented,Diff so với RC không có breaking change chưa duyệt
-DS-12B,DS-12,Chuỗi cung ứng,P0,DS-11,Engineering,Implemented,SBOM gắn phiên bản và checksum từng gói
-DS-12C,DS-12,Pháp lý,P0,DS-11,Founder,Approved,Kiểm kê quyền mã font icon logo và phạm vi phân phối
-DS-12D,DS-12,Diễn tập,P0,DS-11,Engineering,Implemented,Cài sạch RC rồi quay lại bản trước từ artifact lưu
-DS-12E,DS-12,Nghiệm thu,P0,DS-11,Founder,Approved,Không còn P0 mở và founder phê duyệt nghiệm thu v1.0.0
-DS-12F,DS-12,Phát hành,P0,DS-12E,Founder,Released and verified,Chỉ publish gói trong danh sách duyệt và smoke test cài mới
+DS-01A,DS-01,Principles,P0,-,Engineering,Implemented,Document information hierarchy with an invoice example
+DS-01B,DS-01,Identity,P0,DS-01A,Founder,Approved,Founder approves the mark and primary color on both backgrounds
+DS-01C,DS-01,Tokens,P0,DS-01A,Engineering,Implemented,102 unique CSS names and 18 matching roles in both modes
+DS-01D,DS-01,Internal distribution,P0,DS-01C,Engineering,Implemented,Clean CSS and JSON builds match the source
+DS-01E,DS-01,Lab,P0,DS-01D,Engineering,Implemented,Find and copy variables by keyboard on three engines
+DS-01F,DS-01,Verification,P0,DS-01E,Engineering,Implemented,Check contrast in both modes and prevent page overflow at 320px
+DS-02A,DS-02,Theme API,P0,DS-01,Engineering,Implemented,Apply and reset nested scopes without affecting siblings
+DS-02B,DS-02,White labeling,P0,DS-01,Engineering,Implemented,Accept only valid colors for approved roles
+DS-02C,DS-02,Tenant switching,P0,DS-01,Engineering,Implemented,Clear old overrides even if tenant A loads after B
+DS-02D,DS-02,Icons,P1,DS-01,Engineering,Implemented,Label or hide all 20 icons from screen readers
+DS-02E,DS-02,Grid,P0,DS-01,Engineering,Implemented,Fit 4/8/12 columns at 360/768/1440px without overflow
+DS-02F,DS-02,Density,P0,DS-01,Engineering,Implemented,Preserve focus across compact and comfortable modes
+DS-03A,DS-03,Button,P0,DS-02,Engineering,Implemented,Enter and Space activate once and loading blocks repeats
+DS-03B,DS-03,Link,P0,DS-02,Engineering,Implemented,Support keyboard navigation and identify external links
+DS-03C,DS-03,Badge,P0,DS-02,Engineering,Implemented,Provide text labels for four color states
+DS-03D,DS-03,Dialog,P0,DS-02,Engineering,Implemented,Contain focus and restore it on close
+DS-03E,DS-03,Toast,P0,DS-02,Engineering,Implemented,Announce once and provide a close button
+DS-03F,DS-03,Packaging,P0,DS-02,Engineering,Implemented,Import individual controls in a clean Vue app without the Lab
+DS-04A,DS-04,Field,P0,DS-03,Engineering,Implemented,Associate labels and errors with unique IDs in repeated fields
+DS-04B,DS-04,Select,P0,DS-03,Engineering,Implemented,Search Vietnamese text and select by keyboard then press Escape
+DS-04C,DS-04,Currency,P0,DS-03,Engineering,Implemented,Preserve valid fractional digits for VND and USD
+DS-04D,DS-04,Date,P0,DS-03,Engineering,Implemented,Keep the business date unchanged in UTC and UTC+7
+DS-04E,DS-04,Validation,P0,DS-03,Engineering,Implemented,Use only the latest asynchronous result
+DS-04F,DS-04,Customer form,P0,DS-03,Engineering,Implemented,Focus the first invalid field and retain other values
+DS-05A,DS-05,Columns,P0,DS-04,Engineering,Implemented,Right-align numbers and name headers accessibly
+DS-05B,DS-05,Sorting,P0,DS-04,Engineering,Implemented,Sort consistently including empty values
+DS-05C,DS-05,Filtering,P0,DS-04,Engineering,Implemented,Reset the original dataset and discard stale responses
+DS-05D,DS-05,Pagination,P0,DS-04,Engineering,Implemented,Preserve keyed selections across pages
+DS-05E,DS-05,Virtualization,P1,DS-04,Engineering,Implemented,Render fewer than 150 DOM rows for 10000 fixtures
+DS-05F,DS-05,Keyboard,P0,DS-04,Engineering,Implemented,Navigate from first to last cell and restore focus after editing
+DS-06A,DS-06,Shell,P0,DS-05,Engineering,Implemented,Skip to the single main landmark
+DS-06B,DS-06,Menu,P0,DS-05,Engineering,Implemented,Close the drawer with Escape and restore focus
+DS-06C,DS-06,Breadcrumb,P0,DS-05,Engineering,Implemented,Preserve the active level on deep links and Back
+DS-06D,DS-06,Workspace,P0,DS-05,Engineering,Implemented,Clear selections and notifications on organization changes
+DS-06E,DS-06,Permissions,P0,DS-05,Engineering,Implemented,Hide restricted items and simulate a safe 403 response
+DS-06F,DS-06,App errors,P0,DS-05,Engineering,Implemented,Support retry while navigation remains available
+DS-07A,DS-07,List,P0,DS-06,Engineering,Implemented,Show loading and empty states plus errors and populated results
+DS-07B,DS-07,Details,P0,DS-06,Engineering,Implemented,Keep filters when returning to the list
+DS-07C,DS-07,Document,P0,DS-06,Engineering,Implemented,Match line totals to invoice totals across three fixtures
+DS-07D,DS-07,Approval,P0,DS-06,Engineering,Implemented,Leave state unchanged after cancellation
+DS-07E,DS-07,Wizard,P0,DS-06,Engineering,Implemented,Preserve the session draft when stepping back
+DS-07F,DS-07,Sample app,P0,DS-06,Engineering,Implemented,Run the customer-to-invoice demo offline after loading
+DS-08A,DS-08,KPI,P0,DS-07,Engineering,Implemented,Distinguish zero from missing values and identify comparison periods
+DS-08B,DS-08,Charts,P0,DS-07,Engineering,Implemented,Provide equivalent tables for bar and line charts
+DS-08C,DS-08,Period filter,P0,DS-07,Engineering,Implemented,Update cards and tables together
+DS-08D,DS-08,Drill-down,P0,DS-07,Engineering,Implemented,Match detail totals to the selected KPI
+DS-08E,DS-08,Export,P0,DS-07,Engineering,Implemented,Neutralize formulas in CSV input
+DS-08F,DS-08,Print,P1,DS-07,Engineering,Implemented,Retain headings and units in browser-generated A4 PDFs
+DS-09A,DS-09,AA matrix,P0,DS-08,Engineering,Implemented,Record evidence or defects for each applicable criterion
+DS-09B,DS-09,Screen readers,P0,DS-08,Engineering,Accepted - NVDA and WebKit,Founder accepted NVDA and WebKit for v1.0.0. VoiceOver on a physical Mac remains untested
+DS-09C,DS-09,Reflow,P0,DS-08,Engineering,Implemented,Allow only internal table scrolling at 320px and 400% zoom
+DS-09D,DS-09,Languages,P0,DS-08,Engineering,Implemented,Cover all VI and EN keys and keep buttons visible with long text
+DS-09E,DS-09,RTL,P0,DS-08,Engineering,Implemented,Check tab order and directional icons in the RTL sample
+DS-09F,DS-09,Motion,P0,DS-08,Engineering,Implemented,Keep focus visible with reduced motion and forced colors
+DS-10A,DS-10,Host contract,P0,DS-09,Engineering,Implemented,Declare the theme version and reject unknown majors
+DS-10B,DS-10,Vue,P0,DS-09,Engineering,Implemented,Avoid listener accumulation over 100 mount cycles
+DS-10C,DS-10,Web Components,P0,DS-09,Engineering,Implemented,Apply and reset semantic roles inside a shadow root
+DS-10D,DS-10,React,P0,DS-09,Engineering,Implemented,Prevent duplicate registrations in Strict Mode
+DS-10E,DS-10,Concurrent apps,P0,DS-09,Engineering,Implemented,Change themes independently in two apps
+DS-10F,DS-10,Rollback,P0,DS-09,Engineering,Implemented,Restore the previous adapter while retaining shell navigation
+DS-11A,DS-11,Portal,P0,DS-10,Engineering,Implemented,Document APIs and examples plus errors and keyboard use for every component
+DS-11B,DS-11,CLI,P0,DS-10,Engineering,Implemented,Build a sample app from an empty directory
+DS-11C,DS-11,Drift detection,P0,DS-10,Engineering,Implemented,Exit with a nonzero code for invalid variables
+DS-11D,DS-11,MCP,P0,DS-10,Engineering,Implemented,Read only approved catalog versions and reject external paths
+DS-11E,DS-11,AI,P1,DS-10,Engineering,Implemented,Use only selected catalog tokens across 20 sample requests
+DS-11F,DS-11,Quickstart,P0,DS-10,Engineering,Accepted - AI tested,Two independent Codex AI sessions completed the example within 15 minutes each under v1.0.0 approval
+DS-12A,DS-12,API freeze,P0,DS-11,Engineering,Implemented,No unapproved breaking changes relative to the RC
+DS-12B,DS-12,Supply chain,P0,DS-11,Engineering,Implemented,Map the SBOM to package versions and checksums
+DS-12C,DS-12,Rights,P0,DS-11,Founder,Approved,Inventory distribution rights for code and fonts plus icons and logos
+DS-12D,DS-12,Rehearsal,P0,DS-11,Engineering,Implemented,Clean-install the RC and restore the previous archived artifact
+DS-12E,DS-12,Acceptance,P0,DS-11,Founder,Approved,Close all P0 items and obtain founder acceptance for v1.0.0
+DS-12F,DS-12,Release,P0,DS-12E,Founder,Released and verified,Publish only approved packages and smoke-test a clean install
