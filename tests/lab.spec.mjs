@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-test.setTimeout(120000)
-const routes=['overview','start','brand','color','type','space','radius','tokens','play','analytics','business','shell','grid','forms','core','theme','icons','layout','roadmap']
+test.setTimeout(240000)
+const routes=['overview','start','brand','color','type','space','radius','tokens','play','access','analytics','business','shell','grid','forms','core','theme','icons','layout','roadmap']
 test('navigation and preferences',async({page:p})=>{
  await p.goto('/')
  await p.getByText('Explore tokens').click()
@@ -75,7 +75,7 @@ test('accessible navigation and Chromium axe audit',async({page:p,browserName})=
   for(const route of routes){
    await p.goto('/#'+route)
    await p.waitForTimeout(180)
-   const {violations}=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
+   const {violations}=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
    expect.soft(violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]),mode+route).toEqual([])
   }
  }

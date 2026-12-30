@@ -23,3 +23,6 @@ export {documentTotals,type DocumentLine} from './document'
 export {default as TtKpi} from './Kpi.vue'
 export {default as TtComparisonChart} from './ComparisonChart.vue'
 export {reportCsv,compareMetric,chartGeometry,type MetricValue,type ChartDatum,type CsvValue} from './analytics'
+
+export {default as TtLocale} from './Locale.vue'
+export {localeDirection,localeFormat,type Direction} from './locale'

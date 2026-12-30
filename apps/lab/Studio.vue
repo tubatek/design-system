@@ -33,7 +33,7 @@ onMounted(()=>{if(target.value)apply()})
   <div class="options panel">
    <label v-if="page==='theme'"><input type="color" v-model="color" @input="apply">{{l('Accent','Màu nhấn')}}</label>
    <label><input type="checkbox" v-model="dark" @change="apply">{{l('Dark','Nền tối')}}</label>
-   <label><input type="checkbox" v-model="compact" @change="apply">Compact</label>
+   <label><input type="checkbox" v-model="compact" @change="apply">{{l('Compact','Thu gọn')}}</label>
    <button v-if="page==='theme'" class="btn outline" @click="toggle">{{l('Toggle nested theme','Đổi nền vùng con')}}</button>
    <button class="btn outline" @click="reset">{{l('Inherit','Kế thừa')}}</button>
    <button class="btn primary" @click="apply">{{l('Apply','Áp dụng')}}</button>

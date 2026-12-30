@@ -2,6 +2,7 @@
 import {computed,ref,watch,watchEffect,onMounted,onUnmounted,nextTick} from 'vue'
 import {PanelLeft,Search,Sun,Moon,ArrowRight,ArrowUpRight,ChevronRight,Menu,X,Copy,Download,Check,BookOpen,Languages,Box,Layers,Braces,ExternalLink} from '../../packages/icons/symbols'
 import {lang as l,vi,pages,label,tokens,foundations,type Page} from './data'
+import Access from './Access.vue'
 import Analytics from './Analytics.vue'
 import Business from './Business.vue'
 import Workspace from './Workspace.vue'
@@ -11,6 +12,7 @@ import Core from './Core.vue'
 import Studio from './Studio.vue'
 import Playground from './Playground.vue'
 import roadmap from '../../docs/roadmap.json'
+const rtl=ref(localStorage.getItem('tt-dir')==='rtl')
 const theme=ref<'dark'|'light'>(localStorage.getItem('tt-mode')==='dark'?'dark':'light')
 const page=ref<Page>('overview')
 const collapsed=ref(false),mobile=ref(false)
@@ -61,6 +63,8 @@ function key(e:KeyboardEvent){
 }
 function toggleLang(){vi.value=!vi.value}
 watchEffect(()=>{
+ document.documentElement.dir=rtl.value?'rtl':'ltr'
+ localStorage.setItem('tt-dir',document.documentElement.dir)
  document.documentElement.lang=vi.value?'vi':'en'
  document.documentElement.dataset.ttTheme=theme.value
  document.title=label(page.value)+' · TubaTek Design Lab'
@@ -95,18 +99,18 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
    </section>
    </nav>
    <div class="railfoot"><a href="https://github.com/tubatek/design-system" target="_blank" rel="noopener"><Box/>GitHub<ArrowUpRight/></a>
-   <div class="version"><span class="dot"></span>v0.8.0 <span>DS-08</span></div></div>
+   <div class="version"><span class="dot"></span>v0.9.0 <span>DS-09</span></div></div>
  </Teleport>
  <div class="body">
  <header class="bar">
-  <button class="icon desktop" :aria-label="menuTitle" @click="collapsed=!collapsed"><PanelLeft/></button>
-  <button class="icon mobile" :aria-label="menuTitle" @click="mobile=true"><Menu/></button>
-  <span class="vline"></span><a href="#overview">Design Lab</a><ChevronRight class="crumb"/><strong class="trail">{{label(page)}}</strong>
+  <button :aria-expanded="!collapsed" class="icon desktop" :aria-label="menuTitle" @click="collapsed=!collapsed"><PanelLeft/></button>
+  <button :aria-expanded="mobile" class="icon mobile" :aria-label="menuTitle" @click="($event.currentTarget as HTMLElement).focus();mobile=true"><Menu/></button>
+  <span class="vline"></span><a href="#overview">Design Lab</a><ChevronRight class="crumb tt-directional"/><strong class="trail">{{label(page)}}</strong>
   <div class="actions">
    <button class="search" aria-keyshortcuts="Control+k Meta+k" :aria-label="l('Search the lab… Ctrl K','Tìm trong Lab… Ctrl K')" @click="openSearch"><Search/><span>{{l('Search the lab…','Tìm trong Lab…')}}</span><kbd>Ctrl K</kbd></button>
    <button class="icon" :aria-label="l('Switch theme','Đổi giao diện')" @click="theme=theme==='dark'?'light':'dark'"><component :is="theme==='light'?Moon:Sun"/></button>
    <span class="vline"></span>
-   <button class="language" :aria-label="l('VI · Tiếng Việt','EN · English')" @click="toggleLang"><Languages/>{{vi?'EN':'VI'}}</button>
+   <button :lang="vi?'en':'vi'" class="language" :aria-label="l('VI · Tiếng Việt','EN · English')" @click="toggleLang"><Languages/>{{vi?'EN':'VI'}}</button>
   </div>
  </header>
  <main id="main" tabindex="-1" ref="main">
@@ -116,9 +120,9 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
     <div class="herotext"><div class="eyebrow"><Layers/>{{l('Design system','Hệ thống thiết kế')}}</div>
     <h1>TubaTek Design Lab</h1>
     <p>{{l('Explore the visual foundations and design tokens that shape TubaTek applications.','Khám phá nền tảng thị giác và các token thiết kế của hệ sinh thái ứng dụng TubaTek.')}}</p>
-    <div class="row"><a class="btn primary" href="#tokens">{{l('Explore tokens','Khám phá token')}}<ArrowRight/></a><a class="btn outline" href="#start"><BookOpen/>{{label('start')}}</a></div></div>
+    <div class="row"><a class="btn primary" href="#tokens">{{l('Explore tokens','Khám phá token')}}<ArrowRight class="tt-directional"/></a><a class="btn outline" href="#start"><BookOpen/>{{label('start')}}</a></div></div>
    </section>
-   <section class="section"><div class="heading"><h2>{{l('Foundations','Nền tảng')}}</h2><a href="#tokens">{{l('View all tokens','Xem mọi token')}}<ArrowRight/></a></div>
+   <section class="section"><div class="heading"><h2>{{l('Foundations','Nền tảng')}}</h2><a href="#tokens">{{l('View all tokens','Xem mọi token')}}<ArrowRight class="tt-directional"/></a></div>
     <div class="cards"><a class="card panel" v-for="(item,i) in foundations" :key="item[0]" :href="'#'+item[0]">
       <div aria-hidden="true" class="specimen" :class="item[0]">
        <template v-if="i===0"><i v-for="n in 5" :key="n" :style="{background:'var(--tt-color-indigo-'+[200,400,500,600,800][n-1]+')'}"></i></template>
@@ -130,7 +134,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
     </a></div>
    </section>
  </template>
- <div v-else class="pagehead"><div class="eyebrow">TubaTek · DS-08</div><h1>{{label(page)}}</h1></div>
+ <div v-else class="pagehead"><div class="eyebrow">TubaTek · DS-09</div><h1>{{label(page)}}</h1></div>
  <section v-if="over||page==='play'" :class="{section:over}">
    <div class="heading"><h2 v-if="over">{{l('Live playground','Thử nghiệm trực tiếp')}}</h2><span v-else>{{l('Preview samples using the current theme.','Mẫu thử dùng giao diện đang chọn.')}}</span>
    <a v-if="over" href="#play">{{l('Open playground','Mở khu thử nghiệm')}}<ArrowUpRight/></a></div>
@@ -142,7 +146,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
    <select v-if="page==='tokens'" v-model="group" :aria-label="l('Collection','Bộ token')"><option v-for="g in groups" :key="g" :value="g">{{gname(g)}} {{g==='all'?all.length:tokenCount(g)}}</option></select>
    <a v-for="ext in ['CSS','JSON']" :key="ext" class="btn outline" :href="'./tokens/tokens.'+ext.toLowerCase()" download><Download/>{{ext}}</a>
   </div>
-  <p class="hint">{{visible.length}} {{l('tokens · Select a token to copy its CSS variable. Downloads include all collections.','token · Chọn để sao chép biến CSS. Tệp tải về chứa mọi bộ token.')}}</p>
+  <p role="status" class="hint">{{visible.length}} {{l('tokens · Select a token to copy its CSS variable. Downloads include all collections.','token · Chọn để sao chép biến CSS. Tệp tải về chứa mọi bộ token.')}}</p>
   <div class="tokenlist" :class="{tiles:page==='color'}">
    <button v-for="t in visible" :key="t.name" class="token panel" @click="copy('var(--tt-'+t.name+')')">
     <span v-if="t.group==='color'||t.group==='semantic'" class="chip" :style="{background:t.value}"></span>
@@ -178,6 +182,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
   <a href="./mark.svg" download class="btn outline"><Download/>SVG</a>
   <p>{{l('Use indigo for the primary action, slate for structure and text, and labeled status colors for outcomes. Use sentence case and tabular numbers in business tables.','Dùng tím chàm cho hành động chính, xám xanh cho cấu trúc và chữ. Luôn ghi nhãn trạng thái bên cạnh màu. Căn số dạng bảng cho dữ liệu nghiệp vụ.')}}</p>
  </section>
+ <Access v-else-if="page==='access'" v-model:rtl="rtl"/>
  <Analytics v-else-if="page==='analytics'"/>
  <Business v-else-if="page==='business'" :route="viewRoute"/>
  <Workspace v-else-if="page==='shell'" :route="viewRoute"/>
@@ -190,12 +195,12 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
  </main>
  </div>
  <dialog ref="modal" class="finder" :aria-label="l('Search','Tìm kiếm')" @click.self="modal?.close()">
-  <div><label class="filter"><Search/><input ref="input" v-model="search" :placeholder="l('Search pages and tokens','Tìm trang và token')" :aria-label="l('Search pages and tokens','Tìm trang và token')" @keydown.enter.prevent="related.length?go(related[0][0]):results.length&&go('tokens',results[0].name)"><button class="icon" :aria-label="l('Close','Đóng')" @click="modal?.close()"><X/></button></label>
+  <div><div class="filter"><Search/><input ref="input" v-model="search" :placeholder="l('Search pages and tokens','Tìm trang và token')" :aria-label="l('Search pages and tokens','Tìm trang và token')" @keydown.enter.prevent="related.length?go(related[0][0]):results.length&&go('tokens',results[0].name)"><button class="icon" :aria-label="l('Close','Đóng')" @click="modal?.close()"><X/></button></div>
   <div class="matches"><button v-for="row in related" :key="row[0]" @click="go(row[0])"><component :is="row[3]"/>{{label(row[0])}}</button>
   <button v-for="t in results" :key="t.name" @click="go('tokens',t.name)"><Braces/>--tt-{{t.name}}</button>
-  <p v-if="!results.length&&!related.length">{{l('No results','Không tìm thấy')}}</p></div></div>
+  <p v-if="!results.length&&!related.length" role="status">{{l('No results','Không tìm thấy')}}</p></div></div>
  </dialog>
  <div role="status" class="toast" v-if="toast"><Check/>{{toast}}</div>
- <div v-if="failed" class="manual panel"><textarea id="manual" readonly :value="failed" aria-label="Copy"></textarea><button class="icon" aria-label="OK" @click="failed=''"><X/></button></div>
+ <div v-if="failed" class="manual panel" @keydown.esc="failed=''"><textarea id="manual" readonly :value="failed" :aria-label="l('Copy','Sao chép')"></textarea><button class="icon" aria-label="OK" @click="failed=''"><X/></button></div>
 </div>
 </template>

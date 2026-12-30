@@ -57,18 +57,18 @@ function reset(){
  <div class="form-layout">
   <form ref="form" class="panel draft" novalidate @submit.prevent="submit">
    <h2>{{l('New customer','Khách hàng mới')}}</h2>
-   <TtInput :label="l('Customer name','Tên khách hàng')" v-model="draft.name" :error="submitted?errors.name:''" autocomplete="off"/>
-   <TtInput label="Email" type="email" v-model="draft.email" :error="submitted?errors.email:''" autocomplete="off"
+   <TtInput :label="l('Customer name','Tên khách hàng')" v-model="draft.name" :error="submitted?errors.name:''" autocomplete="organization" required/>
+   <TtInput label="Email" type="email" v-model="draft.email" :error="submitted?errors.email:''" autocomplete="email" required
     :hint="l('Try used@example.com to simulate a duplicate.','Thử used@example.com để mô phỏng email trùng.')"/>
    <div class="pair">
-    <TtSelect v-model="draft.city" :label="l('City','Thành phố')" :options="cities" :empty-label="l('No matches','Không tìm thấy')" :error="submitted?errors.city:''"/>
-    <TtDate :label="l('Start date','Ngày bắt đầu')" v-model="draft.date" :error="submitted?errors.date:''"/>
+    <TtSelect v-model="draft.city" required :label="l('City','Thành phố')" :options="cities" :empty-label="l('No matches','Không tìm thấy')" :error="submitted?errors.city:''"/>
+    <TtDate :label="l('Start date','Ngày bắt đầu')" v-model="draft.date" required :error="submitted?errors.date:''"/>
    </div>
    <div class="pair">
     <TtField :label="l('Currency','Tiền tệ')" v-slot="{control}">
      <select v-model="draft.currency" v-bind="control"><option>VND</option><option>USD</option></select>
     </TtField>
-    <TtMoney v-model="draft.amount" :currency="draft.currency" :label="l('Credit limit','Hạn mức')" :error="submitted?errors.amount:''"/>
+    <TtMoney v-model="draft.amount" required :currency="draft.currency" :label="l('Credit limit','Hạn mức')" :error="submitted?errors.amount:''"/>
    </div>
    <div class="buttons">
     <TtButton type="submit" :loading="busy">{{l('Validate','Kiểm tra')}}</TtButton>

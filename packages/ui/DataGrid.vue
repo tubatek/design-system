@@ -122,10 +122,12 @@ async function finish(save:boolean){
  else await focusCell(i<0?0:i,j)
 }
 function key(e:KeyboardEvent,i:number,j:number){
+ if(e.isComposing)return
  if(e.target instanceof HTMLInputElement&&e.target.type==='text')return
  const last=props.columns.length
+ const forward=getComputedStyle(viewport.value!).direction==='rtl'?-1:1
  const moves:Record<string,[number,number]>={
-  ArrowUp:[i-1,j],ArrowDown:[i+1,j],ArrowLeft:[i,j-1],ArrowRight:[i,j+1],
+  ArrowUp:[i-1,j],ArrowDown:[i+1,j],ArrowLeft:[i,j-forward],ArrowRight:[i,j+forward],
   Home:[e.ctrlKey?0:i,0],End:[e.ctrlKey?rows.value.length-1:i,last],
   PageDown:[i+8,j],PageUp:[i-8,j]
  }
@@ -165,7 +167,7 @@ function activate(i:number,j:number){active.value=i;column.value=j}
       <input type="checkbox" tabindex="-1" :aria-label="l('Select ','Chọn ')+r.id" :checked="selected.has(r.id)" @change="toggle(r.id)">
      </div>
      <div v-for="(c,k) in columns" :key="c.key" role="gridcell" :data-cell="(start+n)+'-'+(k+1)"
-      :class="{'tt-number':c.numeric}" :tabindex="active===start+n&&column===k+1?0:-1"
+      :aria-readonly="!c.editable||!!c.numeric||c.key==='id'" :class="{'tt-number':c.numeric}" :tabindex="active===start+n&&column===k+1?0:-1"
       @focus="activate(start+n,k+1)" @keydown="key($event,start+n,k+1)" @dblclick="begin(start+n,k+1)">
       <input v-if="edit&&edit.id===r.id&&edit.key===c.key" class="tt-editor" type="text" :aria-label="c.label"
        v-model="edit.draft" @keydown.enter.prevent="finish(true)" @keydown.esc.prevent="finish(false)" @blur="edit=undefined">

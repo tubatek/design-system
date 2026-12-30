@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {computed,ref,nextTick,useId} from 'vue'
 import Field from './Field.vue'
-const props=defineProps<{label:string,error?:string,hint?:string,options:readonly {label:string,value:string}[],emptyLabel?:string}>()
+const props=defineProps<{label:string,required?:boolean,error?:string,hint?:string,options:readonly {label:string,value:string}[],emptyLabel?:string}>()
 const value=defineModel<string>({required:true})
 const list='tt-list-'+useId()
 const query=ref(''),open=ref(false),active=ref(0)
@@ -42,7 +42,7 @@ function key(e:KeyboardEvent){
 </script>
 <template>
  <Field :label="label" :error="error" :hint="hint" v-slot="{control}">
-  <input v-bind="control" role="combobox" autocomplete="off" aria-autocomplete="list"
+  <input v-bind="control" role="combobox" :aria-required="required||undefined" autocomplete="off" aria-autocomplete="list"
    :value="open?query:selected" :aria-controls="list" :aria-expanded="open"
    :aria-activedescendant="open&&rows[active]?list+'-'+active:undefined"
    @click="show" @input="open=true;query=($event.target as HTMLInputElement).value;active=0"

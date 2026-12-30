@@ -87,16 +87,16 @@ function print(){window.print()}
 .report,.metrics{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 .report-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.report-tools div{margin-right:auto}
+.report-tools div{margin-inline-end:auto}
 .report-tools small{color:var(--tt-secondary);display:block;margin-top:6px}
 .report-tools select{padding:0 12px;min-height:44px;border:1px solid var(--tt-secondary);border-radius:8px;background:var(--tt-surface)}
-.report-tools svg{vertical-align:middle;margin-right:4px}
+.report-tools svg{vertical-align:middle;margin-inline-end:4px}
 .chart-panel,.ledger{min-width:0;padding:clamp(12px,2vw,24px)}
 .ledger table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.ledger caption{text-align:left;font-size:17px;font-weight:650;padding-bottom:16px}
-.ledger th{text-align:left;font-weight:500}
+.ledger caption{text-align:start;font-size:17px;font-weight:650;padding-bottom:16px}
+.ledger th{text-align:start;font-weight:500}
 .ledger :is(th,td){padding:10px;border-bottom:1px solid var(--tt-line)}
-.ledger :is(th,td):last-child{text-align:right}
+.ledger :is(th,td):last-child{text-align:end}
 .ledger :is(thead,tfoot){background:var(--tt-subtle)}
 .ledger tfoot{font-weight:700}
 @media screen and (max-width:760px){.metrics{grid-template-columns:minmax(0,1fr);gap:10px}}

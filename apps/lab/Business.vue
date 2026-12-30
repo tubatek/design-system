@@ -115,7 +115,7 @@ function create(){
 .sale{display:grid;grid-template-columns:1fr auto minmax(140px,auto) 16px;gap:20px;align-items:center;padding:18px 10px;border-top:1px solid var(--tt-line)}
 .sale:hover{background:var(--tt-subtle)}
 .sale strong,.sale>span:last-child{color:var(--tt-link)}
-.sale b{font-variant-numeric:tabular-nums;text-align:right}
+.sale b{font-variant-numeric:tabular-nums;text-align:end}
 .sale small{display:block;margin-top:6px}
 .notice,.sale small,.items small{font-size:14px;color:var(--tt-secondary);line-height:1.6}
 @media(max-width:720px){

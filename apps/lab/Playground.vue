@@ -25,7 +25,7 @@ const statuses=computed(()=>[l('Paid','Đã thu'),l('Pending','Chờ thu'),l('Ov
   <template v-if="tab===0">
    <button v-for="(text,i) in [l('Primary','Chính'),l('Secondary','Phụ'),l('Outline','Viền'),l('Ghost','Tối giản'),l('Destructive','Cảnh báo')]" :key="text"
     :disabled="disabled" class="btn" :class="['primary','soft','outline','ghost','danger'][i]" @click="emit('notify',text+' · '+l('Demo action','Thao tác thử'))">
-    <Plus v-if="i===0"/>{{text}}<ArrowRight v-if="i===3"/></button>
+    <Plus v-if="i===0"/>{{text}}<ArrowRight class="tt-directional" v-if="i===3"/></button>
   </template>
   <template v-if="tab===1"><label class="field">{{l('Customer','Khách hàng')}}<input v-model="customer" :disabled="disabled" maxlength="40" :placeholder="l('Customer name','Tên khách hàng')"></label>
   <button class="btn outline" :disabled="disabled" @click="customer=''"><RotateCcw/>{{l('Reset','Đặt lại')}}</button></template>

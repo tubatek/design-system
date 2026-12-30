@@ -47,12 +47,12 @@ DS-08C,DS-08,Bộ lọc kỳ,P0,DS-07,Engineering,Implemented,Đổi kỳ cập 
 DS-08D,DS-08,Drill down,P0,DS-07,Engineering,Implemented,Tổng chi tiết bằng KPI được chọn
 DS-08E,DS-08,Export,P0,DS-07,Engineering,Implemented,CSV vô hiệu hóa công thức trong dữ liệu nhập
 DS-08F,DS-08,In,P1,DS-07,Engineering,Implemented,PDF qua trình duyệt giữ tiêu đề và đơn vị trên A4
-DS-09A,DS-09,Ma trận AA,P0,DS-08,Engineering,Planned,Mỗi mục áp dụng có bằng chứng hoặc lỗi được ghi
-DS-09B,DS-09,Đọc màn hình,P0,DS-08,Engineering,Planned,Hoàn tất biểu mẫu và bảng với NVDA và VoiceOver
-DS-09C,DS-09,Reflow,P0,DS-08,Engineering,Planned,320px và zoom 400% chỉ bảng cuộn ngang nội bộ
-DS-09D,DS-09,Ngôn ngữ,P0,DS-08,Engineering,Planned,VI và EN không thiếu khóa và chuỗi dài không che nút
-DS-09E,DS-09,RTL,P0,DS-08,Engineering,Planned,Kiểm tra thứ tự tab và icon định hướng trong mẫu RTL
-DS-09F,DS-09,Chuyển động,P0,DS-08,Engineering,Planned,Reduced motion và forced colors vẫn nhận ra focus
+DS-09A,DS-09,Ma trận AA,P0,DS-08,Engineering,Implemented,Mỗi mục áp dụng có bằng chứng hoặc lỗi được ghi
+DS-09B,DS-09,Đọc màn hình,P0,DS-08,Engineering,Manual pending,Hoàn tất biểu mẫu và bảng với NVDA và VoiceOver
+DS-09C,DS-09,Reflow,P0,DS-08,Engineering,Implemented,320px và zoom 400% chỉ bảng cuộn ngang nội bộ
+DS-09D,DS-09,Ngôn ngữ,P0,DS-08,Engineering,Implemented,VI và EN không thiếu khóa và chuỗi dài không che nút
+DS-09E,DS-09,RTL,P0,DS-08,Engineering,Implemented,Kiểm tra thứ tự tab và icon định hướng trong mẫu RTL
+DS-09F,DS-09,Chuyển động,P0,DS-08,Engineering,Implemented,Reduced motion và forced colors vẫn nhận ra focus
 DS-10A,DS-10,Hợp đồng host,P0,DS-09,Engineering,Planned,Host công bố phiên bản theme và từ chối major lạ
 DS-10B,DS-10,Vue,P0,DS-09,Engineering,Planned,Mount và unmount 100 lần không tích lũy listener
 DS-10C,DS-10,Web Components,P0,DS-09,Engineering,Planned,Shadow root nhận vai trò đúng và reset được

@@ -59,7 +59,7 @@ function switchWorkspace(e:Event){
     <template v-if="trail.length">
      <nav class="tt-path" :aria-label="l('Breadcrumb','Đường dẫn')">
       <template v-for="(page,i) in trail" :key="page.id">
-       <span v-if="i" aria-hidden="true">›</span>
+       <span v-if="i" class="tt-directional" aria-hidden="true">›</span>
        <span v-if="page.id===route" aria-current="page">{{page.label}}</span>
        <a v-else :href="href(page.id)" @click="enter">{{page.label}}</a>
       </template>

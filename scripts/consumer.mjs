@@ -10,13 +10,14 @@ mkdirSync(pkg,{recursive:true})
 execFileSync('tar',['-xzf',resolve(root,pack.filename),'-C',resolve(pkg),'--strip-components=1'])
 writeFileSync(root+'/index.html','<div id="app"></div><script type="module" src="./main.ts"></script>')
 writeFileSync(root+'/main.ts',`import {createApp,h} from 'vue'
-import {TtButton,TtBadge,TtDialog,TtLink,TtToast,TtInput,TtDate,TtSelect,TtMoney,parseMoney,TtDataGrid,TtAppShell,TtWizard,TtDocument,TtDetailPage,TtApproval,TtListState,TtKpi,TtComparisonChart} from '@tubatek/ui'
+import {TtButton,TtBadge,TtDialog,TtLink,TtToast,TtInput,TtDate,TtSelect,TtMoney,parseMoney,TtDataGrid,TtAppShell,TtWizard,TtDocument,TtDetailPage,TtApproval,TtListState,TtKpi,TtComparisonChart,TtLocale} from '@tubatek/ui'
 import '@tubatek/ui/style.css'
 createApp({render:()=>h(TtAppShell,{label:'Demo',route:'home',pages:[{id:'home',label:'Home'}],permissions:[],workspace:'a',workspaces:[{id:'a',label:'A'}],href:(id:string)=>'#'+id},()=>[
  h(TtListState,{state:'ready'},()=>h(TtDetailPage,{title:'Example',backLabel:'Back'},()=>[
  h(TtDocument,{title:'Demo',lines:[{label:'Item',quantity:2,unitPrice:60}]}),h(TtApproval,{recordId:'A'})])),
  h(TtWizard,{step:0,steps:['First','Second'],finishLabel:'Done'}),
  h(TtDataGrid,{label:'Orders',rows:[{id:'A'}],columns:[{key:'id',label:'ID'}]}),
+ h(TtLocale,{lang:'ar'},()=> 'مرحبا'),
  h(TtKpi,{label:'Demo',value:30,previous:20,selected:true,period:'2025',formatValue:String}),
  h(TtComparisonChart,{title:'Demo',unit:'VND',currentLabel:'2026',previousLabel:'2025',data:[{label:'Jan',value:30,previous:20}]}),
  h(TtInput,{label:'Name',modelValue:''}),h(TtDate,{label:'Date',modelValue:''}),
@@ -37,6 +38,7 @@ try{
   await p.locator('main:has(.tt-button):has(.tt-badge):has(.tt-dialog):has(.tt-link):has(.tt-toast)').waitFor({timeout:5000})
   if(await p.getByRole('main').count()!==1)throw Error('Missing main')
   await p.locator('.tt-detail tfoot td').filter({hasText:'120'}).waitFor({timeout:5000})
+  await p.locator('.tt-locale[lang=ar][dir=rtl]').waitFor({timeout:5000})
   await p.locator('.tt-wizard').waitFor({timeout:5000})
   await p.locator('.tt-chart svg rect').waitFor({timeout:5000})
   await p.locator('[role=grid] [data-id=A]').waitFor({timeout:5000})

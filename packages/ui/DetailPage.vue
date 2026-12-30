@@ -6,7 +6,7 @@ defineEmits<{back:[]}>()
 <template>
  <section class="tt-detail">
   <div class="tt-pattern-bar">
-   <Button variant="outline" @click="$emit('back')"><span aria-hidden="true">← </span>{{backLabel}}</Button>
+   <Button variant="outline" @click="$emit('back')"><span class="tt-directional" aria-hidden="true">← </span>{{backLabel}}</Button>
    <slot name="actions"/>
   </div>
   <h2>{{title}}</h2>
