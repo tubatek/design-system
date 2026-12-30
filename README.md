@@ -2,11 +2,11 @@
 
 Mã nguồn mở theo [Apache-2.0](LICENSE). Xem [phạm vi và thương hiệu](NOTICE) và [thành phần bên thứ ba](THIRD_PARTY.md).
 
-Gói dự kiến **@tubatek/ui 1.0.0** gồm các component Vue, token và adapter. Xem [hướng dẫn npm và CDN](docs/distribution.md) cùng [các phiên bản đã phát hành](https://github.com/tubatek/design-system/releases). Các tài liệu RC dưới đây ghi lại mốc thử nghiệm trước khi mở mã nguồn.
+Gói [@tubatek/ui 1.0.0](https://www.npmjs.com/package/@tubatek/ui/v/1.0.0) gồm các component Vue, token và adapter. Xem [hướng dẫn npm và CDN](docs/distribution.md) cùng [các phiên bản đã phát hành](https://github.com/tubatek/design-system/releases). Các tài liệu RC dưới đây ghi lại mốc thử nghiệm trước khi mở mã nguồn.
 
 [Blueprint](docs/blueprint.md) · [Roadmap 12 tháng](docs/roadmap.md) · [Backlog 72 mục](docs/backlog.csv) · [Nghiệm thu DS-01](docs/ds-01.md) · [Giao diện mobile](docs/mobile.png)
 
-[DS-12 · Release Candidate](docs/ds-12.md) · [Hồ sơ trình đọc màn hình](docs/assistive.md) · [SBOM](docs/rc/build.cdx.json)
+[Ba mục còn mở](docs/release-review.md) · [Nghiệm thu v1.0.0 và ngoại lệ](docs/acceptance.md) · [DS-12 · Release Candidate](docs/ds-12.md) · [Hồ sơ trình đọc màn hình](docs/assistive.md) · [SBOM](docs/rc/build.cdx.json)
 
 [DS-11 hướng dẫn CLI, MCP và AI](docs/ds-11.md) · [Developer Portal](http://127.0.0.1:4186/#portal)
 
@@ -61,4 +61,4 @@ npx playwright install chromium firefox webkit
 npm run verify
 ```
 
-Lệnh verify build ứng dụng tĩnh vào dist/lab, chạy test trên cổng 4187 trên Windows hoặc 4188 trên Linux và audit dependency. Để xem bản build riêng dùng npm run preview khi test đã dừng. Chưa có bước publish. Gói bên thứ ba giữ giấy phép riêng, gồm Vue. Rà soát và đóng gói thông báo bản quyền trước khi phân phối.
+Lệnh verify build ứng dụng tĩnh vào dist/lab, chạy test trên cổng 4187 trên Windows hoặc 4188 trên Linux và audit dependency. Để xem bản build riêng dùng npm run preview khi test đã dừng. Lệnh verify không phát hành. Quy trình phát hành riêng được mô tả trong [hướng dẫn phân phối](docs/distribution.md). Gói bên thứ ba giữ giấy phép riêng, gồm Vue. Rà soát và đóng gói thông báo bản quyền trước khi phân phối.

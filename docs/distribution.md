@@ -2,9 +2,9 @@
 
 Repo tubatek/design-system tạo một gói npm ở mốc 1.0.0. Các đường dẫn react, vue-adapter, elements, mfe và style.css là subpath của cùng gói. Không publish workspace gốc. uiVersion xác định phiên bản phân phối, còn version ở gốc và lockfile giữ mốc dựng RC cũ. Không sửa các tệp trong packages/release và docs/rc.
 
-## Dùng sau khi phát hành
+## Sử dụng phiên bản 1.0.0
 
-Kiểm tra [GitHub Releases](https://github.com/tubatek/design-system/releases) và [npm](https://www.npmjs.com/package/@tubatek/ui) trước khi sử dụng. Ví dụ chỉ hoạt động sau khi kênh tương ứng đã có bản 1.0.0.
+Bản [v1.0.0](https://github.com/tubatek/design-system/releases/tag/v1.0.0) đã có trên [npm](https://www.npmjs.com/package/@tubatek/ui/v/1.0.0) và jsDelivr. Xem [bằng chứng nghiệm thu](acceptance.md).
 
 ~~~sh
 npm install @tubatek/ui@1.0.0 vue@^3.5

@@ -20,11 +20,11 @@ E là có bằng chứng kỹ thuật hoặc kiểm tra mã trong phạm vi mô 
 | 1.4.1 A | Màu và tín hiệu bổ sung | E | core có nhãn trạng thái, analytics dùng cột và đường kèm bảng |
 | 1.4.2 A | Điều khiển âm thanh | N | Không phát âm thanh |
 | 1.4.3 AA | Tương phản chữ | R | tokens kiểm tra cặp chính, axe kiểm tra hai nền. Rà thủ công các trạng thái hover và theme tùy biến |
-| 1.4.4 AA | Phóng to chữ | R | zoom kiểm tra 400% toàn trang. Còn kiểm tra riêng tăng cỡ chữ 200% |
+| 1.4.4 AA | Phóng to chữ | R | zoom kiểm tra 400% toàn trang. access-review kiểm tra tràn và cắt nội dung trên 22 trang ở cỡ chữ gốc 200%. Cần xem thủ công phần chồng lấn |
 | 1.4.5 AA | Ảnh chứa chữ | E | Chữ nội dung dùng HTML hoặc SVG text. Biểu trưng nhận diện riêng |
 | 1.4.10 AA | Reflow | E | zoom ở 1280×1024 và 400%, lab và access kiểm tra 320px, bảng có vùng cuộn riêng |
 | 1.4.11 AA | Tương phản thành phần | R | access kiểm tra focus forced colors. Cần đo thủ công đường viền, biểu đồ và trạng thái tương tác |
-| 1.4.12 AA | Khoảng cách văn bản | R | access tăng khoảng cách trên mẫu dài ba ngôn ngữ. Cần kiểm tra các màn hình khác |
+| 1.4.12 AA | Khoảng cách văn bản | R | access tăng khoảng cách trên mẫu dài ba ngôn ngữ. access-review kiểm tra tràn và cắt nội dung trên 22 trang. Cần xem thủ công phần chồng lấn |
 | 1.4.13 AA | Nội dung khi hover hoặc focus | R | forms kiểm tra Escape ở danh sách chọn. Rà thêm phần tử tùy biến khi đổi focus |
 | 2.1.1 A | Bàn phím | E | core, forms, grid, shell, access có kịch bản chỉ dùng bàn phím |
 | 2.1.2 A | Không kẹt phím | E | core và shell kiểm tra Escape, vòng Tab và trả focus |
