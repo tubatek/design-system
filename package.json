@@ -2,7 +2,7 @@
   "name": "@tubatek/design-system",
   "version": "1.0.0-rc.1",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "type": "module",
   "engines": {
     "node": ">=22.12"
@@ -18,7 +18,10 @@
     "mcp": "node packages/devkit/mcp.mjs",
     "test": "node scripts/catalog.mjs && node --test tests/devkit.test.mjs tests/tokens.test.mjs && node scripts/quickstart.mjs && node scripts/consumer.mjs && node scripts/zoom.mjs && playwright test",
     "rc": "node scripts/release.mjs",
-    "verify": "npm run build && npm test && npm audit --audit-level=low"
+    "verify": "npm run packages:check && npm test && node scripts/access-review.mjs && npm audit --audit-level=low",
+    "packages:check": "node --test tests/distribution.test.mjs && npm run build && npm run rc && node scripts/consumer.mjs --release && node scripts/cdn.mjs",
+    "cdn:verify": "node scripts/cdn.mjs --remote",
+    "prepare:ui": "node scripts/consumer.mjs --release --prepare && node scripts/cdn.mjs --prepare"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -33,5 +36,6 @@
     "vite": "8.4.6",
     "vue": "3.5.48",
     "vue-tsc": "3.4.5"
-  }
+  },
+  "uiVersion": "1.0.0"
 }

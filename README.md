@@ -1,6 +1,8 @@
 # TubaTek Design System
 
-Bản nội bộ 1.0.0-rc.1 · DS-12 · Private · UNLICENSED
+Mã nguồn mở theo [Apache-2.0](LICENSE). Xem [phạm vi và thương hiệu](NOTICE) và [thành phần bên thứ ba](THIRD_PARTY.md).
+
+Gói dự kiến **@tubatek/ui 1.0.0** gồm các component Vue, token và adapter. Xem [hướng dẫn npm và CDN](docs/distribution.md) cùng [các phiên bản đã phát hành](https://github.com/tubatek/design-system/releases). Các tài liệu RC dưới đây ghi lại mốc thử nghiệm trước khi mở mã nguồn.
 
 [Blueprint](docs/blueprint.md) · [Roadmap 12 tháng](docs/roadmap.md) · [Backlog 72 mục](docs/backlog.csv) · [Nghiệm thu DS-01](docs/ds-01.md) · [Giao diện mobile](docs/mobile.png)
 

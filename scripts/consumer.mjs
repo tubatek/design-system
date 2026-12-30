@@ -4,10 +4,16 @@ import {resolve} from 'node:path'
 import {build} from 'vite'
 import {chromium} from 'playwright'
 const root=mkdtempSync('dist/consumer-')
-const [pack]=JSON.parse(execFileSync(process.execPath,[process.env.npm_execpath,'pack','./dist/ui','--json','--ignore-scripts','--pack-destination',root],{encoding:'utf8'}))
-const pkg=root+'/node_modules/@tubatek/ui'
-mkdirSync(pkg,{recursive:true})
-execFileSync('tar',['-xzf',resolve(root,pack.filename),'-C',resolve(pkg),'--strip-components=1'])
+let pack
+if(process.argv.includes('--release')){
+ const {installPreview}=await import('./distribution.mjs')
+ pack=installPreview(root)
+}else{
+ pack=JSON.parse(execFileSync(process.execPath,[process.env.npm_execpath,'pack','./dist/ui','--json','--ignore-scripts','--pack-destination',root],{encoding:'utf8'}))[0]
+ const pkg=root+'/node_modules/@tubatek/ui'
+ mkdirSync(pkg,{recursive:true})
+ execFileSync('tar',['-xzf',resolve(root,pack.filename),'-C',resolve(pkg),'--strip-components=1'])
+}
 writeFileSync(root+'/index.html','<div id="app"></div><script type="module" src="./main.ts"></script>')
 copyFileSync('scripts/adapters.ts',root+'/adapters.ts')
 writeFileSync(root+'/main.ts',`import './adapters'
