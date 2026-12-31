@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Leave empty for checks only. Enter v1.0.0 after acceptance.
+        description: Leave empty for checks only. Enter v1.0.1 after acceptance.
         type: string
         required: false
       approved_sha256:
@@ -92,21 +92,21 @@ jobs:
           "$RUNNER_TEMP/gitleaks" dir --redact --max-archive-depth 3 dist/release
           cp cdn/SHA256SUMS dist/release/CDN-SHA256SUMS
           cd dist/release
-          file=tubatek-ui-1.0.0.tgz
+          file=tubatek-ui-1.0.1.tgz
           sha256sum -c ../../.github/npm-release.sha256
           sha256sum -c SHA256SUMS
           digest=$(sha256sum "$file" | cut -d' ' -f1)
           if [[ -n "$TAG" || -n "$APPROVED" ]]; then
-            [[ "$TAG" == v1.0.0 && "$APPROVED" == "$digest" ]]
+            [[ "$TAG" == v1.0.1 && "$APPROVED" == "$digest" ]]
           fi
           tar -xOf "$file" package/package.json | jq -e '
-            .name == "@tubatek/ui" and .version == "1.0.0" and .license == "Apache-2.0" and
+            .name == "@tubatek/ui" and .version == "1.0.1" and .license == "Apache-2.0" and
             .repository.url == "git+https://github.com/tubatek/design-system.git" and
             (.private or .scripts or .publishConfig or .dependencies or .bin | not)'
           npm publish "./$file" --dry-run --offline --ignore-scripts --access public --registry=https://registry.npmjs.org/
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           echo "manifest=$(sha256sum SHA256SUMS CDN-SHA256SUMS | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-          echo "Verified @tubatek/ui@1.0.0 SHA-256 $digest at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "Verified @tubatek/ui@1.0.1 SHA-256 $digest at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
       - name: Save the tested static Lab separately
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -117,7 +117,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_tag == 'v1.0.0'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_tag == 'v1.0.1'
         with:
           name: ui-assets
           path: dist/release/
@@ -127,7 +127,7 @@ jobs:
 
   release:
     needs: [verify, compatibility]
-    if: github.repository == 'tubatek/design-system' && !github.event.repository.private && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_tag == 'v1.0.0' && inputs.approved_sha256 == needs.verify.outputs.digest
+    if: github.repository == 'tubatek/design-system' && !github.event.repository.private && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_tag == 'v1.0.1' && inputs.approved_sha256 == needs.verify.outputs.digest
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment: release-public
@@ -148,15 +148,15 @@ jobs:
           [[ "$(gh api "$repo/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]
           [[ "$(sha256sum SHA256SUMS CDN-SHA256SUMS | sha256sum | cut -d' ' -f1)" == "$MANIFEST" ]]
           sha256sum -c SHA256SUMS
-          echo "$DIGEST  tubatek-ui-1.0.0.tgz" | sha256sum -c -
-          assets=(tubatek-ui-1.0.0.tgz SHA256SUMS CDN-SHA256SUMS ui.cdx.json build.cdx.json)
-          refs=$(gh api "$repo/git/matching-refs/tags/v1.0.0")
-          if ! jq -e 'any(.[]; .ref=="refs/tags/v1.0.0")' <<< "$refs"; then
-            gh release create v1.0.0 "${assets[@]}" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "TubaTek UI 1.0.0" --generate-notes
+          echo "$DIGEST  tubatek-ui-1.0.1.tgz" | sha256sum -c -
+          assets=(tubatek-ui-1.0.1.tgz SHA256SUMS CDN-SHA256SUMS ui.cdx.json build.cdx.json)
+          refs=$(gh api "$repo/git/matching-refs/tags/v1.0.1")
+          if ! jq -e 'any(.[]; .ref=="refs/tags/v1.0.1")' <<< "$refs"; then
+            gh release create v1.0.1 "${assets[@]}" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "TubaTek UI 1.0.1" --generate-notes
           fi
-          [[ "$(gh api "$repo/commits/v1.0.0" --jq .sha)" == "$GITHUB_SHA" ]]
-          gh release view v1.0.0 -R "$GITHUB_REPOSITORY" --json isDraft,isPrerelease | jq -e '(.isDraft or .isPrerelease | not)'
-          gh release download v1.0.0 -R "$GITHUB_REPOSITORY" -D published
+          [[ "$(gh api "$repo/commits/v1.0.1" --jq .sha)" == "$GITHUB_SHA" ]]
+          gh release view v1.0.1 -R "$GITHUB_REPOSITORY" --json isDraft,isPrerelease | jq -e '(.isDraft or .isPrerelease | not)'
+          gh release download v1.0.1 -R "$GITHUB_REPOSITORY" -D published
           for asset in "${assets[@]}"; do cmp "$asset" "published/$asset"; done
 
   cdn:
@@ -200,12 +200,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for ref in main v1.0.0; do
+          for ref in main v1.0.1; do
             [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$ref" --jq .sha)" == "$GITHUB_SHA" ]]
           done
-          gh release download v1.0.0 -R "$GITHUB_REPOSITORY" -p tubatek-ui-1.0.0.tgz
-          echo "$DIGEST  tubatek-ui-1.0.0.tgz" | sha256sum -c -
-          status=$(curl -sS -o /dev/null -w '%{http_code}' 'https://registry.npmjs.org/@tubatek%2fui/1.0.0')
+          gh release download v1.0.1 -R "$GITHUB_REPOSITORY" -p tubatek-ui-1.0.1.tgz
+          echo "$DIGEST  tubatek-ui-1.0.1.tgz" | sha256sum -c -
+          status=$(curl -sS -o /dev/null -w '%{http_code}' 'https://registry.npmjs.org/@tubatek%2fui/1.0.1')
           case "$status" in
             200) echo 'Already published. Checking registry integrity.' ;;
             404) echo 'UPLOAD=true' >> "$GITHUB_ENV" ;;
@@ -213,7 +213,7 @@ jobs:
           esac
       - name: Publish the verified tarball via npm Trusted Publishing
         if: env.UPLOAD == 'true'
-        run: npm publish ./tubatek-ui-1.0.0.tgz --ignore-scripts --provenance --access public --tag latest
+        run: npm publish ./tubatek-ui-1.0.1.tgz --ignore-scripts --provenance --access public --tag latest
 
   registry:
     needs: [verify, publish]
@@ -232,13 +232,13 @@ jobs:
           mkdir consumer && cd consumer
           echo '{"private":true,"type":"module"}' > package.json
           for attempt in {1..24}; do
-            if npm pack @tubatek/ui@1.0.0 --ignore-scripts --prefer-online --fetch-retries=0; then break; fi
+            if npm pack @tubatek/ui@1.0.1 --ignore-scripts --prefer-online --fetch-retries=0; then break; fi
             sleep 8
           done
-          echo "$DIGEST  tubatek-ui-1.0.0.tgz" | sha256sum -c -
-          npm install --ignore-scripts --no-audit --no-fund @tubatek/ui@1.0.0 vue@3.5.48 react@19.3.1 react-dom@19.3.1 @tubatek/mfe@1.1.2
-          expected="sha512-$(openssl dgst -sha512 -binary tubatek-ui-1.0.0.tgz | openssl base64 -A)"
-          jq -e --arg hash "$expected" '.packages["node_modules/@tubatek/ui"] | .version=="1.0.0" and .integrity==$hash' package-lock.json
+          echo "$DIGEST  tubatek-ui-1.0.1.tgz" | sha256sum -c -
+          npm install --ignore-scripts --no-audit --no-fund @tubatek/ui@1.0.1 vue@3.5.48 react@19.3.1 react-dom@19.3.1 @tubatek/mfe@1.1.2
+          expected="sha512-$(openssl dgst -sha512 -binary tubatek-ui-1.0.1.tgz | openssl base64 -A)"
+          jq -e --arg hash "$expected" '.packages["node_modules/@tubatek/ui"] | .version=="1.0.1" and .integrity==$hash' package-lock.json
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict'
           import {TtButton} from '@tubatek/ui'
