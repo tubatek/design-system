@@ -1,5 +1,7 @@
 # TubaTek Design System
 
+**[Open the live Design Lab](https://tubatek-design-system.pages.dev/)** · [Components](https://tubatek-design-system.pages.dev/#core) · [Data grid](https://tubatek-design-system.pages.dev/#grid) · [Frameworks](https://tubatek-design-system.pages.dev/#integration) · [Developer portal](https://tubatek-design-system.pages.dev/#portal)
+
 [![UI CI](https://github.com/tubatek/design-system/actions/workflows/npm-publish.yml/badge.svg?branch=main)](https://github.com/tubatek/design-system/actions/workflows/npm-publish.yml) [![JS Brotli size](docs/dashboard/size.svg)](docs/dashboard/) [![DataGrid mount p95](docs/dashboard/latency.svg)](docs/dashboard/) · **[Quality dashboard](docs/dashboard/)** · [Testing guide](docs/quality.md)
 
 TubaTek provides Vue components, design tokens and framework adapters for business applications. Install [@tubatek/ui 1.0.0](https://www.npmjs.com/package/@tubatek/ui/v/1.0.0) or follow the [npm and CDN guide](docs/distribution.md). See [releases](https://github.com/tubatek/design-system/releases) for published versions. Sprint records describe the project at each milestone.
@@ -32,7 +34,9 @@ The project uses [Apache-2.0](LICENSE). See [brand exclusions](NOTICE) and [thir
 
 [DS-02 theme API](docs/ds-02.md) · [Theme Studio](http://127.0.0.1:4186/#theme) · [Icons](http://127.0.0.1:4186/#icons) · [Layout](http://127.0.0.1:4186/#layout)
 
-![TubaTek Design Lab](docs/lab.png)
+[![TubaTek Design Lab in English](docs/lab.png)](https://tubatek-design-system.pages.dev/)
+
+The Lab starts in English and remembers your language and theme in this browser. [Preview checks and screenshot instructions](docs/live-lab.md).
 
 ## Run the Lab
 
