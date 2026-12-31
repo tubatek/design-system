@@ -1,0 +1,23 @@
+[
+  {
+    "version": "1.0.0",
+    "digest": "158ce1511db4aee8efc991f2fe70948f026125bcb7aaabfdc3fd8fc1ffe245c2",
+    "js": 43615,
+    "jsGzip": 12928,
+    "jsBr": 11443,
+    "css": 17893,
+    "cssGzip": 4247,
+    "cssBr": 3639,
+    "tar": 137216,
+    "tgz": 27511,
+    "tarBr": 23689,
+    "cold": 42.8,
+    "mount": 25.4,
+    "filter": 2.3,
+    "coverage": 34.24,
+    "host": "win32-x64",
+    "node": "v24.11.1",
+    "chromium": "151.0.7922.34",
+    "vue": "3.5.48"
+  }
+]

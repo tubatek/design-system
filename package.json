@@ -21,7 +21,7 @@
     "verify": "npm run packages:check && npm test && node scripts/access-review.mjs && npm audit --audit-level=low",
     "packages:check": "node --test tests/distribution.test.mjs && npm run build && npm run rc && node scripts/consumer.mjs --release && node scripts/cdn.mjs",
     "cdn:verify": "node scripts/cdn.mjs --remote",
-    "prepare:ui": "node scripts/consumer.mjs --release --prepare && node scripts/cdn.mjs --prepare"
+    "prepare:ui": "node scripts/consumer.mjs --release --prepare && node scripts/cdn.mjs --prepare && node scripts/ui-dashboard.mjs --record"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
