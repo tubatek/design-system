@@ -22,6 +22,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  compatibility:
+    name: Node 22 packaged UI
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22.x
+      - run: npm install --global npm@11.18.0 --ignore-scripts
+      - run: npm ci --ignore-scripts --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run packages:check
+
   verify:
     if: github.repository == 'tubatek/design-system'
     runs-on: ubuntu-latest
@@ -50,6 +67,18 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run verify
+      - name: UI size, performance and coverage gates
+        run: |
+          node scripts/ui-dashboard.mjs --gate
+          node scripts/ui-quality.mjs
+      - name: Node tests and code coverage
+        run: |
+          set -euo pipefail
+          node --experimental-test-coverage --test tests/*.test.mjs | tee "$RUNNER_TEMP/coverage.txt"
+          echo '### Node tests' >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          sed -n '/start of coverage report/,$p' "$RUNNER_TEMP/coverage.txt" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Verify immutable inputs and rehearse upload offline
         id: assets
         env:
@@ -86,7 +115,7 @@ jobs:
           overwrite: true
 
   release:
-    needs: verify
+    needs: [verify, compatibility]
     if: github.repository == 'tubatek/design-system' && !github.event.repository.private && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_tag == 'v1.0.0' && inputs.approved_sha256 == needs.verify.outputs.digest
     runs-on: ubuntu-latest
     timeout-minutes: 5
