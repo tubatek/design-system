@@ -61,7 +61,7 @@ export function preview(){
  }
  files.sort()
  const {private:internal,...base}=pkg
- assert.equal(version,'1.0.0')
+ assert.equal(version,'1.0.1')
  const metadata={...base,version,license:'Apache-2.0',description:'TubaTek UI components, tokens and framework adapters',
   repository:{type:'git',url:'git+https://github.com/tubatek/design-system.git'},
   homepage:'https://github.com/tubatek/design-system#readme',

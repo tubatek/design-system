@@ -4,7 +4,7 @@
 
 [![UI CI](https://github.com/tubatek/design-system/actions/workflows/npm-publish.yml/badge.svg?branch=main)](https://github.com/tubatek/design-system/actions/workflows/npm-publish.yml) [![JS Brotli size](docs/dashboard/size.svg)](docs/dashboard/) [![DataGrid mount p95](docs/dashboard/latency.svg)](docs/dashboard/) · **[Quality dashboard](docs/dashboard/)** · [Testing guide](docs/quality.md)
 
-TubaTek provides Vue components, design tokens and framework adapters for business applications. Install [@tubatek/ui 1.0.0](https://www.npmjs.com/package/@tubatek/ui/v/1.0.0) or follow the [npm and CDN guide](docs/distribution.md). See [releases](https://github.com/tubatek/design-system/releases) for published versions. Sprint records describe the project at each milestone.
+TubaTek provides Vue components, design tokens and framework adapters for business applications. Install [@tubatek/ui 1.0.1](https://www.npmjs.com/package/@tubatek/ui/v/1.0.1) or follow the [npm and CDN guide](docs/distribution.md). See [releases](https://github.com/tubatek/design-system/releases) for published versions. Sprint records describe the project at each milestone.
 
 The project uses [Apache-2.0](LICENSE). See [brand exclusions](NOTICE) and [third-party licenses](THIRD_PARTY.md).
 

@@ -1,6 +1,6 @@
 # TubaTek UI quality dashboard
 
-**@tubatek/ui 1.0.0** · [CI and security reports](https://github.com/tubatek/design-system/actions/workflows/npm-publish.yml) · [Snapshot data](history.json) · [Methodology](../quality.md)
+**@tubatek/ui 1.0.1** · [CI and security reports](https://github.com/tubatek/design-system/actions/workflows/npm-publish.yml) · [Snapshot data](history.json) · [Methodology](../quality.md)
 
 The bars show a share of the release budget. Each column starts at zero. Lower latency and smaller assets leave more headroom.
 
@@ -11,6 +11,7 @@ The bars show a share of the release budget. Each column starts at zero. Lower l
 Version | Page p95 ms | Mount p95 ms | Filter p95 ms | Grid scenario JS coverage %
 ---|---:|---:|---:|---:
 1.0.0 | 42.8 | 25.4 | 2.3 | 34.24
+1.0.1 | 39.9 | 9.5 | 3.2 | 34.08
 
 1,000 synthetic invoices, up to 24 rendered rows. The mount interval is part of page readiness. Coverage is scoped to the loaded root JS during this scenario.
 
@@ -21,10 +22,12 @@ Version | Page p95 ms | Mount p95 ms | Filter p95 ms | Grid scenario JS coverage
 Version | JS B | gzip B | Brotli B | CSS B | gzip B | Brotli B
 ---|---:|---:|---:|---:|---:|---:
 1.0.0 | 43615 | 12928 | 11443 | 17893 | 4247 | 3639
+1.0.1 | 43814 | 12986 | 11507 | 17893 | 4247 | 3639
 
 Version | Package TAR B | npm tgz B | Estimated TAR Brotli B
 ---|---:|---:|---:
 1.0.0 | 137216 | 27511 | 23689
+1.0.1 | 137216 | 27634 | 23782
 
 ## Release checks
 

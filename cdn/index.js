@@ -1201,13 +1201,18 @@ il = /*@__PURE__*/ e({
 		formatValue: { type: Function }
 	},
 	setup(e) {
-		let t = e, n = y(640), r = y(), s;
+		let t = e, n = y(640), r = y(), s, u;
 		g(() => {
-			s = new ResizeObserver((e) => {
-				n.value = Math.floor(e[0].contentRect.width);
+			s = new ResizeObserver(([e]) => {
+				let t = Math.floor(e.contentRect.width);
+				u !== void 0 && cancelAnimationFrame(u), u = void 0, t !== n.value && (u = requestAnimationFrame(() => {
+					u = void 0, n.value = t;
+				}));
 			}), s.observe(r.value);
-		}), m(() => s?.disconnect());
-		let u = l(() => Math.max(244, n.value, 76 + t.data.length * 14)), d = l(() => (u.value - 76) / Math.max(t.data.length, 1) < 35), f = l(() => ss(t.data, u.value)), h = (e, n) => t.locale === "vi" ? n : e, _ = (e) => e === null ? h("No data", "Thiếu dữ liệu") : t.formatValue?.(e) ?? e.toLocaleString(t.locale);
+		}), m(() => {
+			s?.disconnect(), u !== void 0 && cancelAnimationFrame(u);
+		});
+		let d = l(() => Math.max(244, n.value, 76 + t.data.length * 14)), f = l(() => (d.value - 76) / Math.max(t.data.length, 1) < 35), h = l(() => ss(t.data, d.value)), _ = (e, n) => t.locale === "vi" ? n : e, x = (e) => e === null ? _("No data", "Thiếu dữ liệu") : t.formatValue?.(e) ?? e.toLocaleString(t.locale);
 		return (t, n) => (v(), i("figure", nc, [
 			a("figcaption", null, C(e.title) + " · " + C(e.unit), 1),
 			a("div", rc, [a("span", null, [n[0] ||= a("i", null, null, -1), o(C(e.currentLabel), 1)]), a("span", null, [n[1] ||= a("i", null, null, -1), o(C(e.previousLabel), 1)])]),
@@ -1218,12 +1223,12 @@ il = /*@__PURE__*/ e({
 			}, [(v(), i("svg", {
 				role: "img",
 				"aria-label": e.title + " · " + e.unit,
-				viewBox: "0 0 " + u.value + " 238",
-				style: p({ minWidth: u.value + "px" })
+				viewBox: "0 0 " + d.value + " 238",
+				style: p({ minWidth: d.value + "px" })
 			}, [
-				(v(!0), i(c, null, b(f.value.ticks, (e) => (v(), i("g", { key: e.value }, [a("line", {
+				(v(!0), i(c, null, b(h.value.ticks, (e) => (v(), i("g", { key: e.value }, [a("line", {
 					x1: "60",
-					x2: u.value - 12,
+					x2: d.value - 12,
 					y1: e.y,
 					y2: e.y,
 					stroke: e.value === 0 ? "currentColor" : "var(--tt-line)"
@@ -1231,39 +1236,39 @@ il = /*@__PURE__*/ e({
 					x: "52",
 					y: e.y + 4,
 					"text-anchor": "end"
-				}, C(_(e.value)), 9, oc)]))), 128)),
-				(v(!0), i(c, null, b(f.value.points, (t, n) => (v(), i("g", { key: n }, [
+				}, C(x(e.value)), 9, oc)]))), 128)),
+				(v(!0), i(c, null, b(h.value.points, (t, n) => (v(), i("g", { key: n }, [
 					t.value === null ? V("", !0) : (v(), i("rect", {
 						key: 0,
-						x: t.x - f.value.barWidth / 2,
+						x: t.x - h.value.barWidth / 2,
 						y: t.barY,
-						width: f.value.barWidth,
+						width: h.value.barWidth,
 						height: t.height,
 						rx: "4",
 						fill: "var(--tt-action)"
-					}, [a("title", null, C(t.label) + " · " + C(e.currentLabel) + " · " + C(_(t.value)), 1)], 8, sc)),
+					}, [a("title", null, C(t.label) + " · " + C(e.currentLabel) + " · " + C(x(t.value)), 1)], 8, sc)),
 					t.value === null || t.value === 0 ? (v(), i("text", {
 						key: 1,
 						x: t.x,
-						y: f.value.baseline - 8,
+						y: h.value.baseline - 8,
 						"text-anchor": "middle"
 					}, C(t.value === null ? "—" : "0"), 9, cc)) : V("", !0),
-					!d.value || n % 2 == 1 ? (v(), i("text", {
+					!f.value || n % 2 == 1 ? (v(), i("text", {
 						key: 2,
 						x: t.x,
 						y: "224",
 						"text-anchor": "middle"
 					}, C(t.label), 9, lc)) : V("", !0)
 				]))), 128)),
-				f.value.path ? (v(), i("path", {
+				h.value.path ? (v(), i("path", {
 					key: 0,
-					d: f.value.path,
+					d: h.value.path,
 					fill: "none",
 					stroke: "var(--tt-success)",
 					"stroke-width": "3",
 					"stroke-linejoin": "round"
 				}, null, 8, uc)) : V("", !0),
-				(v(!0), i(c, null, b(f.value.points, (t, n) => (v(), i(c, { key: n }, [t.previousY === null ? V("", !0) : (v(), i("circle", {
+				(v(!0), i(c, null, b(h.value.points, (t, n) => (v(), i(c, { key: n }, [t.previousY === null ? V("", !0) : (v(), i("circle", {
 					key: 0,
 					cx: t.x,
 					cy: t.previousY,
@@ -1271,19 +1276,19 @@ il = /*@__PURE__*/ e({
 					fill: "var(--tt-surface)",
 					stroke: "var(--tt-success)",
 					"stroke-width": "3"
-				}, [a("title", null, C(t.label) + " · " + C(e.previousLabel) + " · " + C(_(t.previous)), 1)], 8, dc))], 64))), 128))
+				}, [a("title", null, C(t.label) + " · " + C(e.previousLabel) + " · " + C(x(t.previous)), 1)], 8, dc))], 64))), 128))
 			], 12, ic))], 512),
-			a("details", null, [a("summary", null, C(h("Chart data", "Dữ liệu biểu đồ")), 1), a("table", null, [
+			a("details", null, [a("summary", null, C(_("Chart data", "Dữ liệu biểu đồ")), 1), a("table", null, [
 				a("caption", null, C(e.title) + " · " + C(e.unit), 1),
 				a("thead", null, [a("tr", null, [
-					a("th", el, C(h("Period", "Kỳ")), 1),
+					a("th", el, C(_("Period", "Kỳ")), 1),
 					a("th", tl, C(e.currentLabel), 1),
 					a("th", nl, C(e.previousLabel), 1)
 				])]),
 				a("tbody", null, [(v(!0), i(c, null, b(e.data, (e, t) => (v(), i("tr", { key: t }, [
 					a("th", rl, C(e.label), 1),
-					a("td", null, C(_(e.value)), 1),
-					a("td", null, C(_(e.previous)), 1)
+					a("td", null, C(x(e.value)), 1),
+					a("td", null, C(x(e.previous)), 1)
 				]))), 128))])
 			])])
 		]));
