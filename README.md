@@ -8,6 +8,10 @@ TubaTek provides Vue components, design tokens and framework adapters for busine
 
 The project uses [Apache-2.0](LICENSE). See [brand exclusions](NOTICE) and [third-party licenses](THIRD_PARTY.md).
 
+## Accessibility testing for v1.0.0
+
+The [v1.0.0 release review](https://github.com/tubatek/design-system/blob/099cf4f6f459b4c38b8b8e8426e879949c7fdf63/docs/release-review.md) records listening tests with NVDA on Windows and automated WebKit checks for Forms and Grid. VoiceOver on a physical Mac remains untested. See the [accessibility matrix](docs/wcag-22.md) for coverage and limitations.
+
 ## Documentation and local demos
 
 [Blueprint](docs/blueprint.md) · [12-month roadmap](docs/roadmap.md) · [72-item backlog](docs/backlog.csv) · [DS-01 acceptance](docs/ds-01.md) · [Mobile preview](docs/mobile.png)
