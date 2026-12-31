@@ -39,6 +39,12 @@ npm publish ./dist/release/tubatek-ui-1.0.0.tgz --dry-run --offline --ignore-scr
 
 Verification covers the RC, API, rollback, package, adapters, simulated CDN, browser tests, automated accessibility and dependency audit. Match the archive against `.github/npm-release.sha256` and compare CDN files byte for byte with archive contents. For intentional changes run `npm run build`, `npm run rc` and `npm run prepare:ui`. Review the diff, repeat verification and approve the new digest. Never refresh it automatically in CI.
 
+### Unreleased Lab changes
+
+The Lab and source consumer exercise the working UI build. The WebKit chart fix is pending a new package version. For each module in `.github/ui-unreleased.json`, verification checks the normalized source output against its own SHA-256 and uses the published CDN module only for reconstructing the pinned 1.0.0 archive. The whole archive must still match `.github/npm-release.sha256`. The dashboard measures that published archive.
+
+Before preparing a new version, review the pending changes, update the version pins described in the release guide and set the manifest base to the new version with an empty modules object. Preparation is blocked while a pending module could be replaced by its published counterpart.
+
 ## Release approvals
 
 1. Pushes and PRs to main run checks only. Confirm acceptance, rights, commit, final SHA-256, scope ownership and npm version availability. Keep personal records private. Configure [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for `tubatek/design-system`, `npm-publish.yml` and `npm-public`. Resolve any initial package setup with the scope owner before tagging. Never share tokens in chat.

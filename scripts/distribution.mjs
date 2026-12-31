@@ -38,10 +38,21 @@ export function preview(){
  const files=verifyPrivate(pkg,readdirSync('dist/ui'),api)
  const dir=mkdtempSync('dist/ui-package-')
  const out=resolve(dir)
+ const version=json('package.json').uiVersion
+ // The Lab can move ahead of the published runtime. Check both sets of bytes.
+ const pending=json('.github/ui-unreleased.json')
+ assert.equal(pending.base,version)
+ for(const file of Object.keys(pending.modules))assert.ok(Object.hasOwn(api.runtime,file))
  for(const name of files){
   const text=read('dist/ui/'+name).replaceAll('\r\n','\n')
   // Vite leaves padding after commas at chunk boundaries.
-  writeFileSync(dir+'/'+name,name.endsWith('.js')?text.replace(/, +\n/g,',\n'):text)
+  const source=name.endsWith('.js')?text.replace(/, +\n/g,',\n'):text
+  if(Object.hasOwn(pending.modules,name)){
+   assert.equal(createHash('sha256').update(source).digest('hex'),pending.modules[name],'Unreviewed source build: '+name)
+   assert.ok(!process.argv.includes('--prepare'),'Bump the UI release and retire pending module pins before preparing new bytes')
+   // Reproduce the old archive only. Its independent SHA-256 is verified below.
+   copyFileSync('cdn/'+name,dir+'/'+name)
+  }else writeFileSync(dir+'/'+name,source)
  }
  for(const file of ['LICENSE','NOTICE','THIRD_PARTY.md','README.md']){
   const source=file==='README.md'?'packages/ui/'+file:file
@@ -50,7 +61,6 @@ export function preview(){
  }
  files.sort()
  const {private:internal,...base}=pkg
- const version=json('package.json').uiVersion
  assert.equal(version,'1.0.0')
  const metadata={...base,version,license:'Apache-2.0',description:'TubaTek UI components, tokens and framework adapters',
   repository:{type:'git',url:'git+https://github.com/tubatek/design-system.git'},

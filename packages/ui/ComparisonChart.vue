@@ -7,11 +7,25 @@ const props=defineProps<{
 }>()
 const width=ref(640),host=ref<HTMLElement>()
 let observer:ResizeObserver|undefined
+let frame:number|undefined
 onMounted(()=>{
- observer=new ResizeObserver(entries=>{width.value=Math.floor(entries[0].contentRect.width)})
+ observer=new ResizeObserver(([entry])=>{
+  // Resizing the SVG can change its host's height during observer delivery.
+  const next=Math.floor(entry.contentRect.width)
+  if(frame!==undefined)cancelAnimationFrame(frame)
+  frame=undefined
+  if(next===width.value)return
+  frame=requestAnimationFrame(()=>{
+   frame=undefined
+   width.value=next
+  })
+ })
  observer.observe(host.value!)
 })
-onBeforeUnmount(()=>observer?.disconnect())
+onBeforeUnmount(()=>{
+ observer?.disconnect()
+ if(frame!==undefined)cancelAnimationFrame(frame)
+})
 const size=computed(()=>Math.max(244,width.value,76+props.data.length*14))
 const compact=computed(()=>(size.value-76)/Math.max(props.data.length,1)<35)
 const plot=computed(()=>chartGeometry(props.data,size.value))

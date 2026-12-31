@@ -26,6 +26,26 @@ test('CSV handles quotes, separators, newlines and untrusted formula prefixes',(
  expect(()=>reportCsv([[NaN]])).toThrow()
 })
 
+test('chart settles after resize and remount without ResizeObserver errors',async({page:p})=>{
+ const errors=[]
+ p.on('pageerror',error=>errors.push(error.message))
+ const plot=p.locator('.tt-plot')
+ const settle=()=>p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+ await p.setViewportSize({width:1440,height:900})
+ await p.goto('/#overview')
+ for(const width of [1440,390,768,1440]){
+  await p.goto('/#analytics')
+  await expect(plot.locator('rect')).toHaveCount(12)
+  await p.setViewportSize({width,height:900})
+  await settle()
+  await expect.poll(()=>plot.evaluate(el=>Math.abs(el.querySelector('svg').viewBox.baseVal.width-el.clientWidth))).toBeLessThanOrEqual(1)
+  await p.goto('/#overview')
+  await expect(plot).toHaveCount(0)
+ }
+ await settle()
+ expect(errors).toEqual([])
+})
+
 test.describe('operating report',()=>{
  test.beforeEach(async({page:p})=>{
   await p.goto('/#analytics')
