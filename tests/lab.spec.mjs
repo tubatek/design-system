@@ -120,6 +120,42 @@ test('drawer keeps keyboard focus while resizing and restores visible focus on E
   await expect(p).toHaveURL(/#overview$/)
  }
 })
+test('Ctrl+K from the drawer restores visible search focus after resize and Escape',async({page:p})=>{
+ const narrow={width:320,height:740}
+ await p.setViewportSize(narrow)
+ await p.goto('/#overview')
+ const toggle=p.locator('button.mobile')
+ const drawer=p.getByRole('dialog',{name:'Toggle navigation'})
+ const input=p.getByRole('dialog',{name:'Search'}).getByRole('textbox')
+ const search=p.getByRole('button',{name:'Search the lab… Ctrl K'})
+ for(const returnToNarrow of [false,true]){
+  await p.setViewportSize(narrow)
+  await expect(toggle).toBeVisible()
+  await toggle.press('Enter')
+  await expect(drawer.getByRole('button',{name:'Close'})).toBeFocused()
+  await p.keyboard.press('Control+k')
+  await expect(drawer).toBeHidden()
+  await expect(toggle).toHaveAttribute('aria-expanded','false')
+  await expect(input).toBeFocused()
+  await p.setViewportSize({width:1024,height:740})
+  await expect(toggle).toBeHidden()
+  if(returnToNarrow){
+   await p.setViewportSize(narrow)
+   await expect(toggle).toBeVisible()
+  }
+  await expect(input).toBeFocused()
+  await p.keyboard.press('Escape')
+  await expect(p.locator('dialog[open]')).toHaveCount(0)
+  await expect(search).toBeFocused()
+  await expect(search).toBeInViewport()
+  await expect(search).toHaveCSS('outline-style','solid')
+  await expect(p).toHaveURL(/#overview$/)
+  await p.keyboard.press('Enter')
+  await expect(input).toBeFocused()
+  await p.keyboard.press('Escape')
+  await expect(search).toBeFocused()
+ }
+})
 test('accessible navigation and Chromium axe audit',async({page:p,browserName})=>{
  if(browserName!=='chromium'){
   await p.goto('/#roadmap')

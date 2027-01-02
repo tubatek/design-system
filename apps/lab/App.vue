@@ -90,8 +90,15 @@ function go(id:string,term=''){
  if(location.hash===target)hash()
  else location.hash=target
 }
+const searchButton=ref<HTMLButtonElement>()
 function openSearch(){
- search.value='';drawer.value?.close();modal.value?.showModal();nextTick(()=>input.value?.focus())
+ search.value=''
+ if(drawer.value?.open){
+  drawer.value.close()
+  // Give the search dialog a return target that stays visible across breakpoints.
+  searchButton.value?.focus()
+ }
+ modal.value?.showModal();nextTick(()=>input.value?.focus())
 }
 function closeDrawer(){
  mobile.value=false
@@ -147,7 +154,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
   <button ref="mobileToggle" :aria-expanded="mobile" class="icon mobile" :aria-label="menuTitle" @click="($event.currentTarget as HTMLElement).focus();mobile=true"><Menu/></button>
   <span class="vline"></span><a href="#overview">Design Lab</a><ChevronRight class="crumb tt-directional"/><strong class="trail">{{label(page)}}</strong>
   <div class="actions">
-   <button class="search" aria-keyshortcuts="Control+k Meta+k" :aria-label="l('Search the lab… Ctrl K','Tìm trong Lab… Ctrl K')" @click="openSearch"><Search/><span>{{l('Search the lab…','Tìm trong Lab…')}}</span><kbd>Ctrl K</kbd></button>
+   <button ref="searchButton" class="search" aria-keyshortcuts="Control+k Meta+k" :aria-label="l('Search the lab… Ctrl K','Tìm trong Lab… Ctrl K')" @click="openSearch"><Search/><span>{{l('Search the lab…','Tìm trong Lab…')}}</span><kbd>Ctrl K</kbd></button>
    <button class="icon palette" aria-haspopup="dialog" :title="palettes[palette]" :aria-label="l('Color palette','Bảng màu')" @click="($event.currentTarget as HTMLElement).focus();picker?.showModal()"><PaletteIcon/></button>
    <button class="icon" :aria-label="l('Switch theme','Đổi giao diện')" @click="theme=theme==='dark'?'light':'dark'"><component :is="theme==='light'?Moon:Sun"/></button>
    <span class="vline"></span>
