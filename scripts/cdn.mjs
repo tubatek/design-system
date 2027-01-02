@@ -1,3 +1,4 @@
+import {validateVersion} from './ui-release.mjs'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
@@ -9,7 +10,7 @@ const prepare=process.argv.includes('--prepare')
 const remote=process.argv.includes('--remote')
 assert.ok(!(prepare&&remote))
 const version=JSON.parse(read('package.json')).uiVersion
-assert.equal(version,'1.0.1')
+validateVersion(version)
 const file='tubatek-ui-'+version+'.tgz'
 const archive='dist/release/'+file
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')

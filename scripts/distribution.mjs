@@ -1,3 +1,4 @@
+import {validateVersion} from './ui-release.mjs'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
@@ -61,7 +62,7 @@ export function preview(){
  }
  files.sort()
  const {private:internal,...base}=pkg
- assert.equal(version,'1.0.1')
+ validateVersion(version)
  const metadata={...base,version,license:'Apache-2.0',description:'TubaTek UI components, tokens and framework adapters',
   repository:{type:'git',url:'git+https://github.com/tubatek/design-system.git'},
   homepage:'https://github.com/tubatek/design-system#readme',
