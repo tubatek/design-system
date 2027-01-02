@@ -40,6 +40,48 @@ test('all palettes preserve readable roles in both modes',async({page})=>{
  await expect(root).toHaveCSS('--tt-action','#ffffff')
 })
 
+for(const mode of ['light','dark']){
+ test(`forced colors keep palette selection and keyboard focus visible at 320px in ${mode} mode`,async({page,browserName})=>{
+  test.skip(browserName!=='chromium','Forced colors coverage targets Chromium')
+  await page.setViewportSize({width:320,height:620})
+  await page.emulateMedia({forcedColors:'active'})
+  await page.addInitScript(value=>localStorage.setItem('tt-mode',value),mode)
+  await page.goto('/')
+  expect(await page.evaluate(()=>matchMedia('(forced-colors: active)').matches)).toBe(true)
+  const root=page.locator('html')
+  await expect(root).toHaveAttribute('data-tt-theme',mode)
+  const button=page.getByRole('button',{name:'Color palette'})
+  await button.focus()
+  await page.keyboard.press('Enter')
+  const picker=page.getByRole('dialog',{name:'Color palette'})
+  await expect(picker).toBeInViewport({ratio:1})
+  await expect(picker.getByRole('button',{name:'Close'})).toBeFocused()
+  await expect(picker.getByRole('radio')).toHaveCount(8)
+  for(const [id,title] of Object.entries(palettes)){
+   await page.keyboard.press(id==='ocean-gold'?'Tab':'ArrowDown')
+   const radio=picker.getByRole('radio',{name:title})
+   await expect(radio).toBeFocused()
+   await expect(radio).toBeChecked()
+   await expect(root).toHaveAttribute('data-tt-palette',id)
+   await expect(radio).toBeInViewport({ratio:1})
+   await expect(radio).toHaveCSS('outline-style','solid')
+   await expect(radio).toHaveCSS('outline-width','3px')
+   const selected=picker.locator('label:has(:checked) span')
+   await expect(selected).toHaveText(title)
+   await expect(selected).toBeInViewport({ratio:1})
+   const weight=await selected.evaluate(el=>Number(getComputedStyle(el).fontWeight))
+   const others=await picker.locator('label:has(input[type=radio]:not(:checked)) span').evaluateAll(labels=>
+    labels.map(label=>Number(getComputedStyle(label).fontWeight)))
+   expect(others).toHaveLength(7)
+   expect(weight).toBeGreaterThan(Math.max(...others))
+   expect(await picker.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
+  }
+  await page.keyboard.press('Escape')
+  await expect(picker).toBeHidden()
+  await expect(button).toBeFocused()
+ })
+}
+
 test('mobile RTL keyboard selection survives reload and syncs nested apps',async({page})=>{
  await page.setViewportSize({width:320,height:620})
  await page.addInitScript(()=>{localStorage.setItem('tt-dir','rtl');localStorage.setItem('tt-mode','dark')})
