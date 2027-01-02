@@ -104,6 +104,26 @@ test('mobile RTL keyboard selection survives reload and syncs nested apps',async
  expect(await html.evaluate(el=>el.scrollWidth)).toBeLessThanOrEqual(320)
 })
 
+test('a retired palette falls back on reload until a new choice is saved',async({page})=>{
+ await page.goto('/#integration')
+ const button=page.getByRole('button',{name:'Color palette'})
+ await button.click()
+ await page.getByRole('radio',{name:'Forest & Gold'}).check()
+ await page.evaluate(()=>localStorage.setItem('tt-palette','retired'))
+ await page.reload()
+ const root=page.locator('html')
+ await expect(root).toHaveAttribute('data-tt-palette','ocean-gold')
+ await expect(root).toHaveCSS('--tt-action','#0066b3')
+ await expect(page.locator('[data-tt-contract][data-tt-palette=ocean-gold]')).toHaveCount(3)
+ await expect(button).toHaveAttribute('title','Ocean & Gold')
+ await button.click()
+ await expect(page.getByRole('radio',{name:'Ocean & Gold'})).toBeChecked()
+ expect(await page.evaluate(()=>localStorage.getItem('tt-palette'))).toBe('retired')
+ await page.getByRole('radio',{name:'Forest & Gold'}).check()
+ await page.reload()
+ await expect(root).toHaveAttribute('data-tt-palette','forest-gold')
+})
+
 test('storage denial and malformed preferences fall back without clobbering',async({page})=>{
  await page.addInitScript(()=>{
   localStorage.setItem('tt-palette','custom')
