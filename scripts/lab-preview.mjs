@@ -9,7 +9,7 @@ const routes='overview start brand color type space radius tokens play portal in
 const files=readdirSync('dist/lab',{recursive:true,withFileTypes:true}).filter(f=>!f.isDirectory())
 const names=files.map(f=>(f.parentPath+'/'+f.name).replaceAll('\\','/').replace(/^dist\/lab\//,''))
 for(const name of names){
-  assert(/^(index\.html|(?:layers|mark)\.svg|tokens\/tokens\.(?:css|json)|assets\/[a-zA-Z0-9_-]+\.(?:js|css))$/.test(name),'Unexpected public asset '+name)
+  assert(/^((?:index|shell-example)\.html|(?:layers|mark)\.svg|tokens\/tokens\.(?:css|json)|assets\/[a-zA-Z0-9_-]+\.(?:js|css))$/.test(name),'Unexpected public asset '+name)
 }
 const shots=[
  ['lab','overview',1440,1050],['mobile','overview',390,844],

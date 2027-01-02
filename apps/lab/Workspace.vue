@@ -32,6 +32,7 @@ const href=(id:string)=>'#shell?view='+encodeURIComponent(id)
   </template>
  </TtAppShell>
  <p class="hint">{{l('Demo data only. Change office or role to clear this view.','Dữ liệu giả lập. Đổi chi nhánh hoặc vai trò để xóa trạng thái hiện tại.')}}</p>
+ <a class="tt-link" href="./shell-example.html">{{l('Open the standalone shell example','Mở ví dụ khung ứng dụng độc lập')}}</a>
 </template>
 <style scoped>
 .hint{font-size:14px;color:var(--tt-secondary);line-height:1.6;margin:18px 0}
