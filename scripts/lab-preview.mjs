@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 
 const live=process.argv.includes('--live')
 const capture=process.argv.includes('--capture')
-const routes='overview start brand color type space radius tokens play portal integration access analytics business shell grid forms core theme icons layout roadmap'.split(' ')
+const routes='overview start brand color type space radius tokens play portal integration access analytics quantities business shell grid calendar forms core theme icons layout roadmap'.split(' ')
 const files=readdirSync('dist/lab',{recursive:true,withFileTypes:true}).filter(f=>!f.isDirectory())
 const names=files.map(f=>(f.parentPath+'/'+f.name).replaceAll('\\','/').replace(/^dist\/lab\//,''))
 for(const name of names){

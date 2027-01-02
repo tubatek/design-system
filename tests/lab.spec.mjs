@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 import {readFileSync} from 'node:fs'
 const {uiVersion}=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'))
 test.setTimeout(240000)
-const routes=['overview','start','brand','color','type','space','radius','tokens','play','portal','integration','access','analytics','business','shell','grid','forms','core','theme','icons','layout','roadmap']
+const routes=['overview','start','brand','color','type','space','radius','tokens','play','portal','integration','access','analytics','quantities','business','shell','grid','calendar','forms','core','theme','icons','layout','roadmap']
 test('navigation and preferences',async({page:p})=>{
  await p.goto('/')
  await expect(p.locator('.rail .version')).toHaveText('v'+uiVersion)
@@ -173,4 +173,21 @@ test('accessible navigation and Chromium axe audit',async({page:p,browserName})=
    expect.soft(violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]),mode+route).toEqual([])
   }
  }
+})
+
+test('Vietnamese RTL drawer switches between both demos at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.addInitScript(() => {
+    localStorage.setItem('tt-dir', 'rtl')
+    localStorage.setItem('tt-lang', 'vi')
+  })
+  await page.goto('/#calendar')
+  for (const target of ['quantities', 'calendar']) {
+    await page.locator('button.mobile').click()
+    await page.locator('#mobiletarget a[href="#' + target + '"]').click()
+    await expect(page.locator('#navtarget a[aria-current]')).toHaveAttribute('href', '#' + target)
+    await page.locator('.' + target + '-demo summary').click()
+    await expect(page.locator('main details [lang=en][dir=ltr]')).toContainText('Apache License')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  }
 })
