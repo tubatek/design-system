@@ -28,7 +28,7 @@ The [v1.0.0 release review](https://github.com/tubatek/design-system/blob/099cf4
 
 [DS-07 business patterns](docs/ds-07.md) · [Sales invoices](http://127.0.0.1:4186/#business)
 
-[DS-06 shell API](docs/ds-06.md) · [App shell](http://127.0.0.1:4186/#shell)
+[DS-06 shell API](docs/ds-06.md) · [App shell](http://127.0.0.1:4186/#shell) · [Standalone responsive shell](http://127.0.0.1:4186/shell-example.html)
 
 [DS-05 grid API](docs/ds-05.md) · [10,000-invoice grid](http://127.0.0.1:4186/#grid)
 
