@@ -3,6 +3,7 @@ import {computed,ref,watch,watchEffect,onMounted,onUnmounted,nextTick} from 'vue
 import {Palette as PaletteIcon,PanelLeft,Search,Sun,Moon,ArrowRight,ArrowUpRight,ChevronRight,Menu,X,Copy,Download,Check,BookOpen,Languages,Box,Layers,Braces,ExternalLink} from '../../packages/icons/symbols'
 import {createTheme,overrides,palettes,type Theme,type Palette} from '../../packages/theme'
 import foundation from '../../packages/tokens/foundations.json'
+import {uiVersion} from '../../package.json'
 import {stored,save,lang as l,vi,pages,label,tokens,foundations,type Page} from './data'
 import {defineAsyncComponent} from 'vue'
 const Portal=defineAsyncComponent(()=>import('./Portal.vue'))
@@ -130,7 +131,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
    </section>
    </nav>
    <div class="railfoot"><a href="https://github.com/tubatek/design-system" target="_blank" rel="noopener"><Box/>GitHub<ArrowUpRight/></a>
-   <div class="version"><span class="dot"></span>v1.0.0-rc.1 <span>DS-12</span></div></div>
+   <div class="version"><span class="dot"></span>v{{uiVersion}}</div></div>
  </Teleport>
  <div class="body">
  <header class="bar">
@@ -166,7 +167,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
     </a></div>
    </section>
  </template>
- <div v-else class="pagehead"><div class="eyebrow">TubaTek · DS-12</div><h1>{{label(page)}}</h1></div>
+ <div v-else class="pagehead"><div class="eyebrow">TubaTek</div><h1>{{label(page)}}</h1></div>
  <section v-if="over||page==='play'" :class="{section:over}">
    <div class="heading"><h2 v-if="over">{{l('Live playground','Thử nghiệm trực tiếp')}}</h2><span v-else>{{l('Preview samples using the current theme.','Mẫu thử dùng giao diện đang chọn.')}}</span>
    <a v-if="over" href="#play">{{l('Open playground','Mở khu thử nghiệm')}}<ArrowUpRight/></a></div>
