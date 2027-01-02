@@ -2,6 +2,10 @@
 
 Version 1.0.1 ships one npm package with `react`, `vue-adapter`, `elements`, `mfe` and `style.css` subpaths. Never publish the root workspace. `uiVersion` controls distribution. The root version and lockfile retain the RC build baseline. Preserve `packages/release` and `docs/rc`.
 
+## Minor candidate 1.1.0
+
+Adds [theme selection](themes.md) through the optional `./theme` entry. The release builder compiles it after verifying the frozen RC surface. The npm archive and CDN include the same standalone module. Keep installs pinned below until publication and remote verification.
+
 ## Install 1.0.1
 
 [v1.0.1](https://github.com/tubatek/design-system/releases/tag/v1.0.1) targets [npm](https://www.npmjs.com/package/@tubatek/ui/v/1.0.1) and jsDelivr. See [acceptance evidence](acceptance.md).

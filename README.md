@@ -51,7 +51,7 @@ npm ci
 npm run dev
 ```
 
-Open the [Design Lab](http://127.0.0.1:4186/). English is the default. Select VI for Vietnamese. Press Ctrl+K or Cmd+K, search for `indigo-600` and press Enter. Select a token to copy its CSS variable. Try the invoice in Playground.
+See the [1.1.0 theme guide](docs/themes.md) and [changelog](CHANGELOG.md). Open the [Design Lab](http://127.0.0.1:4186/). English is the default. Select VI for Vietnamese. Press Ctrl+K or Cmd+K, search for `ocean-600` and press Enter. Select a token to copy its CSS variable. Try the invoice in Playground.
 
 ## Use tokens in an application
 

@@ -5,7 +5,7 @@ const routes=['overview','start','brand','color','type','space','radius','tokens
 test('navigation and preferences',async({page:p})=>{
  await p.goto('/')
  await p.getByText('Explore tokens').click()
- await expect(p.locator('.token')).toHaveCount(102)
+ await expect(p.locator('.token')).toHaveCount(112)
  await p.goBack()
  await expect(p.locator('h1')).toContainText('Design Lab')
  await p.getByLabel('Switch theme').click()

@@ -104,7 +104,7 @@ function print(){window.print()}
 <style>
 @media print{
  @page{size:A4 portrait;margin:13mm}
- html:has(.report){color-scheme:light;--tt-ink:#101020;--tt-surface:white;--tt-canvas:white;--tt-secondary:#343446;--tt-link:#3526a2;--tt-action:#5941cf;--tt-success:#045d51;--tt-selected:#eeecff;--tt-line:#bbb;--tt-subtle:#fafafa}
+ html:has(.report){color-scheme:light;--tt-ink:#101020;--tt-surface:white;--tt-canvas:white;--tt-secondary:#343446;--tt-link:var(--tt-color-ocean-800);--tt-action:var(--tt-color-ocean-600);--tt-success:#045d51;--tt-selected:var(--tt-color-ocean-50);--tt-line:#bbb;--tt-subtle:#fafafa}
  body:has(.report){print-color-adjust:exact}
  body:has(.report) :is(.rail,.bar,.pagehead,.skip,.report-tools select,.report-tools button,.tt-chart details){display:none!important}
  body:has(.report) .body{margin:0}

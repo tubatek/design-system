@@ -61,5 +61,26 @@
     "node": "v24.11.1",
     "chromium": "151.0.7922.34",
     "vue": "3.5.48"
+  },
+  {
+    "version": "1.1.0",
+    "digest": "254ab7e2624efa482b10ca35acdcb418f320904cf4589497ce358addd363a4e4",
+    "js": 43958,
+    "jsGzip": 13052,
+    "jsBr": 11563,
+    "css": 18471,
+    "cssGzip": 4373,
+    "cssBr": 3730,
+    "tar": 145920,
+    "tgz": 29927,
+    "tarBr": 25677,
+    "cold": 42.3,
+    "mount": 12.3,
+    "filter": 4.4,
+    "coverage": 33.98,
+    "host": "win32-x64",
+    "node": "v24.11.1",
+    "chromium": "151.0.7922.34",
+    "vue": "3.5.48"
   }
 ]

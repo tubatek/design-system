@@ -2,7 +2,13 @@ import t from '../../packages/tokens/foundations.json'
 import {Settings,AnalyticsIcon,FileText,ListChecks,Blocks,Shapes,Columns3,LayoutGrid,BookOpen,Palette,Type,Ruler,Radius,Braces,Map,PanelsTopLeft,PenTool} from '../../packages/icons/symbols'
 import {ref} from 'vue'
 
-export const vi=ref(localStorage.getItem('tt-lang')==='vi')
+export function stored(key:string){
+ try{return localStorage.getItem(key)}catch{return null}
+}
+export function save(key:string,value:string){
+ try{localStorage.setItem(key,value)}catch{/* Keep the in-memory choice */}
+}
+export const vi=ref(stored('tt-lang')==='vi')
 export const lang=(en:string,vn:string)=>vi.value?vn:en
 export const pages=[
  ['overview','Overview','Tổng quan',LayoutGrid],
@@ -35,13 +41,13 @@ export const label=(id:string)=>{
 }
 export const foundations=pages.slice(3,7)
 export type Token={group:string,name:string,value:string,ref?:string}
-export function tokens(mode:'light'|'dark'){
+export function tokens(mode:'light'|'dark',values:Record<string,string>={}){
  const rows:Token[]=[]
  for(const [family,colors] of Object.entries(t.color))for(const [step,value] of Object.entries(colors))
    rows.push({group:'color',name:'color-'+family+'-'+step,value})
  for(const [role,ref] of Object.entries(t.modes[mode])){
    const name=role.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())
-   rows.push({group:'semantic',name,ref,value:rows.find(x=>x.name==='color-'+ref)!.value})
+   rows.push({group:'semantic',name,ref:values[name]?undefined:ref,value:values[name]??rows.find(x=>x.name==='color-'+ref)!.value})
  }
  for(const group of ['space','radius'] as const)for(const [name,n] of Object.entries(t[group]))
    rows.push({group,name:group+'-'+name,value:n+'px'})

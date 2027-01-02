@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="242" viewBox="0 0 960 242" font-family="Arial,sans-serif" font-size="15">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="286" viewBox="0 0 960 286" font-family="Arial,sans-serif" font-size="15">
 <title>Browser delivery  /  bytes</title><rect width="960" height="100%" fill="#101c32" rx="14"/>
 <text x="24" y="34" fill="#ffffff" font-size="22">Browser delivery  /  bytes</text>
 <text x="24" y="70" fill="#b1c5df" font-size="15">Version</text>
 <text x="24" y="108" fill="#eef5ff" font-size="15">v1.0.0</text>
 <text x="24" y="152" fill="#eef5ff" font-size="15">v1.0.1</text>
 <text x="24" y="196" fill="#eef5ff" font-size="15">v1.0.2</text>
+<text x="24" y="240" fill="#eef5ff" font-size="15">v1.1.0</text>
 <text x="134" y="70" fill="#67e8d2" font-size="15">JS · Brotli</text>
 <rect x="134" y="94" width="185" height="17" rx="4" fill="#314561"/>
 <rect x="134" y="94" width="163" height="17" rx="4" fill="#67e8d2"/>
@@ -15,6 +16,9 @@
 <rect x="134" y="182" width="185" height="17" rx="4" fill="#314561"/>
 <rect x="134" y="182" width="165" height="17" rx="4" fill="#67e8d2"/>
 <text x="329" y="196" fill="#eef5ff" font-size="15">11562</text>
+<rect x="134" y="226" width="185" height="17" rx="4" fill="#314561"/>
+<rect x="134" y="226" width="165" height="17" rx="4" fill="#67e8d2"/>
+<text x="329" y="240" fill="#eef5ff" font-size="15">11563</text>
 <text x="404" y="70" fill="#a8bfff" font-size="15">CSS · Brotli</text>
 <rect x="404" y="94" width="185" height="17" rx="4" fill="#314561"/>
 <rect x="404" y="94" width="160" height="17" rx="4" fill="#a8bfff"/>
@@ -25,6 +29,9 @@
 <rect x="404" y="182" width="185" height="17" rx="4" fill="#314561"/>
 <rect x="404" y="182" width="160" height="17" rx="4" fill="#a8bfff"/>
 <text x="599" y="196" fill="#eef5ff" font-size="15">3639</text>
+<rect x="404" y="226" width="185" height="17" rx="4" fill="#314561"/>
+<rect x="404" y="226" width="164" height="17" rx="4" fill="#a8bfff"/>
+<text x="599" y="240" fill="#eef5ff" font-size="15">3730</text>
 <text x="674" y="70" fill="#d3b4ff" font-size="15">npm · tgz</text>
 <rect x="674" y="94" width="185" height="17" rx="4" fill="#314561"/>
 <rect x="674" y="94" width="164" height="17" rx="4" fill="#d3b4ff"/>
@@ -35,4 +42,7 @@
 <rect x="674" y="182" width="185" height="17" rx="4" fill="#314561"/>
 <rect x="674" y="182" width="165" height="17" rx="4" fill="#d3b4ff"/>
 <text x="869" y="196" fill="#eef5ff" font-size="15">27710</text>
+<rect x="674" y="226" width="185" height="17" rx="4" fill="#314561"/>
+<rect x="674" y="226" width="179" height="17" rx="4" fill="#d3b4ff"/>
+<text x="869" y="240" fill="#eef5ff" font-size="15">29927</text>
 </svg>

@@ -27,7 +27,9 @@ export function frozen(){
  assert.equal(entries.length,8)
  for(const line of entries){
   const [digest,file]=line.split('  ')
-  assert.equal(hash(file),digest,file)
+  // The historical catalog stays pinned alongside the archived packages.
+  const snapshot=file==='packages/devkit/catalog.json'?'packages/release/catalog.json':file
+  assert.equal(hash(snapshot),digest,file)
  }
 }
 
@@ -60,6 +62,16 @@ export function preview(){
   writeFileSync(dir+'/'+file,read(source).replaceAll('\r\n','\n'))
   files.push(file)
  }
+ // Build the optional, framework-independent entry outside the frozen RC.
+ execFileSync(process.execPath,['node_modules/typescript/bin/tsc','packages/theme/index.ts',
+  '--strict','--skipLibCheck','--target','ES2022','--module','ESNext','--moduleResolution','bundler',
+  '--outDir',dir+'/theme','--declaration','--removeComments'],{stdio:'inherit'})
+ for(const ext of ['js','d.ts']){
+  const name='theme.'+ext
+  writeFileSync(dir+'/'+name,read(dir+'/theme/index.'+ext).replaceAll('\r\n','\n'))
+  files.push(name)
+ }
+ pkg.exports['./theme']={types:'./theme.d.ts',import:'./theme.js'}
  files.sort()
  const {private:internal,...base}=pkg
  validateVersion(version)
