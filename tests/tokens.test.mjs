@@ -5,8 +5,8 @@ import {readFileSync} from 'node:fs'
 const read=p=>readFileSync(p,'utf8')
 test('compiled artifacts match the Lab',()=>{
  const css=compile(source)
- assert.equal(new Set(css.match(/--tt-[\w-]+:/g)).size,102)
- assert.equal(Object.keys(source.modes.light).length,18)
+ assert.equal(new Set(css.match(/--tt-[\w-]+:/g)).size,112)
+ assert.equal(Object.keys(source.modes.light).length,20)
  assert.deepEqual(JSON.parse(read('dist/tokens/tokens.json')),source)
  for(const ext of ['json','css'])assert.equal(read('dist/tokens/tokens.'+ext),read('dist/lab/tokens/tokens.'+ext))
 })

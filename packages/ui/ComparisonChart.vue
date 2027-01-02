@@ -46,7 +46,7 @@ const display=(n:number|null)=>n===null?l('No data','Thiếu dữ liệu'):props
     </g>
     <g v-for="(point,i) in plot.points" :key="i">
      <rect v-if="point.value!==null" :x="point.x-plot.barWidth/2" :y="point.barY" :width="plot.barWidth"
-      :height="point.height" rx="4" fill="var(--tt-action)"><title>{{point.label}} · {{currentLabel}} · {{display(point.value)}}</title></rect>
+      :height="point.height" rx="4" fill="var(--tt-focus)"><title>{{point.label}} · {{currentLabel}} · {{display(point.value)}}</title></rect>
      <text v-if="point.value===null||point.value===0" :x="point.x" :y="plot.baseline-8" text-anchor="middle">{{point.value===null?'—':'0'}}</text>
      <text v-if="!compact||i%2===1" :x="point.x" y="224" text-anchor="middle">{{point.label}}</text>
     </g>

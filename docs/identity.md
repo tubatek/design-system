@@ -1,5 +1,9 @@
 # TubaTek brand asset provenance
 
+## 1.1.0
+
+The founder selected Ocean & Gold as the default. The Lab reuses the original T paths, with an Ocean Blue to Deep Ocean gradient and a Golden Sun segment. The layered artwork uses the same palette. The original Indigo palette remains available in the picker.
+
 ## Assets since 0.4.0
 
 - An AI assistant created the [SVG logo](../apps/lab/public/mark.svg) for TubaTek in DS-01. Three shapes form a T with a gradient from #8771FF to #4831D3. The [layer illustration](../apps/lab/public/layers.svg) shares its geometry. The founder approved the mark and color at the start of DS-02.

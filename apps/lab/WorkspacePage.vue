@@ -59,6 +59,6 @@ h3{font-size:16px;margin:0}
 .record{display:grid;grid-template-columns:18px minmax(0,1fr) auto minmax(120px,auto);padding:12px 0;border-top:1px solid var(--tt-line);font-size:14px;cursor:pointer}
 .record b{text-align:end;font-variant-numeric:tabular-nums}
 .record small{color:var(--tt-secondary)}
-.record input{accent-color:var(--tt-action);width:16px;height:16px;margin:0}
+.record input{accent-color:var(--tt-focus);width:16px;height:16px;margin:0}
 @media(max-width:760px){.record{grid-template-columns:16px 1fr}.record b,.record .tt-badge{grid-column:2;text-align:start;justify-self:start}}
 </style>

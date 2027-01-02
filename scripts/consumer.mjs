@@ -20,6 +20,11 @@ writeFileSync(root+'/main.ts',`import './adapters'
 import {createApp,h} from 'vue'
 import {TtButton,TtBadge,TtDialog,TtLink,TtToast,TtInput,TtDate,TtSelect,TtMoney,parseMoney,TtDataGrid,TtAppShell,TtWizard,TtDocument,TtDetailPage,TtApproval,TtListState,TtKpi,TtComparisonChart,TtLocale} from '@tubatek/ui'
 import '@tubatek/ui/style.css'
+${process.argv.includes('--release')?`import {createTheme, palettes} from '@tubatek/ui/theme'
+const scope=createTheme(document.documentElement)
+scope.apply({mode:'light',density:'comfortable',palette:'forest-gold'})
+if(!palettes.heritage || getComputedStyle(document.documentElement).getPropertyValue('--tt-action').trim()!=='#006b4f')throw Error('Theme entry')
+scope.reset()`:''}
 createApp({render:()=>h(TtAppShell,{label:'Demo',route:'home',pages:[{id:'home',label:'Home'},{id:'blocked',label:'Invalid destination'}],permissions:[],workspace:'a',workspaces:[{id:'a',label:'A'}],href:(id:string)=>id==='blocked'?'data:text/plain,invalid':'#'+id},()=>[
  h(TtListState,{state:'ready'},()=>h(TtDetailPage,{title:'Example',backLabel:'Back'},()=>[
  h(TtDocument,{title:'Demo',lines:[{label:'Item',quantity:2,unitPrice:60}]}),h(TtApproval,{recordId:'A'})])),

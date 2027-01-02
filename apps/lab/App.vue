@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import {computed,ref,watch,watchEffect,onMounted,onUnmounted,nextTick} from 'vue'
-import {PanelLeft,Search,Sun,Moon,ArrowRight,ArrowUpRight,ChevronRight,Menu,X,Copy,Download,Check,BookOpen,Languages,Box,Layers,Braces,ExternalLink} from '../../packages/icons/symbols'
-import {lang as l,vi,pages,label,tokens,foundations,type Page} from './data'
+import {Palette as PaletteIcon,PanelLeft,Search,Sun,Moon,ArrowRight,ArrowUpRight,ChevronRight,Menu,X,Copy,Download,Check,BookOpen,Languages,Box,Layers,Braces,ExternalLink} from '../../packages/icons/symbols'
+import {createTheme,overrides,palettes,type Theme,type Palette} from '../../packages/theme'
+import foundation from '../../packages/tokens/foundations.json'
+import {stored,save,lang as l,vi,pages,label,tokens,foundations,type Page} from './data'
 import {defineAsyncComponent} from 'vue'
 const Portal=defineAsyncComponent(()=>import('./Portal.vue'))
 const Integration=defineAsyncComponent(()=>import('./Integration.vue'))
@@ -15,13 +17,42 @@ import Core from './Core.vue'
 import Studio from './Studio.vue'
 import Playground from './Playground.vue'
 import roadmap from '../../docs/roadmap.json'
-const rtl=ref(localStorage.getItem('tt-dir')==='rtl')
-const theme=ref<'dark'|'light'>(localStorage.getItem('tt-mode')==='dark'?'dark':'light')
+const rtl=ref(stored('tt-dir')==='rtl')
+const theme=ref<'dark'|'light'>(stored('tt-mode')==='dark'?'dark':'light')
+const picker=ref<HTMLDialogElement>()
+const saved=stored('tt-palette')
+const hex=stored('tt-custom-action')
+const valid=hex && /^#[a-f0-9]{6}$/i.test(hex)
+const custom=ref(valid?hex:foundation.color.ocean[600])
+const palette=ref<Palette>(saved && Object.hasOwn(palettes,saved) && (saved!=='custom'||valid)
+ ? saved as Palette : 'ocean-gold')
+const config=computed<Theme>(()=>({
+ mode:theme.value,density:'comfortable',palette:palette.value,
+ ...(palette.value==='custom'?{colors:{action:custom.value}}:{})
+}))
+function swatch(id:Palette){
+ const {action,accent}=overrides({
+  mode:theme.value,density:'comfortable',palette:id,
+  ...(id==='custom'?{colors:{action:custom.value}}:{})
+ })
+ const base=foundation.color.ocean[theme.value==='dark'?300:600]
+ return {background:`linear-gradient(110deg,${action??base} 60%,${accent??foundation.color.gold[500]} 60%)`}
+}
+const scope=createTheme(document.documentElement)
+watch(config,value=>scope.apply(value),{immediate:true})
+watch(palette,value=>{
+ if(value==='custom')save('tt-custom-action',custom.value)
+ save('tt-palette',value)
+})
+watch(custom,value=>save('tt-custom-action',value))
+watch(theme,value=>save('tt-mode',value))
+watch(rtl,value=>save('tt-dir',value?'rtl':'ltr'))
+watch(vi,value=>save('tt-lang',value?'vi':'en'))
 const page=ref<Page>('overview')
 const collapsed=ref(false),mobile=ref(false)
 const query=ref(''),search=ref(''),group=ref('all'),toast=ref(''),failed=ref('')
 const modal=ref<HTMLDialogElement>(),drawer=ref<HTMLDialogElement>(),input=ref<HTMLInputElement>(),main=ref<HTMLElement>()
-const all=computed(()=>tokens(theme.value))
+const all=computed(()=>tokens(theme.value,overrides(config.value)))
 const groups=['all','color','semantic','type','font','space','radius']
 const gname=(g:string)=>g==='all'?l('All','Tất cả'):g==='semantic'?l('Semantic','Ngữ nghĩa'):g==='font'?l('Fonts','Phông chữ'):label(g)
 const visible=computed(()=>all.value.filter(x=>(group.value==='all'||x.group===group.value)&&('--tt-'+x.name+' '+x.value+' '+(x.ref||'')).toLowerCase().includes(query.value.trim().toLowerCase())))
@@ -61,17 +92,14 @@ function openSearch(){
  search.value='';drawer.value?.close();modal.value?.showModal();nextTick(()=>input.value?.focus())
 }
 function key(e:KeyboardEvent){
- if(document.querySelector('.tt-dialog[open]'))return
+ if(picker.value?.open||document.querySelector('.tt-dialog[open]'))return
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}
 }
 function toggleLang(){vi.value=!vi.value}
 watchEffect(()=>{
  document.documentElement.dir=rtl.value?'rtl':'ltr'
- localStorage.setItem('tt-dir',document.documentElement.dir)
  document.documentElement.lang=vi.value?'vi':'en'
- document.documentElement.dataset.ttTheme=theme.value
  document.title=label(page.value)+' · TubaTek Design Lab'
- localStorage.setItem('tt-mode',theme.value);localStorage.setItem('tt-lang',vi.value?'vi':'en')
 })
 onMounted(()=>{hash();window.addEventListener('hashchange',hash);window.addEventListener('keydown',key)})
 onUnmounted(()=>{window.removeEventListener('hashchange',hash);window.removeEventListener('keydown',key);clearTimeout(timer)})
@@ -111,6 +139,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
   <span class="vline"></span><a href="#overview">Design Lab</a><ChevronRight class="crumb tt-directional"/><strong class="trail">{{label(page)}}</strong>
   <div class="actions">
    <button class="search" aria-keyshortcuts="Control+k Meta+k" :aria-label="l('Search the lab… Ctrl K','Tìm trong Lab… Ctrl K')" @click="openSearch"><Search/><span>{{l('Search the lab…','Tìm trong Lab…')}}</span><kbd>Ctrl K</kbd></button>
+   <button class="icon palette" aria-haspopup="dialog" :title="palettes[palette]" :aria-label="l('Color palette','Bảng màu')" @click="($event.currentTarget as HTMLElement).focus();picker?.showModal()"><PaletteIcon/></button>
    <button class="icon" :aria-label="l('Switch theme','Đổi giao diện')" @click="theme=theme==='dark'?'light':'dark'"><component :is="theme==='light'?Moon:Sun"/></button>
    <span class="vline"></span>
    <button :lang="vi?'en':'vi'" class="language" :aria-label="l('VI · Tiếng Việt','EN · English')" @click="toggleLang"><Languages/>{{vi?'EN':'VI'}}</button>
@@ -128,7 +157,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
    <section class="section"><div class="heading"><h2>{{l('Foundations','Nền tảng')}}</h2><a href="#tokens">{{l('View all tokens','Xem mọi token')}}<ArrowRight class="tt-directional"/></a></div>
     <div class="cards"><a class="card panel" v-for="(item,i) in foundations" :key="item[0]" :href="'#'+item[0]">
       <div aria-hidden="true" class="specimen" :class="item[0]">
-       <template v-if="i===0"><i v-for="n in 5" :key="n" :style="{background:'var(--tt-color-indigo-'+[200,400,500,600,800][n-1]+')'}"></i></template>
+       <template v-if="i===0"><i v-for="n in ['color-ocean-200','focus','link','ink','accent']" :key="n" :style="{background:'var(--tt-'+n+')'}"></i></template>
        <template v-if="i===1"><b>Aa</b><em>Aa</em></template>
        <template v-if="i===2"><i v-for="n in 5" :key="n" :style="{height:(9+n*8)+'px'}"></i></template>
        <template v-if="i===3"><i v-for="n in [2,9,18]" :key="n" :style="{borderTopLeftRadius:n+'px'}"></i></template>
@@ -183,10 +212,10 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
   <h2>{{l('A shared visual language','Ngôn ngữ thị giác chung')}}</h2>
   <p>{{l('Three geometric pieces form a T. Keep the mark upright, at least 24px wide, with a clear margin equal to one quarter of its width.','Ba hình ghép thành chữ T. Giữ biểu tượng thẳng, rộng tối thiểu 24px và chừa khoảng trống bằng một phần tư chiều rộng.')}}</p>
   <a href="./mark.svg" download class="btn outline"><Download/>SVG</a>
-  <p>{{l('Use indigo for the primary action, slate for structure and text, and labeled status colors for outcomes. Use sentence case and tabular numbers in business tables.','Dùng tím chàm cho hành động chính, xám xanh cho cấu trúc và chữ. Luôn ghi nhãn trạng thái bên cạnh màu. Căn số dạng bảng cho dữ liệu nghiệp vụ.')}}</p>
+  <p>{{l('Ocean Blue leads the default palette. Reserve Golden Sun for accents and label each status. Use sentence case and tabular numbers in business tables.','Dùng xanh đại dương cho thao tác chính mặc định và vàng làm điểm nhấn. Luôn ghi nhãn trạng thái bên cạnh màu. Căn số dạng bảng cho dữ liệu nghiệp vụ.')}}</p>
  </section>
  <Portal v-else-if="page==='portal'"/>
- <Integration v-else-if="page==='integration'" :theme="theme" :rtl="rtl"/>
+ <Integration v-else-if="page==='integration'" :theme="theme" :rtl="rtl" :config="config"/>
  <Access v-else-if="page==='access'" v-model:rtl="rtl"/>
  <Analytics v-else-if="page==='analytics'"/>
  <Business v-else-if="page==='business'" :route="viewRoute"/>
@@ -199,6 +228,18 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
  <b>{{s.id}}</b><div><strong>{{vi?s.vi:s.en}}</strong><p>{{vi?s.goal:s.summary}}</p></div><ExternalLink/></a></section>
  </main>
  </div>
+ <dialog ref="picker" class="picker" aria-labelledby="picker-heading">
+  <div class="heading"><h2 id="picker-heading">{{l('Color palette','Bảng màu')}}</h2>
+   <button class="icon" :aria-label="l('Close','Đóng')" @click="picker?.close()"><X/></button>
+  </div>
+  <label v-for="(title,id) in palettes" :key="id">
+   <input type="radio" name="palette" :value="id" v-model="palette">
+   <span>{{id==='custom'?l(title,'Thương hiệu tùy chỉnh'):title}}</span>
+   <i aria-hidden="true" :style="swatch(id)"></i>
+  </label>
+  <label v-if="palette==='custom'">{{l('Action color','Màu nút')}}<input type="color" v-model="custom"><code>{{custom}}</code></label>
+  <button class="btn primary" @click="picker?.close()">{{l('Done','Xong')}}</button>
+ </dialog>
  <dialog ref="modal" class="finder" :aria-label="l('Search','Tìm kiếm')" @click.self="modal?.close()">
   <div><div class="filter"><Search/><input ref="input" v-model="search" :placeholder="l('Search pages and tokens','Tìm trang và token')" :aria-label="l('Search pages and tokens','Tìm trang và token')" @keydown.enter.prevent="related.length?go(related[0][0]):results.length&&go('tokens',results[0].name)"><button class="icon" :aria-label="l('Close','Đóng')" @click="modal?.close()"><X/></button></div>
   <div class="matches"><button v-for="row in related" :key="row[0]" @click="go(row[0])"><component :is="row[3]"/>{{label(row[0])}}</button>

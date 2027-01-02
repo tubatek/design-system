@@ -68,6 +68,18 @@
     "base": {
       "white": "#ffffff",
       "black": "#000000"
+    },
+    "ocean": {
+      "50": "#e5f3ff",
+      "200": "#aedfff",
+      "300": "#81ccff",
+      "600": "#0066b3",
+      "800": "#003b73",
+      "900": "#103754",
+      "950": "#071d33"
+    },
+    "gold": {
+      "500": "#ffcd00"
     }
   },
   "space": {
@@ -138,37 +150,41 @@
       "line": "slate-200",
       "ink": "slate-900",
       "secondary": "slate-600",
-      "action": "indigo-600",
+      "action": "ocean-600",
       "onAction": "base-white",
-      "selected": "indigo-50",
-      "link": "indigo-700",
-      "focus": "indigo-600",
+      "selected": "ocean-50",
+      "link": "ocean-800",
+      "focus": "ocean-600",
       "success": "teal-700",
       "successBg": "teal-50",
       "warning": "amber-700",
       "warningBg": "amber-50",
       "danger": "rose-700",
-      "dangerBg": "rose-50"
+      "dangerBg": "rose-50",
+      "accent": "gold-500",
+      "onAccent": "ocean-950"
     },
     "dark": {
-      "canvas": "slate-950",
+      "canvas": "ocean-950",
       "surface": "slate-900",
       "subtle": "slate-800",
       "muted": "slate-700",
       "line": "slate-700",
       "ink": "slate-50",
       "secondary": "slate-300",
-      "action": "indigo-300",
-      "onAction": "indigo-950",
-      "selected": "indigo-950",
-      "link": "indigo-200",
-      "focus": "indigo-300",
+      "action": "ocean-300",
+      "onAction": "ocean-950",
+      "selected": "ocean-900",
+      "link": "ocean-200",
+      "focus": "ocean-300",
       "success": "teal-200",
       "successBg": "teal-950",
       "warning": "amber-200",
       "warningBg": "amber-950",
       "danger": "rose-200",
-      "dangerBg": "rose-950"
+      "dangerBg": "rose-950",
+      "accent": "gold-500",
+      "onAccent": "ocean-950"
     }
   },
   "font": {

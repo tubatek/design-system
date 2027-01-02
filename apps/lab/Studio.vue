@@ -65,7 +65,7 @@ onMounted(()=>{if(target.value)apply()})
 .glyph svg{color:var(--tt-link);width:24px;height:24px}
 .options,.options label,.accent,.rowSample{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .options{padding:16px;gap:20px}
-.options input{accent-color:var(--tt-action)}
+.options input{accent-color:var(--tt-focus)}
 .dual{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
 .sampleScope{background:var(--tt-surface);color:var(--tt-ink);padding:var(--tt-gutter,16px);align-content:start;border-color:var(--tt-line)}
 .rowSample{justify-content:space-between;font-variant-numeric:tabular-nums}

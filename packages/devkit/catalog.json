@@ -249,6 +249,14 @@
     "--tt-color-rose-950",
     "--tt-color-base-white",
     "--tt-color-base-black",
+    "--tt-color-ocean-50",
+    "--tt-color-ocean-200",
+    "--tt-color-ocean-300",
+    "--tt-color-ocean-600",
+    "--tt-color-ocean-800",
+    "--tt-color-ocean-900",
+    "--tt-color-ocean-950",
+    "--tt-color-gold-500",
     "--tt-space-0",
     "--tt-space-1",
     "--tt-space-2",
@@ -293,6 +301,8 @@
     "--tt-warning",
     "--tt-warning-bg",
     "--tt-danger",
-    "--tt-danger-bg"
+    "--tt-danger-bg",
+    "--tt-accent",
+    "--tt-on-accent"
   ]
 }

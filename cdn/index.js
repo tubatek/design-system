@@ -1249,7 +1249,7 @@ il = /*@__PURE__*/ e({
 						width: h.value.barWidth,
 						height: t.height,
 						rx: "4",
-						fill: "var(--tt-action)"
+						fill: "var(--tt-focus)"
 					}, [a("title", null, w(t.label) + " · " + w(e.currentLabel) + " · " + w(x(t.value)), 1)], 8, sc)),
 					t.value === null || t.value === 0 ? (v(), i("text", {
 						key: 1,

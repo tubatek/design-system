@@ -16,7 +16,7 @@ const archive='dist/release/'+file
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 assert.equal(hash(read(archive))+'  '+file+'\n',read('.github/npm-release.sha256','utf8'))
 const api=JSON.parse(read('docs/rc/api.json'))
-const files=[...Object.keys(api.runtime),'style.css','LICENSE','NOTICE','THIRD_PARTY.md']
+const files=[...Object.keys(api.runtime),'theme.js','style.css','LICENSE','NOTICE','THIRD_PARTY.md']
 const bytes=new Map(files.map(name=>[name,execFileSync('tar',['-xOf',archive,'package/'+name])]))
 bytes.set('SHA256SUMS',Buffer.from(files.map(name=>hash(bytes.get(name))+'  '+name).join('\n')+'\n'))
 if(prepare)mkdirSync('cdn',{recursive:true})

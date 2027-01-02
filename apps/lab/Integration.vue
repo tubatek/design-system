@@ -6,9 +6,10 @@ import {createDesignHost,designApp,type Appearance} from '../../packages/ui/mfe'
 import {vueDesignApp} from '../../packages/ui/vue-adapter'
 import {reactDesignApp} from '../../packages/ui/react'
 import {elementDesignApp} from '../../packages/ui/elements'
+import {createTheme,type Theme} from '../../packages/theme'
 import {lang as l,vi} from './data'
 
-const props=defineProps<{theme:Appearance['theme'],rtl:boolean}>()
+const props=defineProps<{theme:Appearance['theme'],rtl:boolean,config:Theme}>()
 const defaults=():Appearance=>({theme:props.theme,locale:vi.value?'vi':'en',dir:props.rtl?'rtl':'ltr'})
 const names=['Vue','React','Web Components']
 const hosts=names.map(()=>createDesignHost(defaults()))
@@ -44,12 +45,18 @@ function adapter(i:number):Application{
   return el
  })
 }
-function start(i:number){
+function syncPalette(i:number){
+ const root=roots[i]?.querySelector<HTMLElement>('[data-tt-contract]')
+ if(root)createTheme(root).apply({...props.config,mode:hosts[i].snapshot().theme})
+}
+watch([()=>props.config,revisions],()=>names.forEach((_,i)=>syncPalette(i)))
+async function start(i:number){
  workspaces[i]?.stop()
  const app=adapter(i)
  const ws=createWorkspace(roots[i],[{id:'metric',path:'/lab',load:async()=>app}])
  workspaces[i]=ws
- return ws.start()
+ await ws.start()
+ syncPalette(i)
 }
 function rollback(){legacy.value=!legacy.value;void start(0)}
 function reset(){hosts.forEach(host=>host.update(defaults()));revisions.value++}

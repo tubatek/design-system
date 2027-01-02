@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="490" height="270" viewBox="0 0 490 270" fill="none">
 <defs>
- <linearGradient id="face" x1="0" x2=".8" y2="1"><stop stop-color="#b0a5ff"/><stop offset=".38" stop-color="#846cff"/><stop offset="1" stop-color="#4e33de"/></linearGradient>
- <linearGradient id="rim"><stop stop-color="#836aff"/><stop offset=".45" stop-color="#5937e4"/><stop offset=".5" stop-color="#4526c8"/><stop offset=".95" stop-color="#6745ff"/><stop offset="1" stop-color="#8d7dff"/></linearGradient>
- <linearGradient id="glass" x2=".55" y2="1"><stop stop-color="#fbfaff"/><stop offset=".53" stop-color="#d7d3ff"/><stop offset="1" stop-color="#f6f5ff"/></linearGradient>
- <linearGradient id="edge"><stop stop-color="#d2cdff"/><stop offset=".45" stop-color="#c4bbff"/><stop offset=".5" stop-color="#a99afe"/><stop offset="1" stop-color="#eae7ff"/></linearGradient>
- <linearGradient id="base" x2=".85" y2=".65"><stop stop-color="#d6cdff"/><stop offset="1" stop-color="#a99bff"/></linearGradient>
+ <linearGradient id="face" x1="0" x2=".8" y2="1"><stop stop-color="#3396d8"/><stop offset=".38" stop-color="#0066b3"/><stop offset="1" stop-color="#003b73"/></linearGradient>
+ <linearGradient id="rim"><stop stop-color="#6abfff"/><stop offset=".45" stop-color="#3799e4"/><stop offset=".5" stop-color="#2682c8"/><stop offset=".95" stop-color="#45afff"/><stop offset="1" stop-color="#7dc7ff"/></linearGradient>
+ <linearGradient id="glass" x2=".55" y2="1"><stop stop-color="#fafdff"/><stop offset=".53" stop-color="#d3ecff"/><stop offset="1" stop-color="#f5fbff"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#cde9ff"/><stop offset=".45" stop-color="#bbe2ff"/><stop offset=".5" stop-color="#9ad3fe"/><stop offset="1" stop-color="#e7f5ff"/></linearGradient>
+ <linearGradient id="base" x2=".85" y2=".65"><stop stop-color="#cde9ff"/><stop offset="1" stop-color="#9bd4ff"/></linearGradient>
  <filter id="shade" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="10"/></filter>
  <path id="slab" d="M-112 -8 -16 -59 Q0 -67 16 -59 L112 -8 Q127 0 112 8 L16 59 Q0 67 -16 59 L-112 8 Q-127 0 -112 -8Z"/>
  <path id="side" d="M-119.5 0v12Q-119.5 17 -112 21L-16 72Q0 80 16 72L112 21Q119.5 17 119.5 12V0Z"/>
- <g id="node"><circle r="4" fill="#f9f8ff" stroke="#9382fd" stroke-width="1.4"/><circle r="1.5" fill="#8e7bff"/></g>
- <g id="plus" stroke="#8972f0" stroke-width="1.2"><path d="M-4 0H4M0 -4V4"/></g>
+ <g id="node"><circle r="4" fill="#f8fcff" stroke="#82c8fd" stroke-width="1.4"/><circle r="1.5" fill="#7bc6ff"/></g>
+ <g id="plus" stroke="#72baf0" stroke-width="1.2"><path d="M-4 0H4M0 -4V4"/></g>
 </defs>
-<g stroke="#9381fa" stroke-width="1" opacity=".53">
+<g stroke="#81c6fa" stroke-width="1" opacity=".53">
 <path d="M37 192 402 -2M117 271 476 80M110 0 477 195M30 87 381 274" stroke-dasharray="4 4"/>
 <path d="M53 137 102 111H170M326 108 385 77H456M310 179 382 217H451M66 210H105L192 164"/>
 </g>
 <use href="#node" x="53" y="137"/><use href="#node" x="385" y="77"/><use href="#node" x="382" y="217"/><use href="#node" x="105" y="210"/>
 <use href="#plus" x="105" y="49"/><use href="#plus" x="422" y="144"/><use href="#plus" x="160" y="242"/><use href="#plus" x="334" y="34"/>
 <g transform="translate(254 176)">
-<use href="#slab" y="20" fill="#6653db" opacity=".24" filter="url(#shade)"/>
-<use href="#side" fill="url(#edge)" stroke="#a897fc"/>
-<use href="#slab" fill="url(#base)" stroke="#f8f6ff" stroke-width="1.8"/>
+<use href="#slab" y="20" fill="#53a0db" opacity=".24" filter="url(#shade)"/>
+<use href="#side" fill="url(#edge)" stroke="#97d0fc"/>
+<use href="#slab" fill="url(#base)" stroke="#f6fbff" stroke-width="1.8"/>
 <use href="#slab" transform="scale(.87)" stroke="#fff" stroke-width="1" stroke-dasharray="4 4"/>
-<use href="#slab" transform="translate(0 -4) scale(.84)" fill="#5c3dc8" opacity=".45" filter="url(#shade)"/>
+<use href="#slab" transform="translate(0 -4) scale(.84)" fill="#3d8cc8" opacity=".45" filter="url(#shade)"/>
 </g>
 <g transform="translate(254 133)">
-<use href="#side" fill="url(#edge)" stroke="#b0a0ff"/>
+<use href="#side" fill="url(#edge)" stroke="#a0d6ff"/>
 <use href="#slab" fill="url(#glass)" stroke="white" stroke-width="2"/>
-<use href="#slab" transform="translate(0 -3) scale(.86)" fill="#6642df" opacity=".48" filter="url(#shade)"/>
+<use href="#slab" transform="translate(0 -3) scale(.86)" fill="#429bdf" opacity=".48" filter="url(#shade)"/>
 </g>
 <g transform="translate(254 85)">
-<use href="#side" fill="url(#rim)" stroke="#6a4eec"/>
-<use href="#slab" fill="url(#face)" stroke="#d2c6ff" stroke-width="1.6"/>
+<use href="#side" fill="url(#rim)" stroke="#4ea8ec"/>
+<use href="#slab" fill="url(#face)" stroke="#c6e6ff" stroke-width="1.6"/>
 <use href="#slab" transform="scale(.92)" stroke="#fff" opacity=".23"/>
-<g transform="matrix(2.04 1.08 -2.04 1.08 2 -43)" fill="#fff">
+<g transform="matrix(2.04 1.08 -2.04 1.08 2 -43)" fill="#ffcd00">
 <path d="M2 8Q2 4 6 4H34Q38 4 38 8V11L21 20 2 11ZM4 15 18 22V37L10 33V26L4 23ZM22 22 36 15V23L30 26V33L22 37Z"/>
 </g>
-<g fill="#eeeaff"><circle cx="83" cy="24" r="1.7"/><circle cx="91" cy="20" r="1.7"/><circle cx="99" cy="16" r="1.7"/></g>
+<g fill="#eaf6ff"><circle cx="83" cy="24" r="1.7"/><circle cx="91" cy="20" r="1.7"/><circle cx="99" cy="16" r="1.7"/></g>
 </g></svg>
