@@ -13,7 +13,7 @@ npm run build
 node scripts/lab-preview.mjs
 ```
 
-The check launches a local preview on port 4196, compares responses with the public file set, and opens all 22 routes. Add `--capture` to refresh the 17 documentation images using real controls. Review the diff before committing.
+The check launches a local preview on port 4196, compares responses with the public file set, and opens all 24 routes. Add `--capture` to refresh the 17 documentation images using real controls. Review the diff before committing.
 
 ## Pages deployment
 

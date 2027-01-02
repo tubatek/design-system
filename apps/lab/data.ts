@@ -1,5 +1,5 @@
 import t from '../../packages/tokens/foundations.json'
-import {Settings,AnalyticsIcon,FileText,ListChecks,Blocks,Shapes,Columns3,LayoutGrid,BookOpen,Palette,Type,Ruler,Radius,Braces,Map,PanelsTopLeft,PenTool} from '../../packages/icons/symbols'
+import {Calendar,Settings,AnalyticsIcon,FileText,ListChecks,Blocks,Shapes,Columns3,LayoutGrid,BookOpen,Palette,Type,Ruler,Radius,Braces,Map,PanelsTopLeft,PenTool} from '../../packages/icons/symbols'
 import {ref} from 'vue'
 
 export function stored(key:string){
@@ -22,9 +22,11 @@ export const pages=[
  ['integration','Frameworks & MFE','Tích hợp MFE',Blocks],
  ['access','Accessibility','Trợ năng',Settings],
  ['analytics','Analytics','Phân tích',AnalyticsIcon],
+ ['quantities','Quantities & money','Đại lượng và tiền tệ',Ruler],
  ['business','Business patterns','Mẫu nghiệp vụ',FileText],
  ['shell','App shell','Khung ứng dụng',PanelsTopLeft],
  ['grid','Data grid','Bảng dữ liệu',Columns3],
+ ['calendar','Calendar','Lịch',Calendar],
  ['forms','Forms & validation','Biểu mẫu',ListChecks],
  ['core','Core components','Thành phần UI',Blocks],
  ['theme','Theme studio','Chủ đề',Palette],

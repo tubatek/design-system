@@ -6,8 +6,10 @@ import foundation from '../../packages/tokens/foundations.json'
 import {uiVersion} from '../../package.json'
 import {stored,save,lang as l,vi,pages,label,tokens,foundations,type Page} from './data'
 import {defineAsyncComponent} from 'vue'
+const CalendarDemo=defineAsyncComponent(()=>import('./CalendarDemo.vue'))
 const Portal=defineAsyncComponent(()=>import('./Portal.vue'))
 const Integration=defineAsyncComponent(()=>import('./Integration.vue'))
+const QuantitiesDemo=defineAsyncComponent(()=>import('./QuantitiesDemo.vue'))
 import Access from './Access.vue'
 import Analytics from './Analytics.vue'
 import Business from './Business.vue'
@@ -234,9 +236,11 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
  <Integration v-else-if="page==='integration'" :theme="theme" :rtl="rtl" :config="config"/>
  <Access v-else-if="page==='access'" v-model:rtl="rtl"/>
  <Analytics v-else-if="page==='analytics'"/>
+ <QuantitiesDemo v-else-if="page==='quantities'"/>
  <Business v-else-if="page==='business'" :route="viewRoute"/>
  <Workspace v-else-if="page==='shell'" :route="viewRoute"/>
  <Grid v-else-if="page==='grid'"/>
+ <CalendarDemo v-else-if="page==='calendar'" :rtl="rtl"/>
  <Forms v-else-if="page==='forms'"/>
  <Core v-else-if="page==='core'"/>
  <Studio v-else-if="['theme','layout','icons'].includes(page)" :key="page" :page="page"/>
