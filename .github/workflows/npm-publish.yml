@@ -282,7 +282,7 @@ jobs:
       !cancelled() && needs.preflight.result == 'success' &&
       (needs.preflight.outputs.upload == 'false' || needs.publish.result == 'success')
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     permissions: {}
     steps:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
@@ -297,9 +297,25 @@ jobs:
           set -euo pipefail
           mkdir consumer && cd consumer
           echo '{"private":true,"type":"module"}' > package.json
-          for attempt in {1..24}; do
-            if npm pack "@tubatek/ui@$VERSION" --ignore-scripts --prefer-online --fetch-retries=0; then break; fi
-            sleep 8
+          deadline=$((SECONDS + 600))
+          while true; do
+            remaining=$((deadline - SECONDS))
+            if (( remaining <= 0 )); then
+              echo "Registry download timed out after 600 seconds" >&2
+              exit 1
+            fi
+            if timeout --kill-after=2 "$remaining" npm pack "@tubatek/ui@$VERSION" \
+              --ignore-scripts --prefer-online --fetch-retries=0 2>pack.log; then
+              break
+            else
+              status=$?
+            fi
+            cat pack.log >&2
+            if (( status != 1 )) || ! grep -Eq '^npm (error|ERR!) code E404$' pack.log; then
+              exit "$status"
+            fi
+            remaining=$((deadline - SECONDS))
+            if (( remaining > 0 )); then sleep "$((remaining < 8 ? remaining : 8))"; fi
           done
           echo "$DIGEST  $FILE" | sha256sum -c -
           npm install --ignore-scripts --no-audit --no-fund "@tubatek/ui@$VERSION" vue@3.5.48 react@19.3.1 react-dom@19.3.1 @tubatek/mfe@1.1.2
