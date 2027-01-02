@@ -67,6 +67,59 @@ test('mobile routes stay local',async({page:p,baseURL})=>{
  }
  expect(errors).toEqual([])
 })
+test('Escape returns focus to the mobile navigation toggle at 320px',async({page:p,browserName})=>{
+ await p.setViewportSize({width:320,height:740})
+ await p.goto('/')
+ const toggle=p.getByRole('button',{name:'Toggle navigation'})
+ const drawer=p.getByRole('dialog',{name:'Toggle navigation'})
+ const close=drawer.getByRole('button',{name:'Close'})
+ await toggle.press('Enter')
+ await expect(toggle).toHaveAttribute('aria-expanded','true')
+ await expect(close).toBeFocused()
+ // WebKit's default Tab behavior can skip links.
+ if(browserName!=='webkit'){
+  await p.keyboard.press('Tab')
+  await expect(drawer.getByRole('link',{name:'Overview'})).toBeFocused()
+  await p.keyboard.press('Shift+Tab')
+  await expect(close).toBeFocused()
+ }
+ await p.keyboard.press('Escape')
+ await expect(drawer).toBeHidden()
+ await expect(toggle).toHaveAttribute('aria-expanded','false')
+ await expect(toggle).toBeFocused()
+})
+test('drawer keeps keyboard focus while resizing and restores visible focus on Escape',async({page:p})=>{
+ const narrow={width:320,height:740}
+ const wide={width:1024,height:740}
+ await p.setViewportSize(narrow)
+ await p.goto('/#overview')
+ const toggle=p.locator('button.mobile')
+ const drawer=p.getByRole('dialog',{name:'Toggle navigation'})
+ const overview=drawer.getByRole('link',{name:'Overview'})
+ const nav=p.getByRole('navigation',{name:'Design Lab navigation'})
+ for(const returnToNarrow of [false,true]){
+  await p.setViewportSize(narrow)
+  await expect(toggle).toBeVisible()
+  await toggle.press('Enter')
+  await expect(drawer.getByRole('button',{name:'Close'})).toBeFocused()
+  await overview.focus()
+  await expect(overview).toBeFocused()
+  await p.setViewportSize(wide)
+  await expect(toggle).toBeHidden()
+  await expect(overview).toBeFocused()
+  if(returnToNarrow){
+   await p.setViewportSize(narrow)
+   await expect(toggle).toBeVisible()
+   await expect(overview).toBeFocused()
+  }
+  await p.keyboard.press('Escape')
+  await expect(drawer).toBeHidden()
+  await expect(toggle).toHaveAttribute('aria-expanded','false')
+  await expect(nav).toBeVisible({visible:!returnToNarrow})
+  await expect(returnToNarrow?toggle:p.getByRole('main')).toBeFocused()
+  await expect(p).toHaveURL(/#overview$/)
+ }
+})
 test('accessible navigation and Chromium axe audit',async({page:p,browserName})=>{
  if(browserName!=='chromium'){
   await p.goto('/#roadmap')

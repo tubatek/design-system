@@ -53,6 +53,7 @@ const page=ref<Page>('overview')
 const collapsed=ref(false),mobile=ref(false)
 const query=ref(''),search=ref(''),group=ref('all'),toast=ref(''),failed=ref('')
 const modal=ref<HTMLDialogElement>(),drawer=ref<HTMLDialogElement>(),input=ref<HTMLInputElement>(),main=ref<HTMLElement>()
+const mobileToggle=ref<HTMLButtonElement>()
 const all=computed(()=>tokens(theme.value,overrides(config.value)))
 const groups=['all','color','semantic','type','font','space','radius']
 const gname=(g:string)=>g==='all'?l('All','Tất cả'):g==='semantic'?l('Semantic','Ngữ nghĩa'):g==='font'?l('Fonts','Phông chữ'):label(g)
@@ -92,6 +93,13 @@ function go(id:string,term=''){
 function openSearch(){
  search.value='';drawer.value?.close();modal.value?.showModal();nextTick(()=>input.value?.focus())
 }
+function closeDrawer(){
+ mobile.value=false
+ // A wider viewport can hide the button the dialog normally restores focus to.
+ if(!modal.value?.open&&mobileToggle.value&&!mobileToggle.value.getClientRects().length){
+  main.value?.focus({preventScroll:true})
+ }
+}
 function key(e:KeyboardEvent){
  if(picker.value?.open||document.querySelector('.tt-dialog[open]'))return
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}
@@ -117,7 +125,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
 <div class="shell" :class="{collapsed}">
  <a class="skip" href="#main" @click.prevent="main?.focus()">{{l('Skip to content','Đến nội dung')}}</a>
  <aside class="rail"><div class="wordmark"><img :src="'./mark.svg'" alt="">TubaTek</div><div id="navtarget"></div></aside>
- <dialog class="drawer" ref="drawer" :aria-label="menuTitle" @close="mobile=false" @click.self="drawer?.close()">
+ <dialog class="drawer" ref="drawer" :aria-label="menuTitle" @close="closeDrawer" @click.self="drawer?.close()">
    <div class="wordmark"><img :src="'./mark.svg'" alt="">TubaTek<button class="icon" :aria-label="l('Close','Đóng')" @click="drawer?.close()"><X/></button></div>
    <div id="mobiletarget"></div>
  </dialog>
@@ -136,7 +144,7 @@ const currentExample=computed(()=>l('The quick brown fox','Đơn hàng đã duy�
  <div class="body">
  <header class="bar">
   <button :aria-expanded="!collapsed" class="icon desktop" :aria-label="menuTitle" @click="collapsed=!collapsed"><PanelLeft/></button>
-  <button :aria-expanded="mobile" class="icon mobile" :aria-label="menuTitle" @click="($event.currentTarget as HTMLElement).focus();mobile=true"><Menu/></button>
+  <button ref="mobileToggle" :aria-expanded="mobile" class="icon mobile" :aria-label="menuTitle" @click="($event.currentTarget as HTMLElement).focus();mobile=true"><Menu/></button>
   <span class="vline"></span><a href="#overview">Design Lab</a><ChevronRight class="crumb tt-directional"/><strong class="trail">{{label(page)}}</strong>
   <div class="actions">
    <button class="search" aria-keyshortcuts="Control+k Meta+k" :aria-label="l('Search the lab… Ctrl K','Tìm trong Lab… Ctrl K')" @click="openSearch"><Search/><span>{{l('Search the lab…','Tìm trong Lab…')}}</span><kbd>Ctrl K</kbd></button>
