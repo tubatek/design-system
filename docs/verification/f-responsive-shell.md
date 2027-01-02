@@ -25,10 +25,19 @@ npm exec -- vite build
 npm exec -- playwright test --project=chromium 'shell(-example)?\.spec\.mjs$'
 ```
 
-The verification used Node 24.11.1, Playwright 1.62.1 and Chromium 151.0.7922.34. Desktop coverage uses 1024px. The standalone spec targets Chromium. Screen reader, physical device and resizing an already-open modal across the container breakpoint remain outside the automated coverage. An inherited breakpoint limitation is that Escape can attempt to restore focus to a menu trigger that became hidden after resizing.
+The F1–F3 verification used Node 24.11.1, Playwright 1.62.1 and Chromium 151.0.7922.34. Desktop coverage uses 1024px. The standalone spec targets Chromium.
+
+## F4 — Focus after resizing an open menu
+
+F4 depends on F2 and F3. The [shell](../../packages/ui/AppShell.vue) keeps the modal open while its container changes size. On dismissal, Dialog restores focus to Menu when visible. If the container now hides Menu, the shell focuses its content after Dialog closes. This also works with the existing embedded section target and requires no new component API.
+
+The [regression cases](../../tests/shell-example.spec.mjs) hold the viewport at 1024px and resize the shell from 320px to 900px and back repeatedly. Before the fix, Escape at 900px left the main region unfocused in both light LTR and dark RTL. After the fix, Escape and keyboard activation of Close focus the main region at 900px. Returning to 320px before Escape restores Menu. The tests check the focus ring, viewport intersection, next Tab stop, unchanged route and collapsed state.
+
+Vue type checking and all 12 Chromium shell cases passed against the Vite development server, including the existing axe scans. Screen reader announcements and orientation changes on physical devices still need manual verification.
 
 ## Rollback
 
 - F1 corrects the container-width wording in the usage guide. Reverting that documentation has no runtime effect.
 - F2 remove the standalone files, the Lab link, the Vite entry and the corresponding preview allowance together.
 - F3 revert the standalone spec and documentation links together with F2 when removing the example. The existing shell spec remains the baseline.
+- F4 revert the trigger ref, close watcher, two resize cases and this record together. This restores the previous focus limitation.

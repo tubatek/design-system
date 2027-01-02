@@ -41,9 +41,13 @@ npm publish "./dist/release/tubatek-ui-$version.tgz" --dry-run --offline --ignor
 
 Verification covers the RC, API, rollback, package, adapters, simulated CDN, browser tests, automated accessibility and dependency audit. Match the archive against `.github/npm-release.sha256` and compare CDN files byte for byte with archive contents. For intentional changes run `npm run build`, `npm run rc` and `npm run prepare:ui`. Review the diff, repeat verification and approve the new digest. Never refresh it automatically in CI.
 
+### Patch candidate 1.0.2
+
+The [responsive shell fix](verification/f-responsive-shell.md) restores visible focus after menu dismissal across the container breakpoint. The 1.0.2 candidate includes this change with no pending module overrides. Keep consumer installs on 1.0.1 until the new version is verified on npm and the CDN.
+
 ### Unreleased Lab changes
 
-The Lab and source consumer exercise the working UI build. Version 1.0.1 includes the ComparisonChart WebKit fix. It batches resize updates in animation frames and cancels pending work on unmount. For each module in `.github/ui-unreleased.json`, verification checks the normalized source output against its own SHA-256 and uses the published CDN module only for reconstructing the pinned 1.0.1 archive. The whole archive must still match `.github/npm-release.sha256`. The dashboard measures that published archive.
+The Lab and source consumer exercise the working UI build. For each module in `.github/ui-unreleased.json`, verification checks the normalized source output against its own SHA-256 and uses the pinned CDN module only for reconstructing the base archive. The whole archive must still match `.github/npm-release.sha256`. The dashboard measures that archive.
 
 ## Version PR
 
