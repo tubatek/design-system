@@ -24,7 +24,6 @@ nav a[aria-current]{background:var(--tt-selected);color:var(--tt-link);font-weig
 .railfoot{padding:12px 15px 21px;margin-top:auto;border-top:var(--rule)}
 .railfoot a svg:last-child{margin-inline-start:auto;width:15px}
 .version{font:var(--tt-type-caption);color:var(--tt-secondary);padding:9px 14px 0;gap:8px}
-.version span:last-child{margin-inline-start:auto;font:11px var(--tt-font-mono)}
 .dot,.badge:before{height:7px;width:7px;border-radius:50%;background:var(--tt-color-teal-600)}
 .body{margin-inline-start:var(--rail)}.collapsed .rail,.mobile{display:none}.collapsed .body{margin-inline-start:0}
 .bar{height:var(--top);border-bottom:var(--rule);padding:0 clamp(20px,3vw,52px);gap:13px;color:var(--tt-secondary);font-weight:500;background:var(--tt-surface);position:sticky;top:0;z-index:2}

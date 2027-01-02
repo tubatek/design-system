@@ -1,10 +1,14 @@
 import {test,expect} from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import {readFileSync} from 'node:fs'
+const {uiVersion}=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'))
 test.setTimeout(240000)
 const routes=['overview','start','brand','color','type','space','radius','tokens','play','portal','integration','access','analytics','business','shell','grid','forms','core','theme','icons','layout','roadmap']
 test('navigation and preferences',async({page:p})=>{
  await p.goto('/')
+ await expect(p.locator('.rail .version')).toHaveText('v'+uiVersion)
  await p.getByText('Explore tokens').click()
+ await expect(p.locator('.pagehead .eyebrow')).toHaveText('TubaTek')
  await expect(p.locator('.token')).toHaveCount(112)
  await p.goBack()
  await expect(p.locator('h1')).toContainText('Design Lab')
@@ -54,6 +58,7 @@ test('mobile routes stay local',async({page:p,baseURL})=>{
  await p.goto('/')
  await p.locator('button.mobile').click()
  await expect(p.locator('.drawer nav')).toBeVisible()
+ await expect(p.locator('.drawer .version')).toHaveText('v'+uiVersion)
  await p.keyboard.press('Escape')
  for(const route of routes){
   await p.goto('/#'+route)
