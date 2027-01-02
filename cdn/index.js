@@ -1,15 +1,15 @@
-import { Fragment as c, computed as l, createBlock as z, createCommentVNode as V, createElementBlock as i, createElementVNode as a, createTextVNode as o, createVNode as s, defineComponent as e, mergeModels as t, mergeProps as u, nextTick as d, normalizeClass as f, normalizeStyle as p, onBeforeUnmount as m, onErrorCaptured as h, onMounted as g, onUnmounted as _, openBlock as v, ref as y, renderList as b, renderSlot as x, resolveDynamicComponent as S, shallowRef as ee, toDisplayString as C, unref as w, useId as T, useModel as E, vModelDynamic as D, vModelSelect as O, vModelText as te, vShow as k, watch as A, withCtx as j, withDirectives as M, withKeys as ne, withModifiers as N } from "vue";
+import { Fragment as c, computed as l, createBlock as B, createCommentVNode as H, createElementBlock as i, createElementVNode as a, createTextVNode as o, createVNode as s, defineComponent as e, mergeModels as t, mergeProps as u, nextTick as d, normalizeClass as f, normalizeStyle as p, onBeforeUnmount as m, onErrorCaptured as h, onMounted as g, onUnmounted as _, openBlock as v, ref as y, renderList as b, renderSlot as x, resolveDynamicComponent as S, shallowRef as C, toDisplayString as w, unref as T, useId as E, useModel as D, vModelDynamic as O, vModelSelect as k, vModelText as A, vShow as j, watch as M, withCtx as N, withDirectives as P, withKeys as ee, withModifiers as F } from "vue";
 // packages/ui/Button.vue?vue&type=script&setup=true&lang.ts
-var P = [
+var te = [
 	"data-variant",
 	"disabled",
 	"aria-busy"
-], F = {
+], I = {
 	key: 0,
 	"aria-hidden": "true"
 },
 // packages/ui/Button.vue
-I = /*@__PURE__*/ e({
+L = /*@__PURE__*/ e({
 	__name: "Button",
 	props: {
 		loading: { type: Boolean },
@@ -29,15 +29,15 @@ I = /*@__PURE__*/ e({
 			disabled: e.disabled || e.loading,
 			"aria-busy": !!e.loading,
 			onClick: a
-		}, [e.loading ? (v(), i("span", F, "…")) : V("", !0), x(t.$slots, "default")], 8, P));
+		}, [e.loading ? (v(), i("span", I, "…")) : H("", !0), x(t.$slots, "default")], 8, te));
 	}
 }),
 // packages/ui/Link.vue?vue&type=script&setup=true&lang.ts
-L = [
+R = [
 	"href",
 	"target",
 	"rel"
-], R = { class: "tt-sr" },
+], z = { class: "tt-sr" },
 // packages/ui/Link.vue
 n = /*@__PURE__*/ e({
 	__name: "Link",
@@ -63,11 +63,11 @@ n = /*@__PURE__*/ e({
 			href: n.value,
 			target: e.external ? "_blank" : void 0,
 			rel: e.external ? "noopener noreferrer" : void 0
-		}, [x(t.$slots, "default"), e.external ? (v(), i(c, { key: 0 }, [r[0] ||= a("span", { "aria-hidden": "true" }, "↗", -1), a("span", R, " (" + C(e.externalLabel || "opens in a new tab") + ")", 1)], 64)) : V("", !0)], 8, L));
+		}, [x(t.$slots, "default"), e.external ? (v(), i(c, { key: 0 }, [r[0] ||= a("span", { "aria-hidden": "true" }, "↗", -1), a("span", z, " (" + w(e.externalLabel || "opens in a new tab") + ")", 1)], 64)) : H("", !0)], 8, R));
 	}
 }),
 // packages/ui/Badge.vue?vue&type=script&setup=true&lang.ts
-B = ["data-tone"],
+V = ["data-tone"],
 // packages/ui/Badge.vue
 r = /*@__PURE__*/ e({
 	__name: "Badge",
@@ -79,13 +79,13 @@ r = /*@__PURE__*/ e({
 		return (t, n) => (v(), i("span", {
 			class: "tt-badge",
 			"data-tone": e.tone
-		}, C(e.label.trim() || e.tone), 9, B));
+		}, w(e.label.trim() || e.tone), 9, V));
 	}
 }),
 // packages/ui/Dialog.vue?vue&type=script&setup=true&lang.ts
-H = ["aria-labelledby"], re = ["id"], U = ["aria-label"],
+U = ["aria-labelledby"], ne = ["id"], W = ["aria-label"],
 // packages/ui/Dialog.vue
-W = /*@__PURE__*/ e({
+G = /*@__PURE__*/ e({
 	__name: "Dialog",
 	props: {
 		open: { type: Boolean },
@@ -94,11 +94,11 @@ W = /*@__PURE__*/ e({
 	},
 	emits: ["update:open"],
 	setup(e, { emit: t }) {
-		let n = e, r = t, o = y(), s = T(), c = null;
+		let n = e, r = t, o = y(), s = E(), c = null;
 		function l() {
 			o.value?.open && (o.value.close(), c?.focus(), c = null);
 		}
-		A([o, () => n.open], ([e, t]) => {
+		M([o, () => n.open], ([e, t]) => {
 			if (!t) return l();
 			if (e && !e.open) {
 				let t = e.ownerDocument.activeElement;
@@ -113,24 +113,24 @@ W = /*@__PURE__*/ e({
 			class: "tt-dialog",
 			ref_key: "el",
 			ref: o,
-			"aria-labelledby": w(s),
-			onKeydown: ne(u, ["tab"]),
-			onCancel: n[1] ||= N((e) => r("update:open", !1), ["prevent"])
-		}, [a("header", null, [a("h2", { id: w(s) }, C(e.title), 9, re), a("button", {
+			"aria-labelledby": T(s),
+			onKeydown: ee(u, ["tab"]),
+			onCancel: n[1] ||= F((e) => r("update:open", !1), ["prevent"])
+		}, [a("header", null, [a("h2", { id: T(s) }, w(e.title), 9, ne), a("button", {
 			class: "tt-dismiss",
 			type: "button",
 			"aria-label": e.closeLabel || "Close",
 			onClick: n[0] ||= (e) => r("update:open", !1)
-		}, "×", 8, U)]), x(t.$slots, "default")], 40, H));
+		}, "×", 8, W)]), x(t.$slots, "default")], 40, U));
 	}
 }),
 // packages/ui/Toast.vue?vue&type=script&setup=true&lang.ts
-G = {
+K = {
 	role: "status",
 	"aria-atomic": "true"
-}, K = ["aria-label"],
+}, q = ["aria-label"],
 // packages/ui/Toast.vue
-ie = /*@__PURE__*/ e({
+re = /*@__PURE__*/ e({
 	__name: "Toast",
 	props: {
 		message: {},
@@ -141,19 +141,19 @@ ie = /*@__PURE__*/ e({
 		let n = e, r = t, o = y("");
 		return g(async () => {
 			await d(), o.value = n.message;
-		}), A(() => n.message, (e) => o.value = e), (t, n) => (v(), i("div", { class: f(["tt-toast", { "tt-sr": !o.value }]) }, [a("span", G, C(o.value), 1), o.value ? (v(), i("button", {
+		}), M(() => n.message, (e) => o.value = e), (t, n) => (v(), i("div", { class: f(["tt-toast", { "tt-sr": !o.value }]) }, [a("span", K, w(o.value), 1), o.value ? (v(), i("button", {
 			key: 0,
 			type: "button",
 			class: "tt-dismiss",
 			"aria-label": e.closeLabel || "Dismiss",
 			onClick: n[0] ||= (e) => r("dismiss")
-		}, "×", 8, K)) : V("", !0)], 2));
+		}, "×", 8, q)) : H("", !0)], 2));
 	}
 }),
 // packages/ui/Field.vue?vue&type=script&setup=true&lang.ts
-ae = { class: "tt-field" }, q = ["id"],
+ie = { class: "tt-field" }, J = ["id"],
 // packages/ui/Field.vue
-J = /*@__PURE__*/ e({
+Y = /*@__PURE__*/ e({
 	__name: "Field",
 	props: {
 		label: {},
@@ -161,9 +161,9 @@ J = /*@__PURE__*/ e({
 		hint: {}
 	},
 	setup(e) {
-		let t = "tt-field-" + T();
-		return (n, r) => (v(), i("div", ae, [
-			a("label", { for: t }, C(e.label), 1),
+		let t = "tt-field-" + E();
+		return (n, r) => (v(), i("div", ie, [
+			a("label", { for: t }, w(e.label), 1),
 			x(n.$slots, "default", { control: {
 				id: t,
 				"aria-invalid": !!e.error,
@@ -173,14 +173,14 @@ J = /*@__PURE__*/ e({
 				key: 0,
 				id: t + "-note",
 				class: f({ "tt-error": e.error })
-			}, C(e.error || e.hint), 11, q)) : V("", !0)
+			}, w(e.error || e.hint), 11, J)) : H("", !0)
 		]));
 	}
 }),
 // packages/ui/Input.vue?vue&type=script&setup=true&lang.ts
-oe = ["type"],
+ae = ["type"],
 // packages/ui/Input.vue
-Y = /*@__PURE__*/ e({
+X = /*@__PURE__*/ e({
 	inheritAttrs: !1,
 	__name: "Input",
 	props: /*@__PURE__*/ t({
@@ -194,19 +194,19 @@ Y = /*@__PURE__*/ e({
 	}),
 	emits: ["update:modelValue"],
 	setup(e) {
-		let t = E(e, "modelValue");
-		return (n, r) => (v(), z(J, {
+		let t = D(e, "modelValue");
+		return (n, r) => (v(), B(Y, {
 			label: e.label,
 			error: e.error,
 			hint: e.hint
 		}, {
-			default: j(({ control: i }) => [M(a("input", u({
+			default: N(({ control: i }) => [P(a("input", u({
 				...n.$attrs,
 				...i
 			}, {
 				type: e.type || "text",
 				"onUpdate:modelValue": r[0] ||= (e) => t.value = e
-			}), null, 16, oe), [[D, t.value]])]),
+			}), null, 16, ae), [[O, t.value]])]),
 			_: 1
 		}, 8, [
 			"label",
@@ -216,7 +216,7 @@ Y = /*@__PURE__*/ e({
 	}
 }),
 // packages/ui/Date.vue
-se = /*@__PURE__*/ e({
+oe = /*@__PURE__*/ e({
 	__name: "Date",
 	props: /*@__PURE__*/ t({
 		label: {},
@@ -228,8 +228,8 @@ se = /*@__PURE__*/ e({
 	}),
 	emits: ["update:modelValue"],
 	setup(e) {
-		let t = E(e, "modelValue");
-		return (n, r) => (v(), z(Y, {
+		let t = D(e, "modelValue");
+		return (n, r) => (v(), B(X, {
 			type: "date",
 			modelValue: t.value,
 			"onUpdate:modelValue": r[0] ||= (e) => t.value = e,
@@ -245,7 +245,7 @@ se = /*@__PURE__*/ e({
 	}
 }),
 // packages/ui/Money.vue
-ce = /*@__PURE__*/ e({
+se = /*@__PURE__*/ e({
 	__name: "Money",
 	props: /*@__PURE__*/ t({
 		label: {},
@@ -258,8 +258,8 @@ ce = /*@__PURE__*/ e({
 	}),
 	emits: ["update:modelValue"],
 	setup(e) {
-		let t = E(e, "modelValue");
-		return (n, r) => (v(), z(Y, {
+		let t = D(e, "modelValue");
+		return (n, r) => (v(), B(X, {
 			label: e.label + " (" + e.currency + ")",
 			error: e.error,
 			hint: e.hint,
@@ -277,21 +277,21 @@ ce = /*@__PURE__*/ e({
 	}
 }),
 // packages/ui/Select.vue?vue&type=script&setup=true&lang.ts
-X = [
+Z = [
 	"aria-required",
 	"value",
 	"aria-expanded",
 	"aria-activedescendant"
-], Z = { class: "tt-options" }, le = ["aria-label"], Q = [
+], Q = { class: "tt-options" }, ce = ["aria-label"], $ = [
 	"id",
 	"aria-selected",
 	"onClick"
-], ue = {
+], le = {
 	key: 0,
 	role: "status"
 },
 // packages/ui/Select.vue
-de = /*@__PURE__*/ e({
+ue = /*@__PURE__*/ e({
 	__name: "Select",
 	props: /*@__PURE__*/ t({
 		label: {},
@@ -306,7 +306,7 @@ de = /*@__PURE__*/ e({
 	}),
 	emits: ["update:modelValue"],
 	setup(e) {
-		let t = e, n = E(e, "modelValue"), r = "tt-list-" + T(), o = y(""), s = y(!1), p = y(0), m = l(() => t.options.find((e) => e.value === n.value)?.label || ""), h = (e) => e.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d"), g = l(() => t.options.filter((e) => h(e.label).includes(h(o.value.trim()))));
+		let t = e, n = D(e, "modelValue"), r = "tt-list-" + E(), o = y(""), s = y(!1), p = y(0), m = l(() => t.options.find((e) => e.value === n.value)?.label || ""), h = (e) => e.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d"), g = l(() => t.options.filter((e) => h(e.label).includes(h(o.value.trim()))));
 		function _() {
 			s.value || (o.value = "", p.value = Math.max(0, t.options.findIndex((e) => e.value === n.value)), s.value = !0, x());
 		}
@@ -316,7 +316,7 @@ de = /*@__PURE__*/ e({
 		function S(e) {
 			g.value[e] && (n.value = g.value[e].value), s.value = !1;
 		}
-		function ee(e) {
+		function C(e) {
 			if (!e.isComposing) {
 				if (e.key === "Escape" && s.value) e.stopPropagation(), e.preventDefault(), s.value = !1;
 				else if (e.key === "Enter" && s.value) e.preventDefault(), S(p.value);
@@ -327,12 +327,12 @@ de = /*@__PURE__*/ e({
 				}
 			}
 		}
-		return (t, l) => (v(), z(J, {
+		return (t, l) => (v(), B(Y, {
 			label: e.label,
 			error: e.error,
 			hint: e.hint
 		}, {
-			default: j(({ control: t }) => [a("input", u(t, {
+			default: N(({ control: t }) => [a("input", u(t, {
 				role: "combobox",
 				"aria-required": e.required || void 0,
 				autocomplete: "off",
@@ -345,9 +345,9 @@ de = /*@__PURE__*/ e({
 				onInput: l[0] ||= (e) => {
 					s.value = !0, o.value = e.target.value, p.value = 0;
 				},
-				onKeydown: ee,
+				onKeydown: C,
 				onBlur: l[1] ||= (e) => s.value = !1
-			}), null, 16, X), M(a("div", Z, [a("div", {
+			}), null, 16, Z), P(a("div", Q, [a("div", {
 				role: "listbox",
 				"aria-label": e.label,
 				id: r
@@ -357,9 +357,9 @@ de = /*@__PURE__*/ e({
 				id: r + "-" + t,
 				"aria-selected": e.value === n.value,
 				class: f({ "tt-active": p.value === t }),
-				onMousedown: l[2] ||= N(() => {}, ["prevent"]),
+				onMousedown: l[2] ||= F(() => {}, ["prevent"]),
 				onClick: (e) => S(t)
-			}, C(e.label), 43, Q))), 128))], 8, le), g.value.length ? V("", !0) : (v(), i("div", ue, C(e.emptyLabel || "No matches"), 1))], 512), [[k, s.value]])]),
+			}, w(e.label), 43, $))), 128))], 8, ce), g.value.length ? H("", !0) : (v(), i("div", le, w(e.emptyLabel || "No matches"), 1))], 512), [[j, s.value]])]),
 			_: 1
 		}, 8, [
 			"label",
@@ -369,14 +369,14 @@ de = /*@__PURE__*/ e({
 	}
 });
 // packages/ui/forms.ts
-function et(e, t) {
+function de(e, t) {
 	let n = e.trim();
 	if (t === "VND") return /^\d+$/.test(n) ? BigInt(n).toString() : null;
 	if (t !== "USD" || !/^\d+(?:[.,]\d{1,2})?$/.test(n)) return null;
 	let [r, i = ""] = n.split(/[.,]/);
 	return BigInt(r).toString() + "." + i.padEnd(2, "0");
 }
-function tt() {
+function et() {
 	let e;
 	function t() {
 		e?.abort(), e = void 0;
@@ -399,50 +399,50 @@ function tt() {
 	};
 }
 // packages/ui/grid.ts
-function nt(e) {
+function tt(e) {
 	return e.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d");
 }
-var rt = new Intl.Collator("vi", {
+var nt = new Intl.Collator("vi", {
 	numeric: !0,
 	sensitivity: "base"
 }).compare;
-function it(e, t, n) {
+function rt(e, t, n) {
 	return n ? [...e].sort((e, r) => {
 		let i = e[t], a = r[t], o = i == null || i === "", s = a == null || a === "";
-		return o || s ? Number(o) - Number(s) : n * (typeof i == "number" && typeof a == "number" ? i - a : rt(String(i), String(a)));
+		return o || s ? Number(o) - Number(s) : n * (typeof i == "number" && typeof a == "number" ? i - a : nt(String(i), String(a)));
 	}) : e;
 }
 // packages/ui/DataGrid.vue?vue&type=script&setup=true&lang.ts
-var at = { class: "tt-data" }, ot = { class: "tt-tools" }, st = ["aria-label", "placeholder"], ct = { role: "status" }, lt = [
+var it = { class: "tt-data" }, at = { class: "tt-tools" }, ot = ["aria-label", "placeholder"], st = { role: "status" }, ct = [
 	"aria-label",
 	"aria-rowcount",
 	"aria-colcount",
 	"aria-busy"
-], ut = {
+], lt = {
 	role: "row",
 	"aria-rowindex": "1",
 	class: "tt-head"
-}, dt = ["aria-label"], en = ["aria-sort"], tn = ["onClick"], nn = { "aria-hidden": "true" }, rn = [
+}, ut = ["aria-label"], dt = ["aria-sort"], en = ["onClick"], tn = { "aria-hidden": "true" }, nn = [
 	"data-id",
 	"aria-selected",
 	"aria-rowindex"
-], an = [
+], rn = [
 	"data-cell",
 	"tabindex",
 	"onFocus",
 	"onKeydown"
-], on = [
+], an = [
 	"aria-label",
 	"checked",
 	"onChange"
-], sn = [
+], on = [
 	"data-cell",
 	"aria-readonly",
 	"tabindex",
 	"onFocus",
 	"onKeydown",
 	"onDblclick"
-], cn = ["aria-label", "onClick"], ln = { key: 0 }, un = { class: "tt-tools" }, dn = ["aria-label"], er = { value: 0 }, tr = ["value"], nr = ["disabled"], rr = ["disabled"], ir = ["aria-label"], ar = { class: "tt-tools" }, $ = 46,
+], sn = ["aria-label", "onClick"], cn = { key: 0 }, ln = { class: "tt-tools" }, un = ["aria-label"], dn = { value: 0 }, er = ["value"], tr = ["disabled"], nr = ["disabled"], rr = ["aria-label"], ir = { class: "tt-tools" }, ar = 46,
 // packages/ui/DataGrid.vue
 or = /*@__PURE__*/ e({
 	__name: "DataGrid",
@@ -458,52 +458,52 @@ or = /*@__PURE__*/ e({
 	}),
 	emits: /*@__PURE__*/ t(["edit"], ["update:selected"]),
 	setup(e, { emit: t }) {
-		let n = e, r = t, s = E(e, "selected"), u = l(() => new Set(s.value)), m = (e, t) => n.locale === "vi" ? t : e, h = l(() => new Intl.NumberFormat(n.locale === "vi" ? "vi-VN" : "en-US", { maximumFractionDigits: 10 })), g = y(""), S = y(""), w = y(0), T = y(0), D = y(0), k = y(!1), j = y(!1), P = ee(), F = tt(), I = l(() => {
-			let e = nt(g.value.trim());
-			return e ? n.search ? n.rows.filter((e) => P.value?.has(e.id)) : n.rows.filter((t) => n.columns.some((n) => nt(String(t[n.key] ?? "")).includes(e))) : n.rows;
-		}), L = l(() => it(I.value, S.value, w.value)), R = l(() => T.value * D.value), z = l(() => D.value ? L.value.slice(R.value, R.value + D.value) : L.value), B = y(), H = y(0), re = l(() => z.value.slice(H.value, H.value + 24)), U = y(0), W = y(0), G = y(), K = y(), ie = l(() => ["44px", ...n.columns.map((e) => "minmax(" + (e.width || 130) + "px,1fr)")].join(" ")), ae = l(() => 44 + n.columns.reduce((e, t) => e + (t.width || 130), 0));
-		function q() {
-			K.value = void 0, H.value = U.value = W.value = 0, B.value && (B.value.scrollTop = 0);
-		}
+		let n = e, r = t, s = D(e, "selected"), u = l(() => new Set(s.value)), m = (e, t) => n.locale === "vi" ? t : e, h = l(() => new Intl.NumberFormat(n.locale === "vi" ? "vi-VN" : "en-US", { maximumFractionDigits: 10 })), g = y(""), S = y(""), T = y(0), E = y(0), O = y(0), j = y(!1), N = y(!1), te = C(), I = et(), L = l(() => {
+			let e = tt(g.value.trim());
+			return e ? n.search ? n.rows.filter((e) => te.value?.has(e.id)) : n.rows.filter((t) => n.columns.some((n) => tt(String(t[n.key] ?? "")).includes(e))) : n.rows;
+		}), R = l(() => rt(L.value, S.value, T.value)), z = l(() => E.value * O.value), B = l(() => O.value ? R.value.slice(z.value, z.value + O.value) : R.value), V = y(), U = y(0), ne = l(() => B.value.slice(U.value, U.value + 24)), W = y(0), G = y(0), K = y(), q = y(), re = l(() => ["44px", ...n.columns.map((e) => "minmax(" + (e.width || 130) + "px,1fr)")].join(" ")), ie = l(() => 44 + n.columns.reduce((e, t) => e + (t.width || 130), 0));
 		function J() {
-			T.value = 0, q();
+			q.value = void 0, U.value = W.value = G.value = 0, V.value && (V.value.scrollTop = 0);
 		}
-		A([
+		function Y() {
+			E.value = 0, J();
+		}
+		M([
 			() => n.rows,
 			() => n.search,
 			g
 		], async () => {
-			J(), F.cancel(), P.value = void 0, k.value = j.value = !1;
+			Y(), I.cancel(), te.value = void 0, j.value = N.value = !1;
 			let e = n.search, t = g.value.trim();
 			if (e && t) {
-				k.value = !0;
+				j.value = !0;
 				try {
-					let n = await F.run((n) => e(t, n));
+					let n = await I.run((n) => e(t, n));
 					if (!n) return;
-					P.value = new Set(n.result);
+					te.value = new Set(n.result);
 				} catch {
-					j.value = !0;
+					N.value = !0;
 				}
-				k.value = !1;
+				j.value = !1;
 			}
-		}, { flush: "sync" }), _(F.cancel);
-		function oe() {
-			g.value = S.value = "", w.value = 0, J();
+		}, { flush: "sync" }), _(I.cancel);
+		function ae() {
+			g.value = S.value = "", T.value = 0, Y();
 		}
-		function Y(e) {
+		function X(e) {
 			let t = new Set(s.value);
 			t.has(e) ? t.delete(e) : t.add(e), s.value = [...t];
 		}
-		function se() {
-			let e = Math.floor((B.value?.scrollTop || 0) / $);
-			H.value = Math.max(0, e - 5), (U.value < H.value || U.value >= H.value + 24) && (U.value = e, K.value = void 0);
+		function oe() {
+			let e = Math.floor((V.value?.scrollTop || 0) / ar);
+			U.value = Math.max(0, e - 5), (W.value < U.value || W.value >= U.value + 24) && (W.value = e, q.value = void 0);
 		}
-		async function ce(e, t) {
-			let r = B.value;
-			if (!r || !z.value.length) return;
-			e = Math.min(z.value.length - 1, Math.max(0, e)), t = Math.min(n.columns.length, Math.max(0, t));
-			let i = e * $, a = i + 92 - r.clientHeight;
-			r.scrollTop > i ? r.scrollTop = i : r.scrollTop < a && (r.scrollTop = a), se(), U.value = e, W.value = t, await d();
+		async function se(e, t) {
+			let r = V.value;
+			if (!r || !B.value.length) return;
+			e = Math.min(B.value.length - 1, Math.max(0, e)), t = Math.min(n.columns.length, Math.max(0, t));
+			let i = e * ar, a = i + 92 - r.clientHeight;
+			r.scrollTop > i ? r.scrollTop = i : r.scrollTop < a && (r.scrollTop = a), oe(), W.value = e, G.value = t, await d();
 			let o = r.querySelector("[data-cell=\"" + e + "-" + t + "\"]");
 			if (o?.focus({ preventScroll: !0 }), o) {
 				o.scrollIntoView({
@@ -514,121 +514,121 @@ or = /*@__PURE__*/ e({
 				e < 0 ? r.scrollLeft += e : e + o.offsetWidth > r.clientWidth && (r.scrollLeft += e + o.offsetWidth - r.clientWidth);
 			}
 		}
-		async function X(e, t) {
-			let r = n.columns[t - 1], i = z.value[e];
-			r?.editable && r.key !== "id" && !r.numeric && i && (Q(e, t), K.value = {
+		async function Z(e, t) {
+			let r = n.columns[t - 1], i = B.value[e];
+			r?.editable && r.key !== "id" && !r.numeric && i && ($(e, t), q.value = {
 				label: r.label,
 				id: i.id,
 				key: r.key,
 				draft: String(i[r.key] ?? "")
-			}, await d(), G.value?.showModal(), G.value?.querySelector(".tt-editor")?.select());
+			}, await d(), K.value?.showModal(), K.value?.querySelector(".tt-editor")?.select());
 		}
-		async function Z(e) {
-			let t = K.value;
+		async function Q(e) {
+			let t = q.value;
 			if (!t) return;
-			let n = W.value;
-			G.value?.close(), K.value = void 0, e && r("edit", {
+			let n = G.value;
+			K.value?.close(), q.value = void 0, e && r("edit", {
 				id: t.id,
 				key: t.key,
 				value: t.draft
 			}), await d();
-			let i = z.value.findIndex((e) => e.id === t.id);
-			i < 0 && !z.value.length ? B.value?.focus() : await ce(i < 0 ? 0 : i, n);
+			let i = B.value.findIndex((e) => e.id === t.id);
+			i < 0 && !B.value.length ? V.value?.focus() : await se(i < 0 ? 0 : i, n);
 		}
-		function le(e, t, r) {
+		function ce(e, t, r) {
 			if (e.isComposing || e.target instanceof HTMLInputElement && e.target.type === "text") return;
-			let i = n.columns.length, a = getComputedStyle(B.value).direction === "rtl" ? -1 : 1, o = {
+			let i = n.columns.length, a = getComputedStyle(V.value).direction === "rtl" ? -1 : 1, o = {
 				ArrowUp: [t - 1, r],
 				ArrowDown: [t + 1, r],
 				ArrowLeft: [t, r - a],
 				ArrowRight: [t, r + a],
 				Home: [e.ctrlKey ? 0 : t, 0],
-				End: [e.ctrlKey ? z.value.length - 1 : t, i],
+				End: [e.ctrlKey ? B.value.length - 1 : t, i],
 				PageDown: [t + 8, r],
 				PageUp: [t - 8, r]
 			};
-			Object.hasOwn(o, e.key) ? (e.preventDefault(), ce(...o[e.key])) : (e.key === " " || e.key === "Enter" || e.key === "F2") && (e.preventDefault(), e.key === " " || r === 0 ? Y(z.value[t].id) : X(t, r));
+			Object.hasOwn(o, e.key) ? (e.preventDefault(), se(...o[e.key])) : (e.key === " " || e.key === "Enter" || e.key === "F2") && (e.preventDefault(), e.key === " " || r === 0 ? X(B.value[t].id) : Z(t, r));
 		}
-		function Q(e, t) {
-			U.value = e, W.value = t;
+		function $(e, t) {
+			W.value = e, G.value = t;
 		}
-		return (t, n) => (v(), i("section", at, [
-			a("div", ot, [
-				M(a("input", {
+		return (t, n) => (v(), i("section", it, [
+			a("div", at, [
+				P(a("input", {
 					type: "search",
 					"aria-label": m("Filter rows", "Lọc dòng"),
 					placeholder: m("Filter rows…", "Lọc dòng…"),
 					"onUpdate:modelValue": n[0] ||= (e) => g.value = e
-				}, null, 8, st), [[te, g.value]]),
+				}, null, 8, ot), [[A, g.value]]),
 				a("button", {
 					type: "button",
-					onClick: oe
-				}, C(m("Reset", "Đặt lại")), 1),
-				a("span", ct, C(k.value ? m("Searching…", "Đang tìm…") : j.value ? m("Search failed", "Lỗi tìm kiếm") : h.value.format(L.value.length) + " " + m("rows", "dòng")), 1)
+					onClick: ae
+				}, w(m("Reset", "Đặt lại")), 1),
+				a("span", st, w(j.value ? m("Searching…", "Đang tìm…") : N.value ? m("Search failed", "Lỗi tìm kiếm") : h.value.format(R.value.length) + " " + m("rows", "dòng")), 1)
 			]),
 			a("div", {
 				ref_key: "viewport",
-				ref: B,
+				ref: V,
 				class: "tt-viewport",
 				role: "grid",
 				"aria-label": e.label,
-				"aria-rowcount": z.value.length + 1,
+				"aria-rowcount": B.value.length + 1,
 				"aria-colcount": e.columns.length + 1,
 				"aria-multiselectable": "true",
-				"aria-busy": k.value,
+				"aria-busy": j.value,
 				tabindex: "-1",
-				onScroll: se,
+				onScroll: oe,
 				style: p({
-					"--tt-track": ie.value,
-					"--tt-min": ae.value + "px",
+					"--tt-track": re.value,
+					"--tt-min": ie.value + "px",
 					"--tt-row": "46px"
 				})
-			}, [a("div", ut, [a("div", {
+			}, [a("div", lt, [a("div", {
 				role: "columnheader",
 				"aria-label": m("Select", "Chọn")
-			}, "#", 8, dt), (v(!0), i(c, null, b(e.columns, (e) => (v(), i("div", {
+			}, "#", 8, ut), (v(!0), i(c, null, b(e.columns, (e) => (v(), i("div", {
 				key: e.key,
 				role: "columnheader",
 				class: f({ "tt-number": e.numeric }),
-				"aria-sort": S.value === e.key && w.value ? w.value === 1 ? "ascending" : "descending" : void 0
+				"aria-sort": S.value === e.key && T.value ? T.value === 1 ? "ascending" : "descending" : void 0
 			}, [a("button", {
 				type: "button",
 				onClick: (t) => function(e) {
-					w.value = S.value !== e || !w.value ? 1 : w.value === 1 ? -1 : 0, S.value = e, J();
+					T.value = S.value !== e || !T.value ? 1 : T.value === 1 ? -1 : 0, S.value = e, Y();
 				}(e.key)
-			}, [o(C(e.label) + " ", 1), a("span", nn, C(S.value === e.key && w.value ? w.value === 1 ? "↑" : "↓" : "↕"), 1)], 8, tn)], 10, en))), 128))]), a("div", {
+			}, [o(w(e.label) + " ", 1), a("span", tn, w(S.value === e.key && T.value ? T.value === 1 ? "↑" : "↓" : "↕"), 1)], 8, en)], 10, dt))), 128))]), a("div", {
 				role: "rowgroup",
 				class: "tt-window",
-				style: p({ height: z.value.length * $ + "px" })
-			}, [(v(!0), i(c, null, b(re.value, (r, s) => (v(), i("div", {
+				style: p({ height: B.value.length * ar + "px" })
+			}, [(v(!0), i(c, null, b(ne.value, (r, s) => (v(), i("div", {
 				key: r.id,
 				role: "row",
 				"data-id": r.id,
 				"aria-selected": u.value.has(r.id),
-				"aria-rowindex": H.value + s + 2,
-				style: p({ top: (H.value + s) * $ + "px" })
+				"aria-rowindex": U.value + s + 2,
+				style: p({ top: (U.value + s) * ar + "px" })
 			}, [a("div", {
 				role: "gridcell",
-				"data-cell": H.value + s + "-0",
-				tabindex: U.value === H.value + s && W.value === 0 ? 0 : -1,
-				onFocus: (e) => Q(H.value + s, 0),
-				onKeydown: (e) => le(e, H.value + s, 0)
+				"data-cell": U.value + s + "-0",
+				tabindex: W.value === U.value + s && G.value === 0 ? 0 : -1,
+				onFocus: (e) => $(U.value + s, 0),
+				onKeydown: (e) => ce(e, U.value + s, 0)
 			}, [a("input", {
 				type: "checkbox",
 				tabindex: "-1",
 				"aria-label": m("Select ", "Chọn ") + r.id,
 				checked: u.value.has(r.id),
-				onChange: (e) => Y(r.id)
-			}, null, 40, on)], 40, an), (v(!0), i(c, null, b(e.columns, (e, a) => (v(), i("div", {
+				onChange: (e) => X(r.id)
+			}, null, 40, an)], 40, rn), (v(!0), i(c, null, b(e.columns, (e, a) => (v(), i("div", {
 				key: e.key,
 				role: "gridcell",
-				"data-cell": H.value + s + "-" + (a + 1),
+				"data-cell": U.value + s + "-" + (a + 1),
 				"aria-readonly": !e.editable || !!e.numeric || e.key === "id",
 				class: f({ "tt-number": e.numeric }),
-				tabindex: U.value === H.value + s && W.value === a + 1 ? 0 : -1,
-				onFocus: (e) => Q(H.value + s, a + 1),
-				onKeydown: (e) => le(e, H.value + s, a + 1),
-				onDblclick: (e) => X(H.value + s, a + 1)
+				tabindex: W.value === U.value + s && G.value === a + 1 ? 0 : -1,
+				onFocus: (e) => $(U.value + s, a + 1),
+				onKeydown: (e) => ce(e, U.value + s, a + 1),
+				onDblclick: (e) => Z(U.value + s, a + 1)
 			}, [e.editable && !e.numeric && e.key !== "id" ? (v(), i("button", {
 				key: 0,
 				type: "button",
@@ -636,65 +636,65 @@ or = /*@__PURE__*/ e({
 				tabindex: "-1",
 				"aria-haspopup": "dialog",
 				"aria-label": m("Edit ", "Sửa ") + e.label + " " + r.id,
-				onClick: N((e) => X(H.value + s, a + 1), ["stop"]),
-				onDblclick: n[1] ||= N(() => {}, ["stop"]),
-				onKeydown: n[2] ||= N(() => {}, ["stop"])
-			}, C(m("Edit", "Sửa")), 41, cn)) : V("", !0), x(t.$slots, "cell", {
+				onClick: F((e) => Z(U.value + s, a + 1), ["stop"]),
+				onDblclick: n[1] ||= F(() => {}, ["stop"]),
+				onKeydown: n[2] ||= F(() => {}, ["stop"])
+			}, w(m("Edit", "Sửa")), 41, sn)) : H("", !0), x(t.$slots, "cell", {
 				row: r,
 				column: e,
 				value: r[e.key]
-			}, () => [o(C(typeof r[e.key] == "number" ? h.value.format(Number(r[e.key])) : r[e.key] || "—"), 1)])], 42, sn))), 128))], 12, rn))), 128))], 4)], 44, lt),
-			!k.value && !z.value.length ? (v(), i("p", ln, C(m("No rows", "Không có dòng phù hợp")), 1)) : V("", !0),
-			a("div", un, [
-				a("span", null, C(u.value.size) + " " + C(m("selected", "đã chọn")), 1),
-				M(a("select", {
-					"onUpdate:modelValue": n[3] ||= (e) => D.value = e,
-					onChange: J,
+			}, () => [o(w(typeof r[e.key] == "number" ? h.value.format(Number(r[e.key])) : r[e.key] || "—"), 1)])], 42, on))), 128))], 12, nn))), 128))], 4)], 44, ct),
+			!j.value && !B.value.length ? (v(), i("p", cn, w(m("No rows", "Không có dòng phù hợp")), 1)) : H("", !0),
+			a("div", ln, [
+				a("span", null, w(u.value.size) + " " + w(m("selected", "đã chọn")), 1),
+				P(a("select", {
+					"onUpdate:modelValue": n[3] ||= (e) => O.value = e,
+					onChange: Y,
 					"aria-label": m("Rows per page", "Số dòng mỗi trang")
-				}, [a("option", er, C(m("All rows", "Tất cả")), 1), (v(), i(c, null, b([
+				}, [a("option", dn, w(m("All rows", "Tất cả")), 1), (v(), i(c, null, b([
 					25,
 					50,
 					100
 				], (e) => a("option", {
 					key: e,
 					value: e
-				}, C(e), 9, tr)), 64))], 40, dn), [[O, D.value]]),
+				}, w(e), 9, er)), 64))], 40, un), [[k, O.value]]),
 				a("button", {
 					type: "button",
-					disabled: !T.value,
+					disabled: !E.value,
 					onClick: n[4] ||= (e) => {
-						T.value--, q();
+						E.value--, J();
 					}
-				}, C(m("Previous", "Trước")), 9, nr),
-				a("span", null, C(T.value + 1) + " / " + C(D.value ? Math.max(1, Math.ceil(L.value.length / D.value)) : 1), 1),
+				}, w(m("Previous", "Trước")), 9, tr),
+				a("span", null, w(E.value + 1) + " / " + w(O.value ? Math.max(1, Math.ceil(R.value.length / O.value)) : 1), 1),
 				a("button", {
 					type: "button",
-					disabled: !D.value || R.value + D.value >= L.value.length,
+					disabled: !O.value || z.value + O.value >= R.value.length,
 					onClick: n[5] ||= (e) => {
-						T.value++, q();
+						E.value++, J();
 					}
-				}, C(m("Next", "Sau")), 9, rr)
+				}, w(m("Next", "Sau")), 9, nr)
 			]),
-			K.value ? (v(), i("dialog", {
+			q.value ? (v(), i("dialog", {
 				key: 1,
 				ref_key: "dialog",
-				ref: G,
+				ref: K,
 				class: "tt-grid-dialog",
-				"aria-label": m("Edit ", "Sửa ") + K.value.label + " " + K.value.id,
-				onCancel: n[10] ||= N((e) => Z(!1), ["prevent"])
-			}, [a("label", null, [o(C(K.value.label) + " · " + C(K.value.id) + " ", 1), M(a("input", {
+				"aria-label": m("Edit ", "Sửa ") + q.value.label + " " + q.value.id,
+				onCancel: n[10] ||= F((e) => Q(!1), ["prevent"])
+			}, [a("label", null, [o(w(q.value.label) + " · " + w(q.value.id) + " ", 1), P(a("input", {
 				autofocus: "",
 				class: "tt-editor",
 				type: "text",
-				"onUpdate:modelValue": n[6] ||= (e) => K.value.draft = e,
-				onKeydown: n[7] ||= ne((e) => !e.isComposing && Z(!0), ["enter"])
-			}, null, 544), [[te, K.value.draft]])]), a("div", ar, [a("button", {
+				"onUpdate:modelValue": n[6] ||= (e) => q.value.draft = e,
+				onKeydown: n[7] ||= ee((e) => !e.isComposing && Q(!0), ["enter"])
+			}, null, 544), [[A, q.value.draft]])]), a("div", ir, [a("button", {
 				type: "button",
-				onClick: n[8] ||= (e) => Z(!0)
-			}, C(m("Save", "Lưu")), 1), a("button", {
+				onClick: n[8] ||= (e) => Q(!0)
+			}, w(m("Save", "Lưu")), 1), a("button", {
 				type: "button",
-				onClick: n[9] ||= (e) => Z(!1)
-			}, C(m("Cancel", "Hủy")), 1)])], 40, ir)) : V("", !0)
+				onClick: n[9] ||= (e) => Q(!1)
+			}, w(m("Cancel", "Hủy")), 1)])], 40, rr)) : H("", !0)
 		]));
 	}
 });
@@ -729,11 +729,11 @@ lr = /*@__PURE__*/ e({
 		function o() {
 			n("retry"), r.value = !1;
 		}
-		return (t, n) => r.value ? (v(), i("div", cr, [a("p", null, C(e.locale === "vi" ? "Không tải được nội dung." : "Content unavailable."), 1), a("button", {
+		return (t, n) => r.value ? (v(), i("div", cr, [a("p", null, w(e.locale === "vi" ? "Không tải được nội dung." : "Content unavailable."), 1), a("button", {
 			class: "tt-button",
 			type: "button",
 			onClick: o
-		}, C(e.locale === "vi" ? "Thử lại" : "Retry"), 1)])) : x(t.$slots, "default", {}, void 0, void 0, 1);
+		}, w(e.locale === "vi" ? "Thử lại" : "Retry"), 1)])) : x(t.$slots, "default", {}, void 0, void 0, 1);
 	}
 }),
 // packages/ui/AppShell.vue?vue&type=script&setup=true&lang.ts
@@ -765,28 +765,30 @@ na = /*@__PURE__*/ e({
 	},
 	emits: ["update:workspace", "retry"],
 	setup(e, { emit: t }) {
-		let n = e, r = t, u = "tt-content-" + T(), f = y(!1), p = y(), m = (e, t) => n.locale === "vi" ? t : e, h = l(() => n.workspaces.filter((e) => e.id === n.workspace).length === 1), g = l(() => h.value ? sr(n.pages, n.permissions, n.route) : []), _ = l(() => h.value ? n.pages.filter((e) => !e.hidden && sr(n.pages, n.permissions, e.id).length) : []), ee = l(() => [...g.value].reverse().find((e) => !e.hidden)?.id), w = l(() => JSON.stringify([
+		let n = e, r = t, u = "tt-content-" + E(), f = y(!1), p = y(), m = y(), h = (e, t) => n.locale === "vi" ? t : e, g = l(() => n.workspaces.filter((e) => e.id === n.workspace).length === 1), _ = l(() => g.value ? sr(n.pages, n.permissions, n.route) : []), C = l(() => g.value ? n.pages.filter((e) => !e.hidden && sr(n.pages, n.permissions, e.id).length) : []), T = l(() => [..._.value].reverse().find((e) => !e.hidden)?.id), D = l(() => JSON.stringify([
 			n.workspace,
 			n.permissions,
 			n.route
 		]));
-		function E() {
-			p.value?.focus();
+		function O() {
+			m.value?.focus();
 		}
-		function D(e) {
+		function k(e) {
 			let t = n.href(e);
 			try {
 				let e = new URL(t, "https://example.invalid/");
 				return ["https:", "http:"].includes(e.protocol) ? t : void 0;
 			} catch {}
 		}
-		function O() {
-			f.value = !1, d(E);
+		function A() {
+			f.value = !1, d(O);
 		}
-		A(w, () => {
+		M(f, async (e) => {
+			e || (await d(), p.value && !p.value.getClientRects().length && O());
+		}), M(D, () => {
 			f.value = !1;
-		}), A(() => n.route, () => d(E));
-		function te(e) {
+		}), M(() => n.route, () => d(O));
+		function j(e) {
 			let t = e.target.value;
 			n.workspaces.some((e) => e.id === t) && r("update:workspace", t);
 		}
@@ -794,10 +796,12 @@ na = /*@__PURE__*/ e({
 			a("a", {
 				class: "tt-skip",
 				href: "#" + u,
-				onClick: N(E, ["prevent"])
-			}, C(m("Skip to workspace content", "Đến nội dung không gian")), 9, dr),
+				onClick: F(O, ["prevent"])
+			}, w(h("Skip to workspace content", "Đến nội dung không gian")), 9, dr),
 			a("div", ei, [
 				a("button", {
+					ref_key: "trigger",
+					ref: p,
 					type: "button",
 					class: "tt-open",
 					"aria-expanded": f.value,
@@ -805,69 +809,69 @@ na = /*@__PURE__*/ e({
 					onClick: n[0] ||= (e) => {
 						e.currentTarget.focus(), f.value = !0;
 					}
-				}, C(m("Menu", "Danh mục")), 9, ti),
-				a("strong", null, C(e.label), 1),
+				}, w(h("Menu", "Danh mục")), 9, ti),
+				a("strong", null, w(e.label), 1),
 				a("select", {
-					"aria-label": m("Workspace", "Không gian làm việc"),
+					"aria-label": h("Workspace", "Không gian làm việc"),
 					value: e.workspace,
-					onChange: te
+					onChange: j
 				}, [(v(!0), i(c, null, b(e.workspaces, (e) => (v(), i("option", {
 					key: e.id,
 					value: e.id
-				}, C(e.label), 9, ri))), 128))], 40, ni),
+				}, w(e.label), 9, ri))), 128))], 40, ni),
 				x(t.$slots, "tools")
 			]),
 			a("div", ii, [a("nav", {
 				class: "tt-side",
-				"aria-label": m("Workspace navigation", "Điều hướng ứng dụng")
-			}, [(v(!0), i(c, null, b(_.value, (n) => (v(), i("a", {
+				"aria-label": h("Workspace navigation", "Điều hướng ứng dụng")
+			}, [(v(!0), i(c, null, b(C.value, (n) => (v(), i("a", {
 				key: n.id,
-				href: D(n.id),
-				onClick: O,
-				"aria-current": ee.value === n.id ? e.route === n.id ? "page" : "location" : void 0
-			}, [x(t.$slots, "icon", { page: n }), o(C(n.label), 1)], 8, oi))), 128))], 8, ai), (v(), z(S(e.embedded ? "section" : "main"), {
+				href: k(n.id),
+				onClick: A,
+				"aria-current": T.value === n.id ? e.route === n.id ? "page" : "location" : void 0
+			}, [x(t.$slots, "icon", { page: n }), o(w(n.label), 1)], 8, oi))), 128))], 8, ai), (v(), B(S(e.embedded ? "section" : "main"), {
 				ref_key: "content",
-				ref: p,
+				ref: m,
 				id: u,
 				tabindex: "-1",
 				class: "tt-view",
 				"aria-label": e.label
 			}, {
-				default: j(() => [g.value.length ? (v(), i(c, { key: 0 }, [a("nav", {
+				default: N(() => [_.value.length ? (v(), i(c, { key: 0 }, [a("nav", {
 					class: "tt-path",
-					"aria-label": m("Breadcrumb", "Đường dẫn")
-				}, [(v(!0), i(c, null, b(g.value, (t, n) => (v(), i(c, { key: t.id }, [n ? (v(), i("span", ci, "›")) : V("", !0), t.id === e.route ? (v(), i("span", li, C(t.label), 1)) : (v(), i("a", {
+					"aria-label": h("Breadcrumb", "Đường dẫn")
+				}, [(v(!0), i(c, null, b(_.value, (t, n) => (v(), i(c, { key: t.id }, [n ? (v(), i("span", ci, "›")) : H("", !0), t.id === e.route ? (v(), i("span", li, w(t.label), 1)) : (v(), i("a", {
 					key: 2,
-					href: D(t.id),
-					onClick: O
-				}, C(t.label), 9, ui))], 64))), 128))], 8, si), (v(), z(lr, {
-					key: w.value,
+					href: k(t.id),
+					onClick: A
+				}, w(t.label), 9, ui))], 64))), 128))], 8, si), (v(), B(lr, {
+					key: D.value,
 					locale: e.locale,
 					onRetry: n[1] ||= (e) => r("retry")
 				}, {
-					default: j(() => [x(t.$slots, "default", {
-						page: g.value[g.value.length - 1],
+					default: N(() => [x(t.$slots, "default", {
+						page: _.value[_.value.length - 1],
 						workspace: e.workspace
 					})]),
 					_: 3
-				}, 8, ["locale"]))], 64)) : (v(), i("div", di, [n[3] ||= a("strong", null, "403", -1), a("p", null, C(m("Access denied", "Không có quyền truy cập")), 1)]))]),
+				}, 8, ["locale"]))], 64)) : (v(), i("div", di, [n[3] ||= a("strong", null, "403", -1), a("p", null, w(h("Access denied", "Không có quyền truy cập")), 1)]))]),
 				_: 3
 			}, 8, ["aria-label"]))]),
-			s(W, {
+			s(G, {
 				open: f.value,
 				"onUpdate:open": n[2] ||= (e) => f.value = e,
-				title: m("Menu", "Danh mục"),
-				"close-label": m("Close menu", "Đóng danh mục")
+				title: h("Menu", "Danh mục"),
+				"close-label": h("Close menu", "Đóng danh mục")
 			}, {
-				default: j(() => [a("nav", {
+				default: N(() => [a("nav", {
 					class: "tt-links",
-					"aria-label": m("Workspace menu", "Menu ứng dụng")
-				}, [(v(!0), i(c, null, b(_.value, (n) => (v(), i("a", {
+					"aria-label": h("Workspace menu", "Menu ứng dụng")
+				}, [(v(!0), i(c, null, b(C.value, (n) => (v(), i("a", {
 					key: n.id,
-					href: D(n.id),
-					onClick: O,
-					"aria-current": ee.value === n.id ? e.route === n.id ? "page" : "location" : void 0
-				}, [x(t.$slots, "icon", { page: n }), o(C(n.label), 1)], 8, ta))), 128))], 8, ea)]),
+					href: k(n.id),
+					onClick: A,
+					"aria-current": T.value === n.id ? e.route === n.id ? "page" : "location" : void 0
+				}, [x(t.$slots, "icon", { page: n }), o(w(n.label), 1)], 8, ta))), 128))], 8, ea)]),
 				_: 3
 			}, 8, [
 				"open",
@@ -900,13 +904,13 @@ oa = /*@__PURE__*/ e({
 	},
 	emits: ["retry"],
 	setup(e) {
-		return (t, n) => e.state === "error" ? (v(), i("div", ra, [a("p", null, C(e.locale === "vi" ? "Không tải được danh sách." : "Unable to load records."), 1), s(I, {
+		return (t, n) => e.state === "error" ? (v(), i("div", ra, [a("p", null, w(e.locale === "vi" ? "Không tải được danh sách." : "Unable to load records."), 1), s(L, {
 			variant: "outline",
 			onClick: n[0] ||= (e) => t.$emit("retry")
 		}, {
-			default: j(() => [o(C(e.locale === "vi" ? "Thử lại" : "Retry"), 1)]),
+			default: N(() => [o(w(e.locale === "vi" ? "Thử lại" : "Retry"), 1)]),
 			_: 1
-		})])) : e.state === "loading" ? (v(), i("div", ia, C(e.locale === "vi" ? "Đang tải…" : "Loading…"), 1)) : e.state === "empty" ? (v(), i("div", aa, [x(t.$slots, "empty", {}, () => [o(C(e.locale === "vi" ? "Không có bản ghi" : "No records"), 1)])])) : x(t.$slots, "default", {}, void 0, void 0, 3);
+		})])) : e.state === "loading" ? (v(), i("div", ia, w(e.locale === "vi" ? "Đang tải…" : "Loading…"), 1)) : e.state === "empty" ? (v(), i("div", aa, [x(t.$slots, "empty", {}, () => [o(w(e.locale === "vi" ? "Không có bản ghi" : "No records"), 1)])])) : x(t.$slots, "default", {}, void 0, void 0, 3);
 	}
 }),
 // packages/ui/DetailPage.vue?vue&type=script&setup=true&lang.ts
@@ -921,17 +925,17 @@ la = /*@__PURE__*/ e({
 	emits: ["back"],
 	setup(e) {
 		return (t, n) => (v(), i("section", sa, [
-			a("div", ca, [s(I, {
+			a("div", ca, [s(L, {
 				variant: "outline",
 				onClick: n[0] ||= (e) => t.$emit("back")
 			}, {
-				default: j(() => [n[1] ||= a("span", {
+				default: N(() => [n[1] ||= a("span", {
 					class: "tt-directional",
 					"aria-hidden": "true"
-				}, "← ", -1), o(C(e.backLabel), 1)]),
+				}, "← ", -1), o(w(e.backLabel), 1)]),
 				_: 1
 			}), x(t.$slots, "actions")]),
-			a("h2", null, C(e.title), 1),
+			a("h2", null, w(e.title), 1),
 			x(t.$slots, "default")
 		]));
 	}
@@ -952,38 +956,38 @@ to = /*@__PURE__*/ e({
 	}),
 	emits: /*@__PURE__*/ t(["finish"], ["update:step"]),
 	setup(e) {
-		let t = E(e, "step"), n = y();
-		return A(t, () => d(() => n.value?.focus())), (r, l) => (v(), i("section", ua, [
+		let t = D(e, "step"), n = y();
+		return M(t, () => d(() => n.value?.focus())), (r, l) => (v(), i("section", ua, [
 			a("ol", null, [(v(!0), i(c, null, b(e.steps, (e, n) => (v(), i("li", {
 				key: n,
 				"aria-current": t.value === n ? "step" : void 0
-			}, C(n + 1) + " · " + C(e), 9, da))), 128))]),
+			}, w(n + 1) + " · " + w(e), 9, da))), 128))]),
 			a("h2", {
 				ref_key: "heading",
 				ref: n,
 				tabindex: "-1"
-			}, C(e.steps[t.value]), 513),
+			}, w(e.steps[t.value]), 513),
 			x(r.$slots, "default", { step: t.value }),
-			a("div", eo, [s(I, {
+			a("div", eo, [s(L, {
 				variant: "outline",
 				disabled: t.value <= 0,
 				onClick: l[0] ||= (e) => t.value--
 			}, {
-				default: j(() => [o(C(e.locale === "vi" ? "Trước" : "Previous"), 1)]),
+				default: N(() => [o(w(e.locale === "vi" ? "Trước" : "Previous"), 1)]),
 				_: 1
-			}, 8, ["disabled"]), t.value < e.steps.length - 1 ? (v(), z(I, {
+			}, 8, ["disabled"]), t.value < e.steps.length - 1 ? (v(), B(L, {
 				key: 0,
 				disabled: e.disabled,
 				onClick: l[1] ||= (e) => t.value++
 			}, {
-				default: j(() => [o(C(e.locale === "vi" ? "Tiếp" : "Next"), 1)]),
+				default: N(() => [o(w(e.locale === "vi" ? "Tiếp" : "Next"), 1)]),
 				_: 1
-			}, 8, ["disabled"])) : (v(), z(I, {
+			}, 8, ["disabled"])) : (v(), B(L, {
 				key: 1,
 				disabled: e.disabled,
 				onClick: l[2] ||= (e) => r.$emit("finish")
 			}, {
-				default: j(() => [o(C(e.finishLabel), 1)]),
+				default: N(() => [o(w(e.finishLabel), 1)]),
 				_: 1
 			}, 8, ["disabled"]))])
 		]));
@@ -1002,38 +1006,38 @@ ro = /*@__PURE__*/ e({
 	emits: ["approve"],
 	setup(e, { emit: t }) {
 		let n = e, r = t, l = y(!1), u = (e, t) => n.locale === "vi" ? t : e;
-		A(() => [n.recordId, n.disabled], () => {
+		M(() => [n.recordId, n.disabled], () => {
 			l.value = !1;
 		});
 		function d() {
 			l.value && !n.disabled && (l.value = !1, r("approve", n.recordId));
 		}
-		return (t, n) => (v(), i(c, null, [s(I, {
+		return (t, n) => (v(), i(c, null, [s(L, {
 			disabled: e.disabled,
 			onClick: n[0] ||= (e) => l.value = !0
 		}, {
-			default: j(() => [o(C(u("Approve", "Phê duyệt")), 1)]),
+			default: N(() => [o(w(u("Approve", "Phê duyệt")), 1)]),
 			_: 1
-		}, 8, ["disabled"]), s(W, {
+		}, 8, ["disabled"]), s(G, {
 			open: l.value,
 			"onUpdate:open": n[2] ||= (e) => l.value = e,
 			title: u("Confirm approval", "Xác nhận phê duyệt"),
 			"close-label": u("Close", "Đóng")
 		}, {
-			default: j(() => [
-				a("p", null, C(u("Approve record", "Phê duyệt chứng từ")) + " " + C(e.recordId) + "?", 1),
+			default: N(() => [
+				a("p", null, w(u("Approve record", "Phê duyệt chứng từ")) + " " + w(e.recordId) + "?", 1),
 				x(t.$slots, "default"),
-				a("div", no, [s(I, {
+				a("div", no, [s(L, {
 					variant: "outline",
 					onClick: n[1] ||= (e) => l.value = !1
 				}, {
-					default: j(() => [o(C(u("Cancel", "Hủy")), 1)]),
+					default: N(() => [o(w(u("Cancel", "Hủy")), 1)]),
 					_: 1
-				}), s(I, {
+				}), s(L, {
 					disabled: e.disabled,
 					onClick: d
 				}, {
-					default: j(() => [o(C(u("Confirm", "Xác nhận")), 1)]),
+					default: N(() => [o(w(u("Confirm", "Xác nhận")), 1)]),
 					_: 1
 				}, 8, ["disabled"])])
 			]),
@@ -1080,20 +1084,20 @@ as = /*@__PURE__*/ e({
 			tabindex: "0",
 			"aria-label": e.title
 		}, [a("table", null, [
-			a("caption", null, C(e.title), 1),
+			a("caption", null, w(e.title), 1),
 			a("thead", null, [a("tr", null, [
-				a("th", so, C(o("Item", "Hạng mục")), 1),
-				a("th", co, C(o("Qty", "SL")), 1),
-				a("th", lo, C(o("Unit price", "Đơn giá")), 1),
-				a("th", uo, C(o("Amount", "Thành tiền")), 1)
+				a("th", so, w(o("Item", "Hạng mục")), 1),
+				a("th", co, w(o("Qty", "SL")), 1),
+				a("th", lo, w(o("Unit price", "Đơn giá")), 1),
+				a("th", uo, w(o("Amount", "Thành tiền")), 1)
 			])]),
 			a("tbody", null, [(v(!0), i(c, null, b(e.lines, (e, t) => (v(), i("tr", { key: t }, [
-				a("th", es, C(e.label), 1),
-				a("td", { "data-label": o("Qty", "SL") }, C(e.quantity), 9, ts),
-				a("td", { "data-label": o("Unit price", "Đơn giá") }, C(r(e.unitPrice)), 9, ns),
-				a("td", { "data-label": o("Amount", "Thành tiền") }, C(r(n.value.amounts[t])), 9, rs)
+				a("th", es, w(e.label), 1),
+				a("td", { "data-label": o("Qty", "SL") }, w(e.quantity), 9, ts),
+				a("td", { "data-label": o("Unit price", "Đơn giá") }, w(r(e.unitPrice)), 9, ns),
+				a("td", { "data-label": o("Amount", "Thành tiền") }, w(r(n.value.amounts[t])), 9, rs)
 			]))), 128))]),
-			a("tfoot", null, [a("tr", null, [a("th", is, C(o("Total", "Tổng cộng")), 1), a("td", null, C(r(n.value.total)), 1)])])
+			a("tfoot", null, [a("tr", null, [a("th", is, w(o("Total", "Tổng cộng")), 1), a("td", null, w(r(n.value.total)), 1)])])
 		])], 8, oo)]));
 	}
 });
@@ -1170,9 +1174,9 @@ tc = /*@__PURE__*/ e({
 			"aria-pressed": e.selected,
 			onClick: c[0] ||= (e) => t.$emit("select")
 		}, [
-			a("span", null, C(e.label), 1),
-			a("strong", null, C(e.value === null ? r.value : e.formatValue(e.value)), 1),
-			a("span", null, [n.value === null ? e.previous === 0 && e.value !== null ? (v(), i("b", ds, C(e.locale === "vi" ? "Kỳ trước bằng 0" : "Zero baseline"), 1)) : (v(), i("b", ec, C(r.value), 1)) : (v(), i("b", us, C(s.value), 1)), o(" · " + C(e.period), 1)])
+			a("span", null, w(e.label), 1),
+			a("strong", null, w(e.value === null ? r.value : e.formatValue(e.value)), 1),
+			a("span", null, [n.value === null ? e.previous === 0 && e.value !== null ? (v(), i("b", ds, w(e.locale === "vi" ? "Kỳ trước bằng 0" : "Zero baseline"), 1)) : (v(), i("b", ec, w(r.value), 1)) : (v(), i("b", us, w(s.value), 1)), o(" · " + w(e.period), 1)])
 		], 8, ls));
 	}
 }),
@@ -1214,8 +1218,8 @@ il = /*@__PURE__*/ e({
 		});
 		let d = l(() => Math.max(244, n.value, 76 + t.data.length * 14)), f = l(() => (d.value - 76) / Math.max(t.data.length, 1) < 35), h = l(() => ss(t.data, d.value)), _ = (e, n) => t.locale === "vi" ? n : e, x = (e) => e === null ? _("No data", "Thiếu dữ liệu") : t.formatValue?.(e) ?? e.toLocaleString(t.locale);
 		return (t, n) => (v(), i("figure", nc, [
-			a("figcaption", null, C(e.title) + " · " + C(e.unit), 1),
-			a("div", rc, [a("span", null, [n[0] ||= a("i", null, null, -1), o(C(e.currentLabel), 1)]), a("span", null, [n[1] ||= a("i", null, null, -1), o(C(e.previousLabel), 1)])]),
+			a("figcaption", null, w(e.title) + " · " + w(e.unit), 1),
+			a("div", rc, [a("span", null, [n[0] ||= a("i", null, null, -1), o(w(e.currentLabel), 1)]), a("span", null, [n[1] ||= a("i", null, null, -1), o(w(e.previousLabel), 1)])]),
 			a("div", {
 				class: "tt-plot",
 				ref_key: "host",
@@ -1236,9 +1240,9 @@ il = /*@__PURE__*/ e({
 					x: "52",
 					y: e.y + 4,
 					"text-anchor": "end"
-				}, C(x(e.value)), 9, oc)]))), 128)),
+				}, w(x(e.value)), 9, oc)]))), 128)),
 				(v(!0), i(c, null, b(h.value.points, (t, n) => (v(), i("g", { key: n }, [
-					t.value === null ? V("", !0) : (v(), i("rect", {
+					t.value === null ? H("", !0) : (v(), i("rect", {
 						key: 0,
 						x: t.x - h.value.barWidth / 2,
 						y: t.barY,
@@ -1246,19 +1250,19 @@ il = /*@__PURE__*/ e({
 						height: t.height,
 						rx: "4",
 						fill: "var(--tt-action)"
-					}, [a("title", null, C(t.label) + " · " + C(e.currentLabel) + " · " + C(x(t.value)), 1)], 8, sc)),
+					}, [a("title", null, w(t.label) + " · " + w(e.currentLabel) + " · " + w(x(t.value)), 1)], 8, sc)),
 					t.value === null || t.value === 0 ? (v(), i("text", {
 						key: 1,
 						x: t.x,
 						y: h.value.baseline - 8,
 						"text-anchor": "middle"
-					}, C(t.value === null ? "—" : "0"), 9, cc)) : V("", !0),
+					}, w(t.value === null ? "—" : "0"), 9, cc)) : H("", !0),
 					!f.value || n % 2 == 1 ? (v(), i("text", {
 						key: 2,
 						x: t.x,
 						y: "224",
 						"text-anchor": "middle"
-					}, C(t.label), 9, lc)) : V("", !0)
+					}, w(t.label), 9, lc)) : H("", !0)
 				]))), 128)),
 				h.value.path ? (v(), i("path", {
 					key: 0,
@@ -1267,8 +1271,8 @@ il = /*@__PURE__*/ e({
 					stroke: "var(--tt-success)",
 					"stroke-width": "3",
 					"stroke-linejoin": "round"
-				}, null, 8, uc)) : V("", !0),
-				(v(!0), i(c, null, b(h.value.points, (t, n) => (v(), i(c, { key: n }, [t.previousY === null ? V("", !0) : (v(), i("circle", {
+				}, null, 8, uc)) : H("", !0),
+				(v(!0), i(c, null, b(h.value.points, (t, n) => (v(), i(c, { key: n }, [t.previousY === null ? H("", !0) : (v(), i("circle", {
 					key: 0,
 					cx: t.x,
 					cy: t.previousY,
@@ -1276,19 +1280,19 @@ il = /*@__PURE__*/ e({
 					fill: "var(--tt-surface)",
 					stroke: "var(--tt-success)",
 					"stroke-width": "3"
-				}, [a("title", null, C(t.label) + " · " + C(e.previousLabel) + " · " + C(x(t.previous)), 1)], 8, dc))], 64))), 128))
+				}, [a("title", null, w(t.label) + " · " + w(e.previousLabel) + " · " + w(x(t.previous)), 1)], 8, dc))], 64))), 128))
 			], 12, ic))], 512),
-			a("details", null, [a("summary", null, C(_("Chart data", "Dữ liệu biểu đồ")), 1), a("table", null, [
-				a("caption", null, C(e.title) + " · " + C(e.unit), 1),
+			a("details", null, [a("summary", null, w(_("Chart data", "Dữ liệu biểu đồ")), 1), a("table", null, [
+				a("caption", null, w(e.title) + " · " + w(e.unit), 1),
 				a("thead", null, [a("tr", null, [
-					a("th", el, C(_("Period", "Kỳ")), 1),
-					a("th", tl, C(e.currentLabel), 1),
-					a("th", nl, C(e.previousLabel), 1)
+					a("th", el, w(_("Period", "Kỳ")), 1),
+					a("th", tl, w(e.currentLabel), 1),
+					a("th", nl, w(e.previousLabel), 1)
 				])]),
 				a("tbody", null, [(v(!0), i(c, null, b(e.data, (e, t) => (v(), i("tr", { key: t }, [
-					a("th", rl, C(e.label), 1),
-					a("td", null, C(x(e.value)), 1),
-					a("td", null, C(x(e.previous)), 1)
+					a("th", rl, w(e.label), 1),
+					a("td", null, w(x(e.value)), 1),
+					a("td", null, w(x(e.previous)), 1)
 				]))), 128))])
 			])])
 		]));
@@ -1342,4 +1346,4 @@ cl = /*@__PURE__*/ e({
 		})], 8, sl));
 	}
 });
-export { na as TtAppShell, ro as TtApproval, r as TtBadge, I as TtButton, il as TtComparisonChart, or as TtDataGrid, se as TtDate, la as TtDetailPage, W as TtDialog, as as TtDocument, J as TtField, Y as TtInput, tc as TtKpi, n as TtLink, oa as TtListState, cl as TtLocale, ce as TtMoney, lr as TtRegion, de as TtSelect, ie as TtToast, to as TtWizard, ss as chartGeometry, os as compareMetric, io as documentTotals, nt as fold, tt as latestValidation, al as localeDirection, ol as localeFormat, et as parseMoney, cs as reportCsv, sr as resolveTrail, it as sortRows };
+export { na as TtAppShell, ro as TtApproval, r as TtBadge, L as TtButton, il as TtComparisonChart, or as TtDataGrid, oe as TtDate, la as TtDetailPage, G as TtDialog, as as TtDocument, Y as TtField, X as TtInput, tc as TtKpi, n as TtLink, oa as TtListState, cl as TtLocale, se as TtMoney, lr as TtRegion, ue as TtSelect, re as TtToast, to as TtWizard, ss as chartGeometry, os as compareMetric, io as documentTotals, tt as fold, et as latestValidation, al as localeDirection, ol as localeFormat, de as parseMoney, cs as reportCsv, sr as resolveTrail, rt as sortRows };
