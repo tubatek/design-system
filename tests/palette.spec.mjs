@@ -124,7 +124,7 @@ test('a retired palette falls back on reload until a new choice is saved',async(
  await expect(root).toHaveAttribute('data-tt-palette','forest-gold')
 })
 
-test('storage denial and malformed preferences fall back without clobbering',async({page})=>{
+test('malformed custom preferences fall back without clobbering',async({page})=>{
  await page.addInitScript(()=>{
   localStorage.setItem('tt-palette','custom')
   localStorage.setItem('tt-custom-action','invalid')
@@ -132,13 +132,37 @@ test('storage denial and malformed preferences fall back without clobbering',asy
  await page.goto('/')
  await expect(page.locator('html')).toHaveAttribute('data-tt-palette','ocean-gold')
  expect(await page.evaluate(()=>localStorage.getItem('tt-custom-action'))).toBe('invalid')
- await page.addInitScript(()=>{
-  Storage.prototype.getItem=Storage.prototype.setItem=()=>{throw Error('unavailable')}
- })
- await page.reload()
- await page.getByLabel('Switch theme').click()
- await expect(page.locator('html')).toHaveAttribute('data-tt-theme','dark')
 })
+
+for(const denial of ['access','writes']){
+ test(`palette stays selected in memory when storage denies ${denial}`,async({page})=>{
+  const errors=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  await page.addInitScript(kind=>{
+   const deny=()=>{throw new DOMException('Storage unavailable','SecurityError')}
+   if(kind==='access')Object.defineProperty(window,'localStorage',{get:deny})
+   else Storage.prototype.setItem=deny
+  },denial)
+  await page.goto('/#integration')
+  const button=page.getByRole('button',{name:'Color palette'})
+  await button.click()
+  const custom=page.getByRole('radio',{name:palettes.custom})
+  await custom.check()
+  const color=page.locator('.picker input[type=color]')
+  await color.fill('#145678')
+  await page.keyboard.press('Escape')
+  await page.getByLabel('Switch theme').click()
+  const root=page.locator('html')
+  await expect(root).toHaveAttribute('data-tt-theme','dark')
+  await expect(root).toHaveAttribute('data-tt-palette','custom')
+  await expect(root).toHaveCSS('--tt-action','#145678')
+  await expect(page.locator('[data-tt-contract][data-tt-palette=custom]')).toHaveCount(3)
+  await button.click()
+  await expect(custom).toBeChecked()
+  await expect(color).toHaveValue('#145678')
+  expect(errors).toEqual([])
+ })
+}
 
 test('scope restores existing styles and rejects invalid palettes atomically',()=>{
  const values=new Map([['--tt-link','#004734'],['--tt-surface','#ffffff']])
