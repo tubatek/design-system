@@ -133,3 +133,52 @@ for (const dark of [false, true]) {
     await expect(main.getByText('Sandbox', {exact: true})).toBeVisible()
   })
 }
+
+for (const rtl of [false, true]) {
+  test(`menu dismissal restores visible focus after container changes in ${rtl ? 'RTL' : 'LTR'}`, async ({page}) => {
+    await page.setViewportSize({width: 1024, height: 768})
+    await page.goto(example + '#guide')
+    if (rtl) {
+      await page.getByRole('button', {name: 'Dark theme'}).click()
+      await page.getByRole('button', {name: 'RTL layout'}).click()
+    }
+    const main = page.getByRole('main')
+    await expect(main).toHaveCSS('direction', rtl ? 'rtl' : 'ltr')
+    const trigger = page.locator('.tt-open')
+    const dialog = page.getByRole('dialog', {name: 'Menu'})
+    const resize = async width => {
+      await page.locator('.tt-shell').evaluate((shell, width) => {
+        shell.style.width = width + 'px'
+      }, width)
+      await expect(trigger).toBeVisible({visible: width === 320})
+    }
+
+    for (const action of ['Escape', 'close', 'return']) {
+      await resize(320)
+      await trigger.press('Enter')
+      await page.keyboard.press('Shift+Tab')
+      const library = dialog.getByRole('link', {name: 'Library'})
+      await expectFocusRing(library)
+      for (const width of [900, 320, 900]) {
+        await resize(width)
+        await expectFocusRing(library)
+      }
+      if (action === 'return') await resize(320)
+      if (action === 'close') {
+        await page.keyboard.press('Tab')
+        await expectFocusRing(dialog.getByRole('button', {name: 'Close menu'}))
+        await page.keyboard.press('Enter')
+      } else {
+        await page.keyboard.press('Escape')
+      }
+      await expect(dialog).toBeHidden()
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+      await expect(page).toHaveURL(/#guide$/)
+      const target = action === 'return' ? trigger : main
+      await expect(target).toBeInViewport()
+      await expectFocusRing(target)
+      await page.keyboard.press('Tab')
+      await expect(action === 'return' ? page.getByRole('combobox') : main.getByRole('link').first()).toBeFocused()
+    }
+  })
+}

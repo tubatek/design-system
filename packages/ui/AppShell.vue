@@ -17,6 +17,7 @@ const props=defineProps<{
 const emit=defineEmits<{'update:workspace':[id:string],retry:[]}>()
 const id='tt-content-'+useId()
 const opened=ref(false)
+const trigger=ref<HTMLButtonElement>()
 const content=ref<HTMLElement>()
 const l=(en:string,vi:string)=>props.locale==='vi'?vi:en
 const valid=computed(()=>props.workspaces.filter(w=>w.id===props.workspace).length===1)
@@ -36,6 +37,12 @@ function enter(){
  opened.value=false
  nextTick(focus)
 }
+watch(opened,async open=>{
+ if(open)return
+ // Wait for Dialog to restore focus before checking the current container layout.
+ await nextTick()
+ if(trigger.value&&!trigger.value.getClientRects().length)focus()
+})
 watch(scope,()=>{opened.value=false})
 watch(()=>props.route,()=>nextTick(focus))
 function switchWorkspace(e:Event){
@@ -47,7 +54,7 @@ function switchWorkspace(e:Event){
  <div class="tt-shell">
   <a class="tt-skip" :href="'#'+id" @click.prevent="focus">{{l('Skip to workspace content','Đến nội dung không gian')}}</a>
   <div class="tt-top">
-   <button type="button" class="tt-open" :aria-expanded="opened" aria-haspopup="dialog"
+   <button ref="trigger" type="button" class="tt-open" :aria-expanded="opened" aria-haspopup="dialog"
     @click="($event.currentTarget as HTMLElement).focus();opened=true">{{l('Menu','Danh mục')}}</button>
    <strong>{{label}}</strong>
    <select :aria-label="l('Workspace','Không gian làm việc')" :value="workspace" @change="switchWorkspace">
